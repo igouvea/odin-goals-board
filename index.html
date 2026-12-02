@@ -1428,7 +1428,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 5:47 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 6:46 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2465,69 +2465,59 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "2:47 PM ET \u2013 5:47 PM ET",
-  "generatedAt": "5:47 PM ET",
+  "windowLabel": "3:46 PM ET \u2013 6:46 PM ET",
+  "generatedAt": "6:46 PM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 381325613,
-    "tokensOut": 1232221,
-    "totalTokens": 382557834,
-    "tasksCompleted": 6,
-    "goalsAchievedCount": 5,
-    "tasksOngoing": 7,
-    "activeSessions": 15
+    "tokensIn": 327337301,
+    "tokensOut": 1193620,
+    "totalTokens": 328530921,
+    "tasksCompleted": 5,
+    "goalsAchievedCount": 3,
+    "tasksOngoing": 8,
+    "activeSessions": 19
   },
   "byProject": [
     {
       "project": "Bifrost",
-      "tokensIn": 265005704,
-      "tokensOut": 996041,
-      "totalTokens": 266001745,
-      "turns": 1525,
-      "sessions": 8,
+      "tokensIn": 194239974,
+      "tokensOut": 716139,
+      "totalTokens": 194956113,
+      "turns": 1087,
+      "sessions": 9,
+      "bots": [
+        "Heimdall",
+        "Jarvis",
+        "Odin"
+      ],
+      "tasksCompleted": 3,
+      "tasksOngoing": 5
+    },
+    {
+      "project": "Ops & Hardware",
+      "tokensIn": 131872633,
+      "tokensOut": 473344,
+      "totalTokens": 132345977,
+      "turns": 630,
+      "sessions": 9,
       "bots": [
         "Jarvis",
         "Odin"
       ],
       "tasksCompleted": 2,
-      "tasksOngoing": 5
-    },
-    {
-      "project": "Ops & Hardware",
-      "tokensIn": 108455119,
-      "tokensOut": 228089,
-      "totalTokens": 108683208,
-      "turns": 422,
-      "sessions": 5,
-      "bots": [
-        "Jarvis",
-        "Odin"
-      ],
-      "tasksCompleted": 3,
-      "tasksOngoing": 0
+      "tasksOngoing": 1
     },
     {
       "project": "Heimdall",
-      "tokensIn": 7864790,
-      "tokensOut": 8091,
-      "totalTokens": 7872881,
-      "turns": 22,
-      "sessions": 2,
+      "tokensIn": 1224694,
+      "tokensOut": 4137,
+      "totalTokens": 1228831,
+      "turns": 11,
+      "sessions": 1,
       "bots": [
         "Heimdall"
       ],
       "tasksCompleted": 0,
-      "tasksOngoing": 0
-    },
-    {
-      "project": "Noting",
-      "tokensIn": 0,
-      "tokensOut": 0,
-      "totalTokens": 0,
-      "turns": 0,
-      "sessions": 0,
-      "bots": [],
-      "tasksCompleted": 1,
       "tasksOngoing": 0
     },
     {
@@ -2545,30 +2535,38 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Jarvis",
-      "tokensIn": 296774775,
-      "tokensOut": 754546,
-      "totalTokens": 297529321,
-      "sessions": 9,
-      "turns": 1636
+      "tokensIn": 206072318,
+      "tokensOut": 540665,
+      "totalTokens": 206612983,
+      "sessions": 8,
+      "turns": 1171
     },
     {
       "bot": "Odin",
-      "tokensIn": 76686048,
-      "tokensOut": 469584,
-      "totalTokens": 77155632,
-      "sessions": 4,
-      "turns": 311
+      "tokensIn": 119982572,
+      "tokensOut": 648781,
+      "totalTokens": 120631353,
+      "sessions": 7,
+      "turns": 543
     },
     {
       "bot": "Heimdall",
-      "tokensIn": 7864790,
-      "tokensOut": 8091,
-      "totalTokens": 7872881,
-      "sessions": 2,
-      "turns": 22
+      "tokensIn": 1282411,
+      "tokensOut": 4174,
+      "totalTokens": 1286585,
+      "sessions": 4,
+      "turns": 14
     }
   ],
   "achievedGoals": [
+    {
+      "id": "",
+      "project": "Bifrost",
+      "bot": "Odin",
+      "goal": "Close Bifrost Mouse Controls F1-F5 gaps & Q6/Q7/Q10 quality gates",
+      "shortResult": "",
+      "completedAt": "6:11 PM ET"
+    },
     {
       "id": "",
       "project": "Ops & Hardware",
@@ -2584,40 +2582,24 @@ let PULSE_3H = {
       "goal": "Bring Command Center capture and Voices into Bifrost",
       "shortResult": "",
       "completedAt": "4:18 PM ET"
-    },
-    {
-      "id": "odin-kanban-webhook-dispatch",
-      "project": "Ops & Hardware",
-      "bot": "Odin",
-      "goal": "Direct Bot Dispatch from Kanban via Orca Webhook & Session Passphrase",
-      "shortResult": "Orca Webhook Router live + Send-to-Bot UI wired into every Goal card.",
-      "completedAt": "3:25 PM ET"
-    },
-    {
-      "id": "",
-      "project": "Noting",
-      "bot": "Jarvis",
-      "goal": "Mirror all Orca bot memory into Noting via MCP",
-      "shortResult": "",
-      "completedAt": "3:18 PM ET"
-    },
-    {
-      "id": "odin-kanban-bifrost-goals",
-      "project": "Ops & Hardware",
-      "bot": "Odin",
-      "goal": "Redesign Executive Kanban into Goal-First Board in Bifrost Liquid Glass",
-      "shortResult": "Bifrost Glass Goal-First board live; validator & multi-bot protocol updated.",
-      "completedAt": "2:55 PM ET"
     }
   ],
   "activeGoals": [
+    {
+      "id": "odin-kanban-ghpages-persist",
+      "project": "Ops & Hardware",
+      "bot": "Odin",
+      "goal": "Permanent iPhone & Mac Kanban login + live zero-reload refresh (GitHub Pages)",
+      "status": "ongoing",
+      "shortResult": "Ivan approved GitHub Pages mirror (Item #96); provisioning mirror & wiring auto-sync into publish-kanban.mjs now."
+    },
     {
       "id": "jarvis-bifrost-system-dictation",
       "project": "Bifrost",
       "bot": "Jarvis",
       "goal": "Bring system-wide dictation into Bifrost",
       "status": "ongoing",
-      "shortResult": "Signed Dictation candidate passed. Combined release verification is underway."
+      "shortResult": "Merged into consolidated 4-track release (770 Release tests, 0 failures) & Tier 2 audit APPROVED; shipping to Mac now."
     },
     {
       "id": "odin-bifrost-full-audit-double-globe",
@@ -2625,7 +2607,7 @@ let PULSE_3H = {
       "bot": "Odin",
       "goal": "Full Bifrost repo audit & Double-Globe frosted-glass chat verification",
       "status": "ongoing",
-      "shortResult": "UX spec handed to Jarvis; audit worker armed to launch automatically when Jarvis's active Bifrost workers land."
+      "shortResult": "Independent Tier 2 Audit APPROVED (0 Blocker, 0 Major, 4 Minor); final ship & Mac install running now."
     },
     {
       "id": "jarvis-bifrost-mouse-controls",
@@ -2633,7 +2615,7 @@ let PULSE_3H = {
       "bot": "Jarvis",
       "goal": "Make Bifrost Mouse Controls a usable LinearMouse replacement",
       "status": "ongoing",
-      "shortResult": "Odin owns the full replacement. Earlier incremental candidate is superseded."
+      "shortResult": "Full LinearMouse v0.12.0 rewrite + Liquid Glass merged with 0 conflicts & Tier 2 audit APPROVED; installing on Mac now."
     },
     {
       "id": "jarvis-bifrost-orca-composer",
@@ -2641,7 +2623,7 @@ let PULSE_3H = {
       "bot": "Jarvis",
       "goal": "Open and draft Orca conversations from Bifrost",
       "status": "ongoing",
-      "shortResult": "Live sending is verified. The next release adds the full conversation workflow."
+      "shortResult": "Empty @Odin + 4 visible turns + waveform/timer + unified Liquid Glass passed Tier 2 Audit; installing on Mac now."
     },
     {
       "id": "heimdall-msp-merger",
@@ -8589,7 +8571,7 @@ if (dExportBtn) {
     saveDispatchConfig(url, pass, rem);
     const payload = JSON.stringify({
       format: 'odin-kanban-pass-v1',
-      boardUrl: 'https://share.orca.dev/a/W9wH65Gmo7rp',
+      boardUrl: 'https://igouvea.github.io/odin-goals-board/',
       automation: 'Kanban Goal Comment Router',
       webhookUrl: url,
       passphrase: pass,
