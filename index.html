@@ -452,6 +452,82 @@
   .needs-row-goal { font-size: 13px; font-weight: 620; line-height: 1.3; margin-top: 3px; }
   .needs-row-note { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
   .needs-row-cta { font-size: 11.5px; font-weight: 600; color: var(--needs); white-space: nowrap; flex: none; }
+  .needs-card {
+    border-radius: 12px;
+    border: 1px solid rgba(244, 198, 129, 0.30);
+    background: var(--card-bg);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .needs-card.decided { border-color: rgba(165, 234, 191, 0.42); }
+  .needs-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--ink);
+    width: 100%;
+    cursor: pointer;
+  }
+  .needs-card-top:hover .needs-row-goal { color: var(--accent); }
+  .needs-q { font-size: 12px; font-weight: 600; color: var(--needs); }
+  .needs-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dec-opt-btn {
+    border: 1px solid var(--line);
+    background: var(--soft);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 560;
+    padding: 6px 10px;
+    border-radius: 9px;
+    text-align: left;
+    line-height: 1.3;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .dec-opt-btn:hover { background: var(--select); border-color: var(--accent-border); }
+  .dec-opt-btn.rec {
+    background: rgba(143, 184, 255, 0.16);
+    border-color: var(--accent-border);
+    color: var(--ink);
+  }
+  .dec-opt-btn.rec:hover { background: rgba(143, 184, 255, 0.26); border-color: var(--accent); }
+  .dec-opt-btn.sent {
+    background: rgba(165, 234, 191, 0.16);
+    border-color: rgba(165, 234, 191, 0.45);
+    color: var(--complete);
+  }
+  .m-decision-box {
+    background: linear-gradient(135deg, rgba(244, 198, 129, 0.14), rgba(244, 198, 129, 0.05) 60%, rgba(28, 29, 33, 0.45));
+    border: 1px solid rgba(244, 198, 129, 0.42);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .m-dec-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .m-dec-step {
+    font-size: 11.5px;
+    font-weight: 660;
+    color: var(--needs);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .m-dec-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 7px; }
+  .m-dec-opts .dec-opt-btn { width: 100%; padding: 9px 11px; font-size: 12px; }
 
   /* Weighted Goal Board: Ongoing & Needs Me get generous space; Cancelled hidden by default */
   .board {
@@ -1428,7 +1504,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 6:49 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 6:54 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2465,14 +2541,14 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "3:49 PM ET \u2013 6:49 PM ET",
-  "generatedAt": "6:49 PM ET",
+  "windowLabel": "3:54 PM ET \u2013 6:54 PM ET",
+  "generatedAt": "6:54 PM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 328655411,
-    "tokensOut": 1207692,
-    "totalTokens": 329863103,
-    "tasksCompleted": 6,
+    "tokensIn": 330968998,
+    "tokensOut": 1213117,
+    "totalTokens": 332182115,
+    "tasksCompleted": 7,
     "goalsAchievedCount": 6,
     "tasksOngoing": 4,
     "activeSessions": 19
@@ -2480,25 +2556,25 @@ let PULSE_3H = {
   "byProject": [
     {
       "project": "Bifrost",
-      "tokensIn": 191625452,
-      "tokensOut": 707147,
-      "totalTokens": 192332599,
-      "turns": 1060,
+      "tokensIn": 189051792,
+      "tokensOut": 698094,
+      "totalTokens": 189749886,
+      "turns": 1034,
       "sessions": 9,
       "bots": [
         "Heimdall",
         "Jarvis",
         "Odin"
       ],
-      "tasksCompleted": 3,
+      "tasksCompleted": 4,
       "tasksOngoing": 2
     },
     {
       "project": "Ops & Hardware",
-      "tokensIn": 135805265,
-      "tokensOut": 496408,
-      "totalTokens": 136301673,
-      "turns": 640,
+      "tokensIn": 140692512,
+      "tokensOut": 510886,
+      "totalTokens": 141203398,
+      "turns": 655,
       "sessions": 9,
       "bots": [
         "Jarvis",
@@ -2535,19 +2611,19 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Jarvis",
-      "tokensIn": 202317342,
-      "tokensOut": 528680,
-      "totalTokens": 202846022,
+      "tokensIn": 199743682,
+      "tokensOut": 519627,
+      "totalTokens": 200263309,
       "sessions": 8,
-      "turns": 1134
+      "turns": 1108
     },
     {
       "bot": "Odin",
-      "tokensIn": 125055658,
-      "tokensOut": 674838,
-      "totalTokens": 125730496,
+      "tokensIn": 129942905,
+      "tokensOut": 689316,
+      "totalTokens": 130632221,
       "sessions": 7,
-      "turns": 563
+      "turns": 578
     },
     {
       "bot": "Heimdall",
@@ -2877,6 +2953,34 @@ let CARDS = [
     "criteria": "Select a device and change scrolling, pointer and supported button behavior from accessible transparent Liquid Glass controls. Existing profiles round-trip without losing their meaning, and legacy apps retire cleanly after live validation.",
     "validationMethod": "Test native editing and reopen, all 8 saved LinearMouse schemes in isolation, 14 Liquid Glass renders, 770 consolidated Release tests, and live single-owner hardware check on Mac.",
     "proof": "Merged to main & installed live on MacBook Pro (770 Release tests, 0 failures, 9/9 schemas, Tier 2 Audit APPROVE, deep strict codesign valid, 8/8 saved LinearMouse schemes verified with live config untouched). Awaiting live physical trial before retiring legacy apps to Trash.",
+    "decision": {
+      "question": "After testing the newly installed Bifrost (Double-Globe, Cmd+Shift+E annotation, transparent Settings & MX Master 4 Mouse Controls), what should I do next?",
+      "options": [
+        {
+          "label": "★ All 4 checks passed — retire old apps to Trash",
+          "recommended": true,
+          "tag": "Approve",
+          "message": "All 4 live Bifrost physical checks passed. Proceed to move LinearMouse, Command Center & MacSuperpowers to Trash and close Item 94."
+        },
+        {
+          "label": "Looks good, keep old apps as backup for now",
+          "tag": "Approve",
+          "message": "Bifrost physical checks look good, but keep LinearMouse, Command Center & MacSuperpowers installed as backup for now and mark Item 94 complete."
+        },
+        {
+          "label": "Mouse Controls need a tweak (pause cutover)…",
+          "tag": "Change",
+          "needsNote": true,
+          "message": "Pause retiring old apps — Mouse Controls adjustment needed: "
+        },
+        {
+          "label": "Composer / Dictation / Annotation issue (fix first)…",
+          "tag": "Change",
+          "needsNote": true,
+          "message": "Pause cutover — issue spotted during Bifrost physical check: "
+        }
+      ]
+    },
     "links": [
       {
         "label": "Bifrost Repo",
@@ -7361,11 +7465,104 @@ function renderPulse3h() {
   });
 }
 
+let decidedMap = {};
+let activeDecisionQueue = null;
+
+function getNeedsMeCards() {
+  const base = activeProjectFilter === 'all' ? CARDS : CARDS.filter((c) => c.project === activeProjectFilter);
+  return base.filter((c) => c.status === 'needs_me');
+}
+
+function getDecisionSpec(c) {
+  if (c && c.decision && Array.isArray(c.decision.options) && c.decision.options.length) {
+    return {
+      question: c.decision.question || c.shortResult || 'Choose how to proceed:',
+      options: c.decision.options
+    };
+  }
+  return {
+    question: (c && c.shortResult) || 'Choose how to proceed on this goal:',
+    options: [
+      { label: '★ Approve & proceed', recommended: true, tag: 'Approve', message: `Approved — proceed with "${c ? c.goal : ''}".` },
+      { label: 'Hold / keep paused for now', tag: 'Note', message: `Keep "${c ? c.goal : ''}" paused for now until I follow up.` },
+      { label: 'Request changes / add detail…', tag: 'Change', needsNote: true, message: 'Changes requested: ' }
+    ]
+  };
+}
+
+function openDecisionQueue(startId) {
+  const items = getNeedsMeCards();
+  if (!items.length) return;
+  const ids = items.map((c) => c.id);
+  const idx = startId ? Math.max(0, ids.indexOf(startId)) : 0;
+  activeDecisionQueue = { ids, idx };
+  openModal(ids[idx], { keepQueue: true });
+}
+
+async function triggerQuickDecision(cardId, optIdx, fromModal) {
+  const c = CARDS.find((x) => x.id === cardId);
+  if (!c) return;
+  const spec = getDecisionSpec(c);
+  const opt = spec.options[optIdx];
+  if (!opt) return;
+
+  if (opt.needsNote) {
+    if (!fromModal) openDecisionQueue(cardId);
+    const notes = loadNotes();
+    const cur = notes[cardId] || { tag: opt.tag || 'Change', text: '' };
+    const nextText = cur.text && cur.text.trim() ? cur.text : (opt.message || '');
+    notes[cardId] = { ...cur, tag: opt.tag || 'Change', text: nextText };
+    saveNotes(notes);
+    openModal(cardId, { keepQueue: Boolean(activeDecisionQueue) });
+    const ta = document.getElementById('m-note-text');
+    if (ta) {
+      ta.focus();
+      try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch {}
+      if (typeof ta.scrollIntoView === 'function') ta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    flashToast('Add a quick detail below, then tap Send ⚡');
+    return;
+  }
+
+  const defBot = inferGoalAttribution(c).bot.split(' ')[0];
+  const doSend = async () => {
+    const res = await postToOrcaWebhook({
+      targetBot: defBot,
+      tag: opt.tag || 'Approve',
+      comment: opt.message || opt.label,
+      decisionChoice: opt.label,
+      goal: buildGoalContextPayload(c)
+    });
+    if (res.ok) {
+      decidedMap[cardId] = opt.label;
+      flashToast(`Decision sent to ${defBot} ⚡`);
+      renderNeedsMePopup();
+      if (activeDecisionQueue) {
+        const nextUndecided = activeDecisionQueue.ids.findIndex((id, i) => i > activeDecisionQueue.idx && !decidedMap[id]);
+        const anyUndecided = nextUndecided !== -1 ? nextUndecided : activeDecisionQueue.ids.findIndex((id) => !decidedMap[id]);
+        if (anyUndecided !== -1) {
+          activeDecisionQueue.idx = anyUndecided;
+          openModal(activeDecisionQueue.ids[anyUndecided], { keepQueue: true });
+        } else {
+          activeDecisionQueue = null;
+          closeModal();
+          flashToast('All pending decisions sent ⚡');
+        }
+      } else if (fromModal) {
+        closeModal();
+      }
+    } else {
+      flashToast(`Dispatch failed (${res.reason})`);
+    }
+  };
+  if (!isDispatchConnected()) openDispatchModal(doSend);
+  else await doSend();
+}
+
 function renderNeedsMePopup() {
   const box = document.getElementById('needs-me-popup');
   if (!box) return;
-  const base = activeProjectFilter === 'all' ? CARDS : CARDS.filter((c) => c.project === activeProjectFilter);
-  const items = base.filter((c) => c.status === 'needs_me');
+  const items = getNeedsMeCards();
   if (!items.length || needsPopupDismissed) {
     box.classList.remove('open');
     box.innerHTML = '';
@@ -7379,35 +7576,55 @@ function renderNeedsMePopup() {
           <span class="s-dot needs_me" aria-hidden="true"></span>
           <span>Needs Your Decision (${items.length})</span>
         </div>
-        <div class="needs-popup-sub">These goals are paused waiting on your input — click any item to inspect premises, tradeoffs &amp; reply.</div>
+        <div class="needs-popup-sub">Click a quick option below to send your decision immediately, or step through all items in sequence.</div>
       </div>
       <div class="needs-popup-actions">
-        <button type="button" class="btn sm primary" id="needs-popup-focus">Focus Needs Me</button>
+        <button type="button" class="btn sm primary" id="needs-popup-review-all">Review All (${items.length}) →</button>
+        <button type="button" class="btn sm" id="needs-popup-focus">Focus Column</button>
         <button type="button" class="btn sm" id="needs-popup-hide">Hide</button>
       </div>
     </div>
     <div class="needs-popup-list">
-      ${items.map((c) => `
-        <button type="button" class="needs-row" data-needs-id="${escapeHtml(c.id)}">
-          <div class="needs-row-main">
-            <div class="c-badges">
-              <span class="proj-chip">${escapeHtml(c.project)}</span>
-              <span class="c-time">${escapeHtml(c.updatedAt)}</span>
+      ${items.map((c) => {
+        const spec = getDecisionSpec(c);
+        const sentChoice = decidedMap[c.id] || '';
+        return `
+          <div class="needs-card${sentChoice ? ' decided' : ''}">
+            <button type="button" class="needs-card-top" data-needs-id="${escapeHtml(c.id)}">
+              <div class="needs-row-main">
+                <div class="c-badges">
+                  <span class="proj-chip">${escapeHtml(c.project)}</span>
+                  <span class="c-time">${escapeHtml(c.updatedAt)}</span>
+                  ${sentChoice ? `<span class="status-pill complete">✓ Sent</span>` : ''}
+                </div>
+                <div class="needs-row-goal">${escapeHtml(c.goal)}</div>
+                <div class="needs-row-note">${escapeHtml(spec.question)}</div>
+              </div>
+              <span class="needs-row-cta">Inspect →</span>
+            </button>
+            <div class="needs-opts">
+              ${spec.options.map((opt, oi) => {
+                const isSent = sentChoice === opt.label;
+                const cls = isSent ? 'dec-opt-btn sent' : (opt.recommended ? 'dec-opt-btn rec' : 'dec-opt-btn');
+                return `<button type="button" class="${cls}" data-quick-card="${escapeHtml(c.id)}" data-quick-opt="${oi}">${isSent ? '✓ ' : ''}${escapeHtml(opt.label)}</button>`;
+              }).join('')}
             </div>
-            <div class="needs-row-goal">${escapeHtml(c.goal)}</div>
-            ${c.shortResult ? `<div class="needs-row-note">${escapeHtml(c.shortResult)}</div>` : ''}
           </div>
-          <span class="needs-row-cta">Review →</span>
-        </button>
-      `).join('')}
+        `;
+      }).join('')}
     </div>
   `;
+  const reviewAllBtn = document.getElementById('needs-popup-review-all');
+  if (reviewAllBtn) reviewAllBtn.onclick = () => openDecisionQueue(items[0].id);
   const focusBtn = document.getElementById('needs-popup-focus');
   if (focusBtn) focusBtn.onclick = () => { activeStatusFilter = 'needs_me'; renderAll(); };
   const hideBtn = document.getElementById('needs-popup-hide');
   if (hideBtn) hideBtn.onclick = () => { needsPopupDismissed = true; renderNeedsMePopup(); };
   box.querySelectorAll('[data-needs-id]').forEach((btn) => {
-    btn.onclick = () => openModal(btn.dataset.needsId);
+    btn.onclick = () => openDecisionQueue(btn.dataset.needsId);
+  });
+  box.querySelectorAll('[data-quick-card]').forEach((btn) => {
+    btn.onclick = () => triggerQuickDecision(btn.dataset.quickCard, Number(btn.dataset.quickOpt), false);
   });
 }
 
@@ -7821,9 +8038,18 @@ const MS_LABEL = {
   cancelled: 'Cancelled'
 };
 
-function openModal(id) {
+function openModal(id, opts) {
   const c = CARDS.find((x) => x.id === id);
   if (!c) return;
+  if (!opts || !opts.keepQueue) {
+    if (c.status === 'needs_me') {
+      const nIds = getNeedsMeCards().map((x) => x.id);
+      const nIdx = nIds.indexOf(id);
+      activeDecisionQueue = nIdx !== -1 ? { ids: nIds, idx: nIdx } : null;
+    } else {
+      activeDecisionQueue = null;
+    }
+  }
   lastFocusedEl = document.activeElement;
   const notes = loadNotes();
   const saved = notes[id] || { tag: 'Note', text: '' };
@@ -7833,6 +8059,11 @@ function openModal(id) {
   const modalElapsedCls = timing.mode === 'live' ? 'live' : (timing.mode === 'frozen' ? 'frozen' : 'muted');
   const modalElapsedAttr = timing.mode === 'live' ? ` data-elapsed-start="${escapeHtml(timing.startIso)}"` : '';
   const modalLiveDot = timing.mode === 'live' ? '<span class="live-dot" aria-hidden="true"></span>' : '';
+  const isNeedsMe = c.status === 'needs_me';
+  const decSpec = isNeedsMe ? getDecisionSpec(c) : null;
+  const sentChoice = decidedMap[c.id] || '';
+  const qLen = activeDecisionQueue ? activeDecisionQueue.ids.length : 0;
+  const qIdx = activeDecisionQueue ? activeDecisionQueue.idx : 0;
 
   const modalEl = document.getElementById('modal-content');
   modalEl.innerHTML = `
@@ -7847,6 +8078,32 @@ function openModal(id) {
       </div>
       <button type="button" class="m-close" id="m-close-btn" aria-label="Close detail sheet"><span class="kbd">Esc</span> ×</button>
     </div>
+
+    ${isNeedsMe && decSpec ? `
+      <div class="m-decision-box">
+        <div class="m-dec-nav">
+          <span class="m-dec-step">
+            <span class="s-dot needs_me" aria-hidden="true"></span>
+            <span>${qLen > 0 ? `Decision ${qIdx + 1} of ${qLen}` : 'Needs Your Decision'}</span>
+            ${sentChoice ? '<span class="status-pill complete">✓ Sent</span>' : ''}
+          </span>
+          ${qLen > 1 ? `
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn sm" id="m-dec-prev" ${qIdx <= 0 ? 'disabled' : ''}>← Prev</button>
+              <button type="button" class="btn sm" id="m-dec-next" ${qIdx >= qLen - 1 ? 'disabled' : ''}>Next →</button>
+            </div>
+          ` : ''}
+        </div>
+        <div class="needs-q">${escapeHtml(decSpec.question)}</div>
+        <div class="m-dec-opts">
+          ${decSpec.options.map((opt, oi) => {
+            const isSent = sentChoice === opt.label;
+            const cls = isSent ? 'dec-opt-btn sent' : (opt.recommended ? 'dec-opt-btn rec' : 'dec-opt-btn');
+            return `<button type="button" class="${cls}" data-m-dec-opt="${oi}">${isSent ? '✓ ' : ''}${escapeHtml(opt.label)}</button>`;
+          }).join('')}
+        </div>
+      </div>
+    ` : ''}
 
     <div class="m-timing" data-timing-mode="${timing.mode}">
       <div class="c-tcell">
@@ -7974,6 +8231,27 @@ function openModal(id) {
 
   document.getElementById('modal-backdrop').classList.add('open');
   document.getElementById('m-close-btn').onclick = closeModal;
+  const decPrev = document.getElementById('m-dec-prev');
+  if (decPrev && activeDecisionQueue) {
+    decPrev.onclick = () => {
+      if (activeDecisionQueue.idx > 0) {
+        activeDecisionQueue.idx -= 1;
+        openModal(activeDecisionQueue.ids[activeDecisionQueue.idx], { keepQueue: true });
+      }
+    };
+  }
+  const decNext = document.getElementById('m-dec-next');
+  if (decNext && activeDecisionQueue) {
+    decNext.onclick = () => {
+      if (activeDecisionQueue.idx < activeDecisionQueue.ids.length - 1) {
+        activeDecisionQueue.idx += 1;
+        openModal(activeDecisionQueue.ids[activeDecisionQueue.idx], { keepQueue: true });
+      }
+    };
+  }
+  modalEl.querySelectorAll('[data-m-dec-opt]').forEach((btn) => {
+    btn.onclick = () => triggerQuickDecision(id, Number(btn.dataset.mDecOpt), true);
+  });
   modalEl.focus();
 
   let curTag = saved.tag || 'Note';
@@ -8858,7 +9136,13 @@ if (rNowBtn) rNowBtn.onclick = () => safeBoardReload(true);
       pill.style.transform = '';
       pill.className = 'ptr-pill refreshing';
       pill.textContent = '↻ Refreshing…';
-      setTimeout(() => safeBoardReload(true), 120);
+      setTimeout(async () => {
+        try { await safeBoardReload(true); } finally {
+          pill.style.transform = '';
+          pill.className = 'ptr-pill';
+          pill.textContent = '↓ Pull to refresh';
+        }
+      }, 120);
     } else {
       pill.style.transform = '';
       pill.className = 'ptr-pill';
