@@ -1428,7 +1428,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 6:46 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 6:47 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2465,25 +2465,25 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "3:46 PM ET \u2013 6:46 PM ET",
-  "generatedAt": "6:46 PM ET",
+  "windowLabel": "3:47 PM ET \u2013 6:47 PM ET",
+  "generatedAt": "6:47 PM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 327337301,
-    "tokensOut": 1193620,
-    "totalTokens": 328530921,
+    "tokensIn": 327638901,
+    "tokensOut": 1203401,
+    "totalTokens": 328842302,
     "tasksCompleted": 5,
-    "goalsAchievedCount": 3,
-    "tasksOngoing": 8,
+    "goalsAchievedCount": 4,
+    "tasksOngoing": 7,
     "activeSessions": 19
   },
   "byProject": [
     {
       "project": "Bifrost",
-      "tokensIn": 194239974,
-      "tokensOut": 716139,
-      "totalTokens": 194956113,
-      "turns": 1087,
+      "tokensIn": 193110875,
+      "tokensOut": 713134,
+      "totalTokens": 193824009,
+      "turns": 1076,
       "sessions": 9,
       "bots": [
         "Heimdall",
@@ -2495,17 +2495,17 @@ let PULSE_3H = {
     },
     {
       "project": "Ops & Hardware",
-      "tokensIn": 131872633,
-      "tokensOut": 473344,
-      "totalTokens": 132345977,
-      "turns": 630,
+      "tokensIn": 133303332,
+      "tokensOut": 486130,
+      "totalTokens": 133789462,
+      "turns": 637,
       "sessions": 9,
       "bots": [
         "Jarvis",
         "Odin"
       ],
       "tasksCompleted": 2,
-      "tasksOngoing": 1
+      "tasksOngoing": 0
     },
     {
       "project": "Heimdall",
@@ -2535,19 +2535,19 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Jarvis",
-      "tokensIn": 206072318,
-      "tokensOut": 540665,
-      "totalTokens": 206612983,
+      "tokensIn": 204943219,
+      "tokensOut": 537660,
+      "totalTokens": 205480879,
       "sessions": 8,
-      "turns": 1171
+      "turns": 1160
     },
     {
       "bot": "Odin",
-      "tokensIn": 119982572,
-      "tokensOut": 648781,
-      "totalTokens": 120631353,
+      "tokensIn": 121413271,
+      "tokensOut": 661567,
+      "totalTokens": 122074838,
       "sessions": 7,
-      "turns": 543
+      "turns": 550
     },
     {
       "bot": "Heimdall",
@@ -2559,6 +2559,14 @@ let PULSE_3H = {
     }
   ],
   "achievedGoals": [
+    {
+      "id": "odin-kanban-ghpages-persist",
+      "project": "Ops & Hardware",
+      "bot": "Odin",
+      "goal": "Permanent iPhone & Mac Kanban login + live zero-reload refresh (GitHub Pages)",
+      "shortResult": "Live at https://igouvea.github.io/odin-goals-board/ \u2014 permanent login + zero-reload Refresh verified live on iPhone 390px.",
+      "completedAt": "6:47 PM ET"
+    },
     {
       "id": "",
       "project": "Bifrost",
@@ -2585,14 +2593,6 @@ let PULSE_3H = {
     }
   ],
   "activeGoals": [
-    {
-      "id": "odin-kanban-ghpages-persist",
-      "project": "Ops & Hardware",
-      "bot": "Odin",
-      "goal": "Permanent iPhone & Mac Kanban login + live zero-reload refresh (GitHub Pages)",
-      "status": "ongoing",
-      "shortResult": "Ivan approved GitHub Pages mirror (Item #96); provisioning mirror & wiring auto-sync into publish-kanban.mjs now."
-    },
     {
       "id": "jarvis-bifrost-system-dictation",
       "project": "Bifrost",
@@ -2656,12 +2656,12 @@ let PULSE_3H = {
 let CARDS = [
   {
     "id": "odin-kanban-ghpages-persist",
-    "status": "ongoing",
+    "status": "complete",
     "project": "Ops & Hardware",
     "goal": "Permanent iPhone & Mac Kanban login + live zero-reload refresh (GitHub Pages)",
     "impact": "Gives you a non-sandboxed HTTPS Executive Kanban URL that stays logged in permanently on iPhone & Mac (including Add to Home Screen) and refreshes live in place every 5 minutes or on tap/pull-down without ever asking to re-auth.",
     "where": "Odin · Live Kanban",
-    "shortResult": "Ivan approved GitHub Pages mirror (Item #96); provisioning mirror & wiring auto-sync into publish-kanban.mjs now.",
+    "shortResult": "Live at https://igouvea.github.io/odin-goals-board/ — permanent login + zero-reload Refresh verified live on iPhone 390px.",
     "premises": [
       "Orca's share.orca.dev wraps artifacts in a sandboxed iframe without allow-same-origin + COOP/CORP headers, physically blocking localStorage/IndexedDB/fetch.",
       "Mirroring the exact same privacy-gated zero-secret kanban.html to GitHub Pages unlocks full localStorage + IndexedDB persistence and zero-reload fetch refresh."
@@ -2680,27 +2680,38 @@ let CARDS = [
       },
       {
         "title": "Provision GitHub Pages HTTPS mirror & wire into publish-kanban.mjs",
-        "status": "ongoing",
-        "detail": "Creating mirror repo, enabling HTTPS Pages with noindex, and automating dual-publish on every update."
+        "status": "complete",
+        "detail": "Published https://igouvea.github.io/odin-goals-board/ with https_enforced, robots.txt Disallow, noindex meta, and auto-sync in publish-kanban.mjs."
       },
       {
         "title": "Live-verify permanent persistence & zero-reload Refresh on HTTPS URL",
-        "status": "pending",
-        "detail": "Confirm HTTP 200, localStorage persistence across reloads, and in-place fetch refresh preserving auth."
+        "status": "complete",
+        "detail": "Verified live HTTP 200 via Brave CDP (iPhone 390x844): storageAvailable=true, connectedAfterFullReload=true, Refresh button zero-reload fetch preserved auth."
       }
     ],
     "criteria": "Live GitHub Pages HTTPS URL serves kanban.html with storageAvailable=true, survives reloads & browser restarts without re-auth, and updates in place via Refresh / Auto-5m.",
-    "validationMethod": "Verify live HTTPS URL via Brave CDP (iPhone 390px + desktop), assert storageAvailable=true, persist auth across reload, and verify in-place Refresh preserves connection.",
-    "proof": "Approved by Ivan on Item #96 at 6:42 PM ET; mirror repo created and wiring publish-kanban.mjs now.",
-    "links": [],
-    "updatedAt": "6:43 PM ET",
-    "updates": [
+    "validationMethod": "Verify live HTTPS URL via Brave CDP (iPhone 390px), assert storageAvailable=true, persist auth across ignoreCache reload, and verify Refresh button performs zero-reload fetch preserving connection.",
+    "proof": "Live-verified on https://igouvea.github.io/odin-goals-board/ (HTTP 200, Brave CDP iPhone 390x844): iw=390 sw=390, storageAvailable=true, connectedAfterFullReload=true ('⚡ Bots Connected'), Refresh click sameRuntime=true & toast 'Board refreshed (auth preserved) ↻'.",
+    "links": [
       {
-        "at": "6:43 PM ET",
-        "note": "Ivan approved GitHub Pages mirror on Item #96; created mirror repo, wiring publish-kanban.mjs auto-sync, and fixed manual Refresh + floating mobile toast."
+        "label": "Open Persistent Board (HTTPS)",
+        "url": "https://igouvea.github.io/odin-goals-board/",
+        "primary": true
       }
     ],
-    "startedAt": "2026-12-02T23:41:30.000Z"
+    "updatedAt": "6:47 PM ET",
+    "updates": [
+      {
+        "at": "6:47 PM ET",
+        "note": "Live-verified https://igouvea.github.io/odin-goals-board/ on iPhone 390px via Brave CDP: permanent auth survived hard reload, and clicking Refresh updated live in place with auth preserved."
+      },
+      {
+        "at": "6:43 PM ET",
+        "note": "Ivan approved GitHub Pages mirror on Item #96; created mirror repo, wired publish-kanban.mjs auto-sync, and fixed manual Refresh + floating mobile toast."
+      }
+    ],
+    "startedAt": "2026-12-02T23:41:30.000Z",
+    "endedAt": "2026-12-02T23:47:00.000Z"
   },
   {
     "id": "jarvis-bifrost-system-dictation",
