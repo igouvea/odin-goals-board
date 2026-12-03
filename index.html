@@ -1876,7 +1876,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 5:23 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 5:24 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2959,25 +2959,38 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "2:23 AM ET \u2013 5:23 AM ET",
-  "generatedAt": "5:23 AM ET",
+  "windowLabel": "2:24 AM ET \u2013 5:24 AM ET",
+  "generatedAt": "5:24 AM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 1088019,
-    "tokensOut": 18654,
-    "totalTokens": 1106673,
+    "tokensIn": 2753835,
+    "tokensOut": 27392,
+    "totalTokens": 2781227,
     "tasksCompleted": 0,
     "goalsAchievedCount": 0,
-    "tasksOngoing": 4,
-    "activeSessions": 5
+    "tasksOngoing": 5,
+    "activeSessions": 6
   },
   "byProject": [
     {
+      "project": "Bifrost",
+      "tokensIn": 1957836,
+      "tokensOut": 7045,
+      "totalTokens": 1964881,
+      "turns": 6,
+      "sessions": 1,
+      "bots": [
+        "Odin"
+      ],
+      "tasksCompleted": 0,
+      "tasksOngoing": 3
+    },
+    {
       "project": "Ops & Hardware",
-      "tokensIn": 1029205,
-      "tokensOut": 15990,
-      "totalTokens": 1045195,
-      "turns": 5,
+      "tokensIn": 737185,
+      "tokensOut": 17683,
+      "totalTokens": 754868,
+      "turns": 11,
       "sessions": 3,
       "bots": [
         "Jarvis",
@@ -3000,17 +3013,6 @@ let PULSE_3H = {
       "tasksOngoing": 0
     },
     {
-      "project": "Bifrost",
-      "tokensIn": 0,
-      "tokensOut": 0,
-      "totalTokens": 0,
-      "turns": 0,
-      "sessions": 0,
-      "bots": [],
-      "tasksCompleted": 0,
-      "tasksOngoing": 2
-    },
-    {
       "project": "Mac Superpowers",
       "tokensIn": 0,
       "tokensOut": 0,
@@ -3025,11 +3027,11 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Odin",
-      "tokensIn": 1004639,
-      "tokensOut": 15134,
-      "totalTokens": 1019773,
-      "sessions": 2,
-      "turns": 4
+      "tokensIn": 2670455,
+      "tokensOut": 23872,
+      "totalTokens": 2694327,
+      "sessions": 3,
+      "turns": 16
     },
     {
       "bot": "Heimdall",
@@ -3050,6 +3052,14 @@ let PULSE_3H = {
   ],
   "achievedGoals": [],
   "activeGoals": [
+    {
+      "id": "bifrost-full-pipeline-live-render-audit",
+      "project": "Bifrost",
+      "bot": "Odin",
+      "goal": "Full Live Pipeline & Render Audit \u2014 Command Center, Mac Superpowers & LinearMouse in Bifrost",
+      "status": "ongoing",
+      "shortResult": "Auditing all Command Center, Mac Superpowers, and LinearMouse pipelines with full tests, binary/signing checks, and real live macOS window screenshots."
+    },
     {
       "id": "bifrost-double-globe-rich-transcript",
       "project": "Bifrost",
@@ -3799,6 +3809,53 @@ let INBOX_THREADS = [
 ];
 
 let CARDS = [
+  {
+    "id": "bifrost-full-pipeline-live-render-audit",
+    "status": "ongoing",
+    "project": "Bifrost",
+    "goal": "Full Live Pipeline & Render Audit — Command Center, Mac Superpowers & LinearMouse in Bifrost",
+    "impact": "Validates every integrated pipeline and actually renders live macOS windows across all 3 migrated apps so nothing is broken, hidden behind frost, or silently un-wired before you retire the old apps.",
+    "where": "Odin · Bifrost Live Audit Worker (Item #103)",
+    "shortResult": "Auditing all Command Center, Mac Superpowers, and LinearMouse pipelines with full tests, binary/signing checks, and real live macOS window screenshots.",
+    "premises": [
+      "Every integrated pipeline must be validated at runtime (tests, helpers, permissions, event hooks) AND visually verified via real live macOS window screenshots — not offscreen mocks.",
+      "Report exact Pass / Partial / Broken status per pipeline so any gap gets fixed immediately."
+    ],
+    "risks": [
+      "Subtle live macOS window z-order, focus, or feature-wiring regressions can slip past unit tests if windows are not actually rendered live."
+    ],
+    "tradeoffs": [
+      "Running a single serialized desktop render pass avoids GUI focus collisions while still covering all 3 suites thoroughly."
+    ],
+    "milestones": [
+      {
+        "title": "Validate all Command Center pipelines + live macOS renders (Launcher, Orca, Dictation, Annotation, Meetings, Settings)",
+        "status": "ongoing",
+        "detail": "Testing pipelines + live screencapture -l verification."
+      },
+      {
+        "title": "Validate all Mac Superpowers pipelines + live macOS renders (Devices, Profiles, Macros, Grouped Layouts, Snippets)",
+        "status": "ongoing",
+        "detail": "Testing pipelines + live screencapture -l verification."
+      },
+      {
+        "title": "Validate all LinearMouse pipelines + live macOS renders (Scroll, Pointer, Buttons, Scope, Trace, Import, Light/Dark)",
+        "status": "ongoing",
+        "detail": "Testing pipelines + live screencapture -l verification and surfacing proofs to Inbox."
+      }
+    ],
+    "criteria": "Complete Pass/Partial/Broken audit matrix covering all 3 integrated suites with full test execution, signed app verification, and visually inspected live macOS window screenshots surfaced in Kanban Inbox.",
+    "validationMethod": "Full swift test + codesign/helper verification + real live macOS screencapture -l visual inspection across every window.",
+    "proof": "Orca Item #103 created and read-only live audit worker launched on Bifrost main.",
+    "updatedAt": "5:24 AM ET",
+    "updates": [
+      {
+        "at": "5:24 AM ET",
+        "note": "Launched full live pipeline & render audit worker (Item #103) covering Command Center, Mac Superpowers, and LinearMouse inside Bifrost."
+      }
+    ],
+    "startedAt": "2026-12-03T10:24:45.391Z"
+  },
   {
     "id": "bifrost-double-globe-rich-transcript",
     "status": "ongoing",
