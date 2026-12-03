@@ -1876,7 +1876,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Thursday, Dec 3, 2026 · 11:44 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Thursday, Dec 3, 2026 · 11:52 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2104,6 +2104,7 @@
           <div class="inbox-head-sub" id="inbox-head-sub">Threaded visual proofs, PDFs, and downloadable files surfaced by Odin — tap any image to zoom or download.</div>
         </div>
         <div class="inbox-thread-actions">
+          <button type="button" class="btn sm" id="inbox-archive-toggle" aria-pressed="false">Archive</button>
           <button type="button" class="btn sm" id="inbox-unread-toggle">Unread Only: Off</button>
           <button type="button" class="btn sm" id="inbox-mark-all-read">Mark All Read</button>
         </div>
@@ -2992,13 +2993,13 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "8:44 AM ET \u2013 11:44 AM ET",
-  "generatedAt": "11:44 AM ET",
+  "windowLabel": "8:52 AM ET \u2013 11:52 AM ET",
+  "generatedAt": "11:52 AM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 7051347,
-    "tokensOut": 26569,
-    "totalTokens": 7077916,
+    "tokensIn": 12011023,
+    "tokensOut": 36992,
+    "totalTokens": 12048015,
     "tasksCompleted": 0,
     "goalsAchievedCount": 0,
     "tasksOngoing": 3,
@@ -3007,10 +3008,10 @@ let PULSE_3H = {
   "byProject": [
     {
       "project": "Ops & Hardware",
-      "tokensIn": 7051347,
-      "tokensOut": 26569,
-      "totalTokens": 7077916,
-      "turns": 56,
+      "tokensIn": 12011023,
+      "tokensOut": 36992,
+      "totalTokens": 12048015,
+      "turns": 85,
       "sessions": 4,
       "bots": [
         "Jarvis",
@@ -3045,11 +3046,11 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Jarvis",
-      "tokensIn": 5473224,
-      "tokensOut": 12629,
-      "totalTokens": 5485853,
+      "tokensIn": 10432900,
+      "tokensOut": 23052,
+      "totalTokens": 10455952,
       "sessions": 1,
-      "turns": 42
+      "turns": 71
     },
     {
       "bot": "Odin",
@@ -3601,6 +3602,7 @@ let INBOX_THREADS = [
   },
   {
     "id": "bifrost-design-reshuffle-2026-12-02",
+    "resolution": "decided",
     "title": "Bifrost UI Reshuffle — 5 Liquid Glass Options per Window (25 Total)",
     "bot": "Odin",
     "project": "Bifrost",
@@ -10044,14 +10046,15 @@ function openModal(id, opts) {
       if (!flatAtts.length) return '';
       const thRef = (c.inboxThreadId && Array.isArray(INBOX_THREADS) && INBOX_THREADS.find((t) => t.id === c.inboxThreadId))
         || { id: c.id, title: c.goal, project: c.project, bot: inferGoalAttribution(c).bot.split(' ')[0] };
+      const isArchived = Boolean(inboxResolution(thRef));
       let runIdx = 0;
       return `
         <div class="m-att-box" data-m-att-thread="${escapeHtml(thRef.id)}">
           <div class="m-att-head">
-            <div class="m-sec-title" style="margin-bottom:0;">Select Options &amp; Visual Proof (${flatAtts.length})</div>
+            <div class="m-sec-title" style="margin-bottom:0;">${isArchived ? 'Archived Attachments' : 'Select Options &amp; Visual Proof'} (${flatAtts.length})</div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="btn sm primary" id="m-open-lb-first">View Fullscreen Gallery →</button>
-              <button type="button" class="btn sm" id="m-jump-inbox">Open Inbox Tab</button>
+              <button type="button" class="btn sm" id="m-jump-inbox">${isArchived ? 'Open Archive' : 'Open Inbox Tab'}</button>
             </div>
           </div>
           ${renderSelectionTrayHtml(thRef, 'modal')}
@@ -10078,7 +10081,7 @@ function openModal(id, opts) {
                           ${it.size ? `<div style="font-size:10.5px;color:var(--faint);font-family:var(--font-mono);">${escapeHtml(it.size)}</div>` : ''}
                         </div>
                         <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-                          <button type="button" class="btn-pick${isSel ? ' picked' : ''}" data-m-sel-idx="${thisIdx}">${isSel ? '✓ Selected' : 'Select'}</button>
+                          ${isArchived ? '' : `<button type="button" class="btn-pick${isSel ? ' picked' : ''}" data-m-sel-idx="${thisIdx}">${isSel ? '✓ Selected' : 'Select'}</button>`}
                           <a class="inbox-dl-link" href="${escapeHtml(url)}" download="${escapeHtml((it.file || '').split('/').pop() || 'shot.webp')}" title="Download">⬇</a>
                         </div>
                       </div>
@@ -10214,8 +10217,8 @@ function openModal(id, opts) {
   if (jumpInbox) {
     jumpInbox.onclick = () => {
       closeModal();
-      const tb = document.querySelector('.tab-btn[data-view="inbox"]');
-      if (tb) tb.click();
+      const thread = modalFlatAtts[0]?.threadRef;
+      openInbox(Boolean(inboxResolution(thread)), thread?.id);
     };
   }
   modalEl.querySelectorAll('[data-m-att-idx]').forEach((btn) => {
@@ -11106,8 +11109,25 @@ if (sendAllBtn) {
 const INBOX_SEEN_KEY = 'odin_kanban_inbox_seen_v1';
 let memoryInboxSeen = {};
 let inboxUnreadOnly = false;
+let inboxArchiveVisible = false;
 let lightboxItems = [];
 let lightboxIdx = 0;
+
+function inboxResolution(thread) {
+  if (!thread) return '';
+  const current = INBOX_THREADS.find((t) => t.id === thread.id) || thread;
+  if (current.resolution) return current.resolution;
+  const goals = CARDS.filter((card) => card.inboxThreadId === current.id);
+  if (!goals.length || goals.some((card) => card.status !== 'complete' && card.status !== 'cancelled')) return '';
+  return goals.some((card) => card.status === 'complete') ? 'completed' : 'irrelevant';
+}
+
+function openInbox(archive = false, threadId) {
+  inboxArchiveVisible = archive;
+  renderInbox();
+  document.querySelector('.tab-btn[data-view="inbox"]')?.click();
+  if (threadId) document.getElementById(`inbox-thread-${threadId}`)?.scrollIntoView?.({ block: 'start' });
+}
 
 function loadInboxSeen() {
   try {
@@ -11200,7 +11220,7 @@ function getShortOptionCode(label) {
 }
 
 function toggleInboxOptionSelection(thread, sectionTitle, item) {
-  if (!thread || !item) return;
+  if (!thread || !item || inboxResolution(thread)) return;
   const all = { ...loadInboxSelections() };
   const cur = { ...(all[thread.id] || {}) };
   if (cur[sectionTitle] && cur[sectionTitle].label === item.label) {
@@ -11247,6 +11267,7 @@ function formatSelectionsMessage(thread, extraNote) {
 }
 
 function renderSelectionTrayHtml(thread, scopeId) {
+  if (inboxResolution(thread)) return '';
   const selMap = getThreadSelections(thread.id);
   const entries = Object.entries(selMap);
   const totalGroups = (thread.sections || []).length;
@@ -11347,6 +11368,10 @@ async function sendInboxComment(thread, commentText, triggerBtn, inputEl) {
   if (!msg || !thread) return { ok: false, reason: 'empty' };
   const targetBot = thread.bot || 'Odin';
   const doSend = async () => {
+    if (inboxResolution(thread)) {
+      flashToast('This Inbox thread is archived.');
+      return { ok: false, reason: 'archived' };
+    }
     if (triggerBtn) triggerBtn.disabled = true;
     try {
       const res = await postToOrcaWebhook({
@@ -11399,8 +11424,9 @@ function renderLightbox() {
   if (sub) sub.textContent = [item.sectionTitle, item.caption, item.size].filter(Boolean).join(' · ');
   if (dl) { dl.href = url; dl.setAttribute('download', item.downloadName || (item.file || '').split('/').pop() || 'download'); }
   if (openTab) openTab.href = url;
+  const canSelect = item.threadRef && !inboxResolution(item.threadRef);
   if (pickBtn) {
-    if (item.threadRef) {
+    if (canSelect) {
       const secTitle = item.sectionTitle || 'Options';
       const isSel = isInboxOptionSelected(item.threadRef.id, secTitle, item.label);
       pickBtn.style.display = 'inline-flex';
@@ -11414,7 +11440,7 @@ function renderLightbox() {
   }
   if (sendSelBtn) {
     const selEntries = item.threadRef ? Object.entries(getThreadSelections(item.threadRef.id)) : [];
-    if (item.threadRef && selEntries.length) {
+    if (canSelect && selEntries.length) {
       sendSelBtn.style.display = 'inline-flex';
       sendSelBtn.textContent = `Send Selected (${selEntries.length}) to ${item.threadRef.bot || 'Odin'} ⚡`;
       sendSelBtn.onclick = async () => {
@@ -11465,7 +11491,7 @@ if (typeof document.addEventListener === 'function') {
 function renderInboxTopStrip() {
   const wrap = document.getElementById('inbox-top-strip');
   if (!wrap) return;
-  const threads = Array.isArray(INBOX_THREADS) ? INBOX_THREADS : [];
+  const threads = INBOX_THREADS.filter((thread) => !inboxResolution(thread));
   if (!threads.length) {
     wrap.style.display = 'none';
     return;
@@ -11543,7 +11569,7 @@ function renderInboxTopStrip() {
     const tog = wrap.querySelector('#inbox-top-toggle');
     if (tog) tog.onclick = () => { inboxTopCollapsed = false; renderInboxTopStrip(); };
     const openFull = wrap.querySelector('#inbox-top-open-full');
-    if (openFull) openFull.onclick = () => { const tb = document.querySelector('.tab-btn[data-view="inbox"]'); if (tb) tb.click(); };
+    if (openFull) openFull.onclick = () => openInbox();
     return;
   }
 
@@ -11583,7 +11609,7 @@ function renderInboxTopStrip() {
   const tog = wrap.querySelector('#inbox-top-toggle');
   if (tog) tog.onclick = () => { inboxTopCollapsed = true; renderInboxTopStrip(); };
   const openFull = wrap.querySelector('#inbox-top-open-full');
-  if (openFull) openFull.onclick = () => { const tb = document.querySelector('.tab-btn[data-view="inbox"]'); if (tb) tb.click(); };
+  if (openFull) openFull.onclick = () => openInbox();
   wrap.querySelectorAll('[data-inbox-grp]').forEach((btn) => {
     btn.onclick = () => {
       inboxTopActiveGroupKey = btn.getAttribute('data-inbox-grp');
@@ -11607,27 +11633,42 @@ function renderInbox() {
   const badge = document.getElementById('inbox-tab-badge');
   const sub = document.getElementById('inbox-head-sub');
   const seen = loadInboxSeen();
-  const threads = Array.isArray(INBOX_THREADS) ? INBOX_THREADS : [];
-  const unreadCount = threads.filter((t) => !seen[t.id]).length;
+  const active = INBOX_THREADS.filter((thread) => !inboxResolution(thread));
+  const archived = INBOX_THREADS.filter((thread) => inboxResolution(thread));
+  const threads = inboxArchiveVisible ? archived : active;
+  const unreadCount = active.filter((t) => !seen[t.id]).length;
   if (badge) {
     badge.textContent = String(unreadCount);
     badge.classList.toggle('empty', unreadCount === 0);
   }
   const totalAssets = threads.reduce((n, t) => n + (t.sections || []).reduce((m, s) => m + (s.items || []).length, 0), 0);
   if (sub) {
-    sub.textContent = `${threads.length} thread${threads.length === 1 ? '' : 's'} · ${totalAssets} asset${totalAssets === 1 ? '' : 's'} · Tap any image to zoom or download`;
+    sub.textContent = `${threads.length} ${inboxArchiveVisible ? 'archived' : 'active'} · ${totalAssets} attachment${totalAssets === 1 ? '' : 's'}`;
+  }
+  const archiveBtn = document.getElementById('inbox-archive-toggle');
+  if (archiveBtn) {
+    archiveBtn.textContent = inboxArchiveVisible ? 'Back to Inbox' : `Archive (${archived.length})`;
+    archiveBtn.setAttribute('aria-pressed', String(inboxArchiveVisible));
   }
   const toggleBtn = document.getElementById('inbox-unread-toggle');
-  if (toggleBtn) toggleBtn.textContent = inboxUnreadOnly ? 'Unread Only: On' : 'Unread Only: Off';
+  if (toggleBtn) {
+    toggleBtn.style.display = inboxArchiveVisible || !active.length ? 'none' : '';
+    toggleBtn.textContent = inboxUnreadOnly ? 'Unread Only: On' : 'Unread Only: Off';
+  }
+  const markAllBtn = document.getElementById('inbox-mark-all-read');
+  if (markAllBtn) markAllBtn.style.display = inboxArchiveVisible || !active.length ? 'none' : '';
   if (!feed) return;
-  const visible = inboxUnreadOnly ? threads.filter((t) => !seen[t.id]) : threads;
+  const visible = inboxUnreadOnly && !inboxArchiveVisible ? threads.filter((t) => !seen[t.id]) : threads;
   if (!visible.length) {
-    feed.innerHTML = `<div class="inbox-thread"><div class="inbox-thread-summary">${inboxUnreadOnly ? 'All inbox threads are marked read.' : 'No surfaced files or screenshots yet.'}</div></div>`;
+    const message = inboxArchiveVisible ? 'The archive is empty.'
+      : active.length ? 'All inbox threads are marked read.' : 'Nothing needs your attention.';
+    feed.innerHTML = `<div class="inbox-thread"><div class="inbox-thread-summary">${message}</div></div>`;
     return;
   }
   feed.innerHTML = '';
   for (const thread of visible) {
-    const isUnread = !seen[thread.id];
+    const resolution = inboxResolution(thread);
+    const isUnread = !resolution && !seen[thread.id];
     const isPickableThread = /reshuffle|options/i.test(thread.id + ' ' + thread.title);
     const allThreadImages = [];
     for (const sec of (thread.sections || [])) {
@@ -11636,6 +11677,7 @@ function renderInbox() {
       }
     }
     const card = document.createElement('article');
+    card.id = `inbox-thread-${thread.id}`;
     card.className = 'inbox-thread' + (isUnread ? ' unread' : '');
     let imgCursor = 0;
     const sectionsHtml = (thread.sections || []).map((sec) => {
@@ -11657,7 +11699,7 @@ function renderInbox() {
               ${it.caption ? `<div class="inbox-shot-cap">${escapeHtml(it.caption)}</div>` : ''}
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-              <button type="button" class="btn-pick${isSel ? ' picked' : ''}" data-inbox-pick-idx="${idx}">${isSel ? '✓ Selected' : 'Select'}</button>
+              ${resolution ? '' : `<button type="button" class="btn-pick${isSel ? ' picked' : ''}" data-inbox-pick-idx="${idx}">${isSel ? '✓ Selected' : 'Select'}</button>`}
               <a class="inbox-dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}" title="Download (${escapeHtml(it.size || 'file')})">⬇</a>
             </div>
           </div>
@@ -11686,16 +11728,16 @@ function renderInbox() {
       <div class="inbox-thread-top">
         <div>
           <div class="c-badges">
-            <span class="status-pill ${isUnread ? 'needs_me' : 'complete'}"><span class="s-dot ${isUnread ? 'needs_me' : 'complete'}" aria-hidden="true"></span>${isUnread ? 'New in Inbox' : 'Viewed'}</span>
+            <span class="status-pill ${isUnread ? 'needs_me' : 'complete'}"><span class="s-dot ${isUnread ? 'needs_me' : 'complete'}" aria-hidden="true"></span>${resolution ? escapeHtml(resolution[0].toUpperCase() + resolution.slice(1)) : isUnread ? 'New in Inbox' : 'Viewed'}</span>
             <span class="proj-tag">${escapeHtml(thread.project || 'Inbox')}</span>
             <span class="proj-tag">${escapeHtml(thread.bot || 'Odin')} · ${escapeHtml(thread.createdAt || '')}</span>
           </div>
           <div class="inbox-thread-title">${escapeHtml(thread.title)}</div>
           ${thread.summary ? `<div class="inbox-thread-summary">${escapeHtml(thread.summary)}</div>` : ''}
         </div>
-        <div class="inbox-thread-actions">
+        ${resolution ? '' : `<div class="inbox-thread-actions">
           <button type="button" class="btn sm" data-toggle-seen="${escapeHtml(thread.id)}">${isUnread ? '✓ Mark Viewed' : 'Mark Unread'}</button>
-        </div>
+        </div>`}
       </div>
       ${sectionsHtml}
       ${renderSelectionTrayHtml(thread, 'inbox-' + thread.id)}
@@ -11725,13 +11767,20 @@ function renderInbox() {
   }
 }
 
+const inboxArchiveBtn = document.getElementById('inbox-archive-toggle');
+if (inboxArchiveBtn) inboxArchiveBtn.onclick = () => {
+  inboxArchiveVisible = !inboxArchiveVisible;
+  renderInbox();
+};
 const inboxUnreadBtn = document.getElementById('inbox-unread-toggle');
 if (inboxUnreadBtn) inboxUnreadBtn.onclick = () => { inboxUnreadOnly = !inboxUnreadOnly; renderInbox(); };
 const inboxMarkAllBtn = document.getElementById('inbox-mark-all-read');
 if (inboxMarkAllBtn) {
   inboxMarkAllBtn.onclick = () => {
     const cur = loadInboxSeen();
-    for (const t of (INBOX_THREADS || [])) cur[t.id] = Date.now();
+    for (const t of INBOX_THREADS) {
+      if (!inboxResolution(t)) cur[t.id] = Date.now();
+    }
     saveInboxSeen(cur);
     renderInbox();
     renderInboxTopStrip();
@@ -11981,8 +12030,11 @@ if (typeof window !== 'undefined' && window.location && window.location.hash) {
     if (CARDS.some((c) => c.id === targetId)) openModal(targetId);
   } else if (h.startsWith('#tab=')) {
     const viewName = decodeURIComponent(h.slice(5));
-    const tabBtn = document.querySelector(`.tab-btn[data-view="${viewName}"]`);
-    if (tabBtn) tabBtn.click();
+    if (viewName === 'archive') openInbox(true);
+    else {
+      const tabBtn = document.querySelector(`.tab-btn[data-view="${viewName}"]`);
+      if (tabBtn) tabBtn.click();
+    }
   }
 }
 </script>
