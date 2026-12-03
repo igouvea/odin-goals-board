@@ -1876,7 +1876,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 5:37 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 5:41 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2992,26 +2992,26 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "2:37 AM ET \u2013 5:37 AM ET",
-  "generatedAt": "5:37 AM ET",
+  "windowLabel": "2:41 AM ET \u2013 5:41 AM ET",
+  "generatedAt": "5:41 AM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 22640846,
-    "tokensOut": 144300,
-    "totalTokens": 22785146,
-    "tasksCompleted": 0,
-    "goalsAchievedCount": 0,
+    "tokensIn": 27175270,
+    "tokensOut": 180743,
+    "totalTokens": 27356013,
+    "tasksCompleted": 1,
+    "goalsAchievedCount": 1,
     "tasksOngoing": 5,
-    "activeSessions": 8
+    "activeSessions": 9
   },
   "byProject": [
     {
       "project": "Ops & Hardware",
-      "tokensIn": 18564837,
-      "tokensOut": 121564,
-      "totalTokens": 18686401,
-      "turns": 85,
-      "sessions": 5,
+      "tokensIn": 20900979,
+      "tokensOut": 148706,
+      "totalTokens": 21049685,
+      "turns": 98,
+      "sessions": 6,
       "bots": [
         "Jarvis",
         "Odin"
@@ -3021,15 +3021,15 @@ let PULSE_3H = {
     },
     {
       "project": "Bifrost",
-      "tokensIn": 4017195,
-      "tokensOut": 20072,
-      "totalTokens": 4037267,
-      "turns": 12,
+      "tokensIn": 6215477,
+      "tokensOut": 29373,
+      "totalTokens": 6244850,
+      "turns": 18,
       "sessions": 1,
       "bots": [
         "Odin"
       ],
-      "tasksCompleted": 0,
+      "tasksCompleted": 1,
       "tasksOngoing": 3
     },
     {
@@ -3060,11 +3060,11 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Odin",
-      "tokensIn": 22557466,
-      "tokensOut": 140780,
-      "totalTokens": 22698246,
-      "sessions": 5,
-      "turns": 96
+      "tokensIn": 27091890,
+      "tokensOut": 177223,
+      "totalTokens": 27269113,
+      "sessions": 6,
+      "turns": 115
     },
     {
       "bot": "Heimdall",
@@ -3083,15 +3083,24 @@ let PULSE_3H = {
       "turns": 1
     }
   ],
-  "achievedGoals": [],
-  "activeGoals": [
+  "achievedGoals": [
     {
       "id": "bifrost-full-pipeline-live-render-audit",
       "project": "Bifrost",
       "bot": "Odin",
       "goal": "Full Live Pipeline & Render Audit \u2014 Command Center, Mac Superpowers & LinearMouse in Bifrost",
+      "shortResult": "All 55 live macOS windows verified crisp (0 blurred-behind-frost); caught 2 high-severity bugs + 5 polish gaps \u2014 fix worker launched immediately!",
+      "completedAt": "5:41 AM ET"
+    }
+  ],
+  "activeGoals": [
+    {
+      "id": "bifrost-fix-live-audit-defects",
+      "project": "Bifrost",
+      "bot": "Odin",
+      "goal": "Fix All 7 Bifrost Live Audit Findings (LinearMouse Stop, Dictation AX, Shortcuts & Narrow Layouts)",
       "status": "ongoing",
-      "shortResult": "Auditing all Command Center, Mac Superpowers, and LinearMouse pipelines with full tests, binary/signing checks, and real live macOS window screenshots."
+      "shortResult": "Fixing LinearMouse active-session Stop toggle, Dictation Stop AX label (--dictation-fixture), unbound shortcut chips, narrow layout clips & offscreen SDFLayer fixtures."
     },
     {
       "id": "bifrost-double-globe-rich-transcript",
@@ -3130,6 +3139,178 @@ let PULSE_3H = {
 /* PULSE_3H_END */
 
 let INBOX_THREADS = [
+  {
+    "id": "bifrost-live-audit-2026-12-03",
+    "title": "Bifrost Full Live Render Audit — 21 Real macOS Window Captures (All 3 Suites)",
+    "bot": "Odin",
+    "project": "Bifrost",
+    "createdAt": "5:41 AM ET · Dec 3, 2026",
+    "summary": "Real WindowServer screencapture -l live proofs from our full audit of Command Center, Mac Superpowers, and LinearMouse v0.12.0 inside /Applications/Bifrost.app (55 live windows verified; 0 blurred-behind-frost regressions; 2 high-severity bugs + 5 polish items caught and queued in a live fix worker now).",
+    "sections": [
+      {
+        "title": "Command Center Live (11)",
+        "items": [
+          {
+            "type": "image",
+            "label": "Cmd+Space Launcher + ⌘K",
+            "caption": "Live frosted slab with ⌘K actions tray unclipped",
+            "file": "inbox/bifrost-live-audit-2026-12-03/cc-01-launcher-cmdk.webp",
+            "size": "77 KB"
+          },
+          {
+            "type": "image",
+            "label": "Orca · Empty @Odin + Turns",
+            "caption": "Live frosted Orca chat with chronological turns",
+            "file": "inbox/bifrost-live-audit-2026-12-03/cc-02-orca-empty-odin.webp",
+            "size": "32 KB"
+          },
+          {
+            "type": "image",
+            "label": "Orca · Live Voice Waveform",
+            "caption": "Real animated red recording meter inside frosted composer",
+            "file": "inbox/bifrost-live-audit-2026-12-03/cc-03-orca-waveform.webp",
+            "size": "42 KB"
+          },
+          {
+            "type": "image",
+            "label": "Orca · ⌘K Action Palette",
+            "caption": "Clean ⌘K overlay hiding AppKit subviews underneath",
+            "file": "inbox/bifrost-live-audit-2026-12-03/cc-04-orca-cmdk.webp",
+            "size": "33 KB"
+          },
+          {
+            "type": "image",
+            "label": "Dictation · Recording Capsule",
+            "caption": "Crisp waveform + timer pill (Stop AX label fix queued)",
+            "file": "inbox/bifrost-live-audit-2026-12-03/cc-05-dictation-capsule.webp",
+            "size": "5 KB"
+          },
+          {
+            "type": "image",
+            "label": "Dictation · Review Card",
+            "caption": "Crisp frosted single-line review card",
+            "file": "inbox/bifrost-live-audit-2026-12-03/cc-06-dictation-review.webp",
+            "size": "19 KB"
+          },
+          {
+            "type": "image",
+            "label": "Dictation · Reduce Transparency",
+            "caption": "Verified opaque accessibility fallback",
+            "file": "inbox/bifrost-live-audit-2026-12-03/cc-07-dictation-reduce-transparency.webp",
+            "size": "59 KB"
+          },
+          {
+            "type": "image",
+            "label": "Screen Annotation · Tool Pill",
+            "caption": "Live Laser/Keyframes/OCR + waveform + Stop pill",
+            "file": "inbox/bifrost-live-audit-2026-12-03/cc-08-annotation-pill.webp",
+            "size": "7 KB"
+          },
+          {
+            "type": "image",
+            "label": "Screen Annotation · Finish Toast",
+            "caption": "Production 396pt completion toast with all 4 pills",
+            "file": "inbox/bifrost-live-audit-2026-12-03/cc-09-annotation-toast-396.webp",
+            "size": "22 KB"
+          },
+          {
+            "type": "image",
+            "label": "Settings · Two-Column & About",
+            "caption": "Searchable two-column Settings (sidebar width fix queued)",
+            "file": "inbox/bifrost-live-audit-2026-12-03/cc-10-settings-about.webp",
+            "size": "58 KB"
+          },
+          {
+            "type": "image",
+            "label": "Settings · Snapping & Shortcuts",
+            "caption": "Window snapping & global shortcuts panel",
+            "file": "inbox/bifrost-live-audit-2026-12-03/cc-11-settings-snapping.webp",
+            "size": "57 KB"
+          }
+        ]
+      },
+      {
+        "title": "Mac Superpowers Live (2)",
+        "items": [
+          {
+            "type": "image",
+            "label": "App Profile Editor Sheet",
+            "caption": "Edit/delete profiles with real app icons & bundle IDs",
+            "file": "inbox/bifrost-live-audit-2026-12-03/sp-01-profile-editor-sheet.webp",
+            "size": "26 KB"
+          },
+          {
+            "type": "image",
+            "label": "Macros Library · Empty State",
+            "caption": "Clean empty state with Import/New actions",
+            "file": "inbox/bifrost-live-audit-2026-12-03/sp-02-macros-empty.webp",
+            "size": "50 KB"
+          }
+        ]
+      },
+      {
+        "title": "LinearMouse v0.12.0 Live (8)",
+        "items": [
+          {
+            "type": "image",
+            "label": "Scrolling · Logitech HID++ 0x2121",
+            "caption": "Per-axis vertical scrolling + Hi-Res Wheel",
+            "file": "inbox/bifrost-live-audit-2026-12-03/lm-01-scrolling-logitech.webp",
+            "size": "82 KB"
+          },
+          {
+            "type": "image",
+            "label": "Scrolling · Horizontal By Lines",
+            "caption": "Horizontal axis + By Lines deterministic steps",
+            "file": "inbox/bifrost-live-audit-2026-12-03/lm-02-scrolling-horizontal-lines.webp",
+            "size": "82 KB"
+          },
+          {
+            "type": "image",
+            "label": "Scrolling · Pixels + Rule Trace",
+            "caption": "By Pixels + live Rule Precedence Trace",
+            "file": "inbox/bifrost-live-audit-2026-12-03/lm-03-scrolling-pixels-trace.webp",
+            "size": "118 KB"
+          },
+          {
+            "type": "image",
+            "label": "Pointer · Accel, DPI & Revert",
+            "caption": "Hardware DPI, disable accel & Revert (⌃⇧⌘Z)",
+            "file": "inbox/bifrost-live-audit-2026-12-03/lm-04-pointer.webp",
+            "size": "80 KB"
+          },
+          {
+            "type": "image",
+            "label": "Buttons, Chords & Gesture Button",
+            "caption": "Universal Back/Forward, 4-way Gesture & Debouncing",
+            "file": "inbox/bifrost-live-audit-2026-12-03/lm-05-buttons-gestures.webp",
+            "size": "113 KB"
+          },
+          {
+            "type": "image",
+            "label": "Profiles & LinearMouse JSON Import",
+            "caption": "Direct LinearMouse v0.12.0 import & profile review",
+            "file": "inbox/bifrost-live-audit-2026-12-03/lm-06-profiles-import.webp",
+            "size": "144 KB"
+          },
+          {
+            "type": "image",
+            "label": "Session & Diagnostics",
+            "caption": "Live diagnostics (header/⌘K Stop fix queued)",
+            "file": "inbox/bifrost-live-audit-2026-12-03/lm-07-session-diagnostics.webp",
+            "size": "115 KB"
+          },
+          {
+            "type": "image",
+            "label": "Mouse Controls · Light Mode",
+            "caption": "Crisp Light Aqua frosted Liquid Glass",
+            "file": "inbox/bifrost-live-audit-2026-12-03/lm-08-light-mode.webp",
+            "size": "80 KB"
+          }
+        ]
+      }
+    ]
+  },
   {
     "id": "bifrost-command-center-glass-2026-12-03",
     "title": "Bifrost Shipped (PR #3 Merged) · Command Center Layout in New Liquid Glass (19 Renders)",
@@ -3843,13 +4024,59 @@ let INBOX_THREADS = [
 
 let CARDS = [
   {
-    "id": "bifrost-full-pipeline-live-render-audit",
+    "id": "bifrost-fix-live-audit-defects",
     "status": "ongoing",
+    "project": "Bifrost",
+    "goal": "Fix All 7 Bifrost Live Audit Findings (LinearMouse Stop, Dictation AX, Shortcuts & Narrow Layouts)",
+    "impact": "Resolves every functional bug and layout clip caught by the 55-window live audit so Command Center, Mac Superpowers, and LinearMouse pipelines are 100% solid.",
+    "where": "Odin · Bifrost Fix Worker (Item #104)",
+    "shortResult": "Fixing LinearMouse active-session Stop toggle, Dictation Stop AX label (--dictation-fixture), unbound shortcut chips, narrow layout clips & offscreen SDFLayer fixtures.",
+    "premises": [
+      "Every functional bug and visual clip surfaced by the live 55-window audit should be fixed cleanly in one consolidated PR with regression tests."
+    ],
+    "risks": [
+      "Touching Dictation & Mouse UI could affect live glass z-order — must re-verify with real live screencapture -l proofs and --dictation-fixture."
+    ],
+    "tradeoffs": [
+      "Fixing all 7 audit findings together in one clean PR avoids PR churn and gives a single Tier 2 audit + single /Applications/Bifrost.app reinstall."
+    ],
+    "milestones": [
+      {
+        "title": "Fix LinearMouse session.busy Stop toggle & Dictation AX label (--dictation-fixture)",
+        "status": "ongoing",
+        "detail": "High-severity functional fixes + unit tests."
+      },
+      {
+        "title": "Remove unbound shortcut badges & fix MacroEditor/Settings/GroupedLayout narrow clips + polish",
+        "status": "ongoing",
+        "detail": "Eliminating visual clipping and misleading badges."
+      },
+      {
+        "title": "Fix offscreen SDFLayer render fixtures, pass Tier 2 review & reinstall /Applications/Bifrost.app",
+        "status": "ongoing",
+        "detail": "Pending fix PR & verification."
+      }
+    ],
+    "criteria": "All 7 live audit findings fixed, --dictation-fixture PASS, full swift test green, live screencapture -l proofs verified, Tier 2 approved, merged & installed.",
+    "validationMethod": "Run swift test + signed dist/Bifrost.app --dictation-fixture + live screencapture -l visual inspection + Tier 2 exact-SHA review.",
+    "proof": "Fix worker launched on Item #104 right after Item #103 audit finished.",
+    "updatedAt": "5:41 AM ET",
+    "updates": [
+      {
+        "at": "5:41 AM ET",
+        "note": "Launched Bifrost fix worker (Item #104) covering all 7 defects from the 55-window live audit."
+      }
+    ],
+    "startedAt": "2026-12-03T10:41:43.560Z"
+  },
+  {
+    "id": "bifrost-full-pipeline-live-render-audit",
+    "status": "complete",
     "project": "Bifrost",
     "goal": "Full Live Pipeline & Render Audit — Command Center, Mac Superpowers & LinearMouse in Bifrost",
     "impact": "Validates every integrated pipeline and actually renders live macOS windows across all 3 migrated apps so nothing is broken, hidden behind frost, or silently un-wired before you retire the old apps.",
     "where": "Odin · Bifrost Live Audit Worker (Item #103)",
-    "shortResult": "Auditing all Command Center, Mac Superpowers, and LinearMouse pipelines with full tests, binary/signing checks, and real live macOS window screenshots.",
+    "shortResult": "All 55 live macOS windows verified crisp (0 blurred-behind-frost); caught 2 high-severity bugs + 5 polish gaps — fix worker launched immediately!",
     "premises": [
       "Every integrated pipeline must be validated at runtime (tests, helpers, permissions, event hooks) AND visually verified via real live macOS window screenshots — not offscreen mocks.",
       "Report exact Pass / Partial / Broken status per pipeline so any gap gets fixed immediately."
@@ -3863,31 +4090,44 @@ let CARDS = [
     "milestones": [
       {
         "title": "Validate all Command Center pipelines + live macOS renders (Launcher, Orca, Dictation, Annotation, Meetings, Settings)",
-        "status": "ongoing",
+        "status": "complete",
         "detail": "Testing pipelines + live screencapture -l verification."
       },
       {
         "title": "Validate all Mac Superpowers pipelines + live macOS renders (Devices, Profiles, Macros, Grouped Layouts, Snippets)",
-        "status": "ongoing",
+        "status": "complete",
         "detail": "Testing pipelines + live screencapture -l verification."
       },
       {
         "title": "Validate all LinearMouse pipelines + live macOS renders (Scroll, Pointer, Buttons, Scope, Trace, Import, Light/Dark)",
-        "status": "ongoing",
+        "status": "complete",
         "detail": "Testing pipelines + live screencapture -l verification and surfacing proofs to Inbox."
       }
     ],
     "criteria": "Complete Pass/Partial/Broken audit matrix covering all 3 integrated suites with full test execution, signed app verification, and visually inspected live macOS window screenshots surfaced in Kanban Inbox.",
     "validationMethod": "Full swift test + codesign/helper verification + real live macOS screencapture -l visual inspection across every window.",
-    "proof": "Orca Item #103 created and read-only live audit worker launched on Bifrost main.",
-    "updatedAt": "5:24 AM ET",
+    "proof": "Audited main (25d7d79) + signed /Applications/Bifrost.app: 765 passed / 0 failed, codesign & helpers verified, MLX Whisper + Orca fixtures passed, and 55 real live screencapture -l windows visually inspected (21 curated shots in Inbox). Caught 2 real bugs (LinearMouse header/⌘K Stop disabled while active; Dictation Stop AX label breaking --dictation-fixture) + 5 layout/shortcut/fixture items; immediately launched Item #104 fix worker.",
+    "updatedAt": "5:41 AM ET",
     "updates": [
+      {
+        "at": "5:41 AM ET",
+        "note": "Completed full live render & pipeline audit across all 3 suites (55 real live windows verified, 21 shots surfaced in Inbox). Launched Item #104 worker to fix all 7 findings immediately."
+      },
       {
         "at": "5:24 AM ET",
         "note": "Launched full live pipeline & render audit worker (Item #103) covering Command Center, Mac Superpowers, and LinearMouse inside Bifrost."
       }
     ],
-    "startedAt": "2026-12-03T10:24:45.391Z"
+    "startedAt": "2026-12-03T10:24:45.391Z",
+    "inboxThreadId": "bifrost-live-audit-2026-12-03",
+    "endedAt": "2026-12-03T10:41:43.559Z",
+    "links": [
+      {
+        "label": "View 21 Live Audit Captures",
+        "url": "https://igouvea.github.io/odin-goals-board/#tab=inbox",
+        "primary": true
+      }
+    ]
   },
   {
     "id": "bifrost-double-globe-rich-transcript",
