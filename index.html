@@ -1878,7 +1878,7 @@
       <div>
         <div class="title">Odin Executive Goals</div>
         <div class="sub board-freshness">
-          <span>Board data as of <span id="board-snapshot-at">Thursday, Dec 3, 2026 · 2:17 PM ET</span></span>
+          <span>Board data as of <span id="board-snapshot-at">Thursday, Dec 3, 2026 · 2:37 PM ET</span></span>
           <span id="board-refresh-status">Updates not checked yet</span>
         </div>
       </div>
@@ -2997,42 +2997,42 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "11:17 AM ET \u2013 2:17 PM ET",
-  "generatedAt": "2:17 PM ET",
+  "windowLabel": "11:37 AM ET \u2013 2:37 PM ET",
+  "generatedAt": "2:37 PM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 67215250,
-    "tokensOut": 130115,
-    "totalTokens": 67345365,
+    "tokensIn": 72883699,
+    "tokensOut": 134691,
+    "totalTokens": 73018390,
     "tasksCompleted": 0,
     "goalsAchievedCount": 0,
-    "tasksOngoing": 3,
+    "tasksOngoing": 4,
     "activeSessions": 6
   },
   "byProject": [
     {
       "project": "Ops & Hardware",
-      "tokensIn": 66003709,
-      "tokensOut": 125666,
-      "totalTokens": 66129375,
-      "turns": 267,
-      "sessions": 4,
+      "tokensIn": 66826085,
+      "tokensOut": 124466,
+      "totalTokens": 66950551,
+      "turns": 265,
+      "sessions": 2,
       "bots": [
-        "Jarvis",
-        "Odin"
+        "Jarvis"
       ],
       "tasksCompleted": 0,
-      "tasksOngoing": 0
+      "tasksOngoing": 1
     },
     {
       "project": "Heimdall",
-      "tokensIn": 1211541,
-      "tokensOut": 4449,
-      "totalTokens": 1215990,
-      "turns": 11,
-      "sessions": 2,
+      "tokensIn": 6057614,
+      "tokensOut": 10225,
+      "totalTokens": 6067839,
+      "turns": 21,
+      "sessions": 4,
       "bots": [
-        "Heimdall"
+        "Heimdall",
+        "Odin"
       ],
       "tasksCompleted": 0,
       "tasksOngoing": 0
@@ -3063,26 +3063,26 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Jarvis",
-      "tokensIn": 64912797,
-      "tokensOut": 117486,
-      "totalTokens": 65030283,
+      "tokensIn": 66826085,
+      "tokensOut": 124466,
+      "totalTokens": 66950551,
       "sessions": 2,
-      "turns": 260
+      "turns": 265
     },
     {
       "bot": "Heimdall",
-      "tokensIn": 1211541,
-      "tokensOut": 4449,
-      "totalTokens": 1215990,
-      "sessions": 2,
-      "turns": 11
+      "tokensIn": 3104735,
+      "tokensOut": 6029,
+      "totalTokens": 3110764,
+      "sessions": 3,
+      "turns": 14
     },
     {
       "bot": "Odin",
-      "tokensIn": 1090912,
-      "tokensOut": 8180,
-      "totalTokens": 1099092,
-      "sessions": 2,
+      "tokensIn": 2952879,
+      "tokensOut": 4196,
+      "totalTokens": 2957075,
+      "sessions": 1,
       "turns": 7
     }
   ],
@@ -3111,6 +3111,14 @@ let PULSE_3H = {
       "goal": "Per-App Macro Profiles",
       "status": "ongoing",
       "shortResult": "Researching how other tools do it, then building"
+    },
+    {
+      "id": "odin-kanban-webhook-dispatch",
+      "project": "Ops & Hardware",
+      "bot": "Odin",
+      "goal": "Direct Bot Dispatch from Kanban via Orca Webhook & Session Passphrase",
+      "status": "needs_me",
+      "shortResult": "Reopened: Mac Brave send verified, but iPhone is NOT connected yet and Face ID vault is not sealed yet \u2014 cannot be marked Done until an actual iPhone call lands."
     }
   ]
 };
@@ -5137,18 +5145,18 @@ let CARDS = [
   },
   {
     "id": "odin-kanban-webhook-dispatch",
-    "status": "complete",
+    "status": "needs_me",
     "project": "Ops & Hardware",
     "goal": "Direct Bot Dispatch from Kanban via Orca Webhook & Session Passphrase",
     "impact": "You can now send comments and full goal context straight from any Goal card on Mac or iPhone directly to Odin, Jarvis, or Heimdall in one click — no copy-pasting required, with zero secrets exposed in the public share link.",
-    "where": "Odin · Shipped",
-    "updatedAt": "3:25 PM ET",
+    "where": "Odin · Needs iPhone Auth & Live Verification",
+    "updatedAt": "2:37 PM ET",
     "agents": 1,
     "tools": 0,
     "durSec": 0,
     "tokIn": 0,
     "tokOut": 0,
-    "shortResult": "Orca Webhook Router live + Send-to-Bot UI wired into every Goal card.",
+    "shortResult": "Reopened: Mac Brave send verified, but iPhone is NOT connected yet and Face ID vault is not sealed yet — cannot be marked Done until an actual iPhone call lands.",
     "premises": [
       "Sending comments straight from the Kanban works from both Mac and iPhone when backed by an Orca Webhook automation.",
       "Public share links must never embed webhook URLs or secrets — credentials stay strictly in the owner's browser session."
@@ -5176,12 +5184,21 @@ let CARDS = [
         "title": "Add webhook-secret leak guard to publish-kanban.mjs & publish live",
         "status": "complete",
         "detail": "Verified zero embedded secrets, sandbox safety, and visual polish."
+      },
+      {
+        "title": "Seal iCloud Keychain / Face ID encrypted vault & verify live iPhone webhook call",
+        "status": "needs_me",
+        "detail": "Requires 1 real iPhone send observed in Orca webhook logs before closing."
       }
     ],
     "criteria": "Orca Webhook automation created and enabled; every Goal modal offers Bot Target selection + Send to Bot with full goal context; zero webhook URLs/passphrases in kanban.html; publish-kanban.mjs passes and updates live share.",
     "validationMethod": "Verify live Orca automation via orca webhooks list, run publish-kanban.mjs sandbox + secret-leak checks, and inspect rendered modal in headless Brave.",
-    "proof": "Verified: Orca webhook automation Kanban Goal Comment Router created & enabled; publish-kanban.mjs passed with webhook-leak guard active; Goal modal Send-to-Bot UI visually verified in Brave.",
+    "proof": "HONEST STATUS (Reopened 2:37 PM ET Dec 3): Earlier verification screenshot showed ⚡ Connect Bots disconnected, and only 1 real call landed so far — from macOS Brave (12:33 AM ET). ZERO calls from iPhone yet, and ENCRYPTED_DISPATCH_VAULT is still null. Stays Needs Me until Ivan connects iPhone (and seals Face ID vault) AND Odin observes a real iPhone webhook call land.",
     "updates": [
+      {
+        "at": "2:37 PM ET",
+        "note": "Reopened to Needs Me — Ivan rightly flagged that marking Direct Bot Dispatch Done with ⚡ Connect Bots disconnected (and zero verified iPhone calls) is not valid verification. Stays open until a real iPhone call lands."
+      },
       {
         "at": "Dec 2 · 3:25 PM ET",
         "note": "Created Kanban Goal Comment Router webhook automation, wired Send-to-Bot UI + Connect modal into kanban.html, hardened leak checks, and published live."
@@ -5191,8 +5208,23 @@ let CARDS = [
     "outcomes": [
       "Wired Orca Webhook + browser-session passphrase into Goal modals → one-click direct dispatch of comments & full goal context to Odin, Jarvis, or Heimdall from Mac or iPhone."
     ],
-    "startedAt": "2026-12-02T20:21:45.163Z",
-    "endedAt": "2026-12-02T20:25:34.588Z"
+    "startedAt": "2026-12-03T19:37:35.563Z",
+    "decision": {
+      "question": "How would you like to get your iPhone connected right now?",
+      "options": [
+        {
+          "label": "Pop a fresh Copy URL card right in Odin chat (rotates Mac URL too)",
+          "recommended": true,
+          "tag": "Approve",
+          "message": "Recreate the Kanban webhook card right in Home Chat so I can tap Copy URL on iPhone right now."
+        },
+        {
+          "label": "I’ll seal the Face ID vault from my Mac next",
+          "tag": "Note",
+          "message": "Keep current webhook — I will tap Seal & Send to Odin from my Mac so iPhone unlocks with Face ID."
+        }
+      ]
+    }
   },
   {
     "id": "odin-kanban-bifrost-goals",
