@@ -1876,7 +1876,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 8:56 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 12:36 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2959,60 +2959,42 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "5:56 PM ET \u2013 8:56 PM ET",
-  "generatedAt": "8:56 PM ET",
+  "windowLabel": "9:36 PM ET \u2013 12:36 AM ET",
+  "generatedAt": "12:36 AM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 151711174,
-    "tokensOut": 688833,
-    "totalTokens": 152400007,
-    "tasksCompleted": 8,
-    "goalsAchievedCount": 9,
-    "tasksOngoing": 3,
-    "activeSessions": 15
+    "tokensIn": 5002262,
+    "tokensOut": 16869,
+    "totalTokens": 5019131,
+    "tasksCompleted": 1,
+    "goalsAchievedCount": 1,
+    "tasksOngoing": 4,
+    "activeSessions": 3
   },
   "byProject": [
     {
       "project": "Ops & Hardware",
-      "tokensIn": 106199200,
-      "tokensOut": 510084,
-      "totalTokens": 106709284,
-      "turns": 442,
-      "sessions": 7,
+      "tokensIn": 5002262,
+      "tokensOut": 16869,
+      "totalTokens": 5019131,
+      "turns": 27,
+      "sessions": 3,
       "bots": [
-        "Jarvis",
         "Odin"
       ],
-      "tasksCompleted": 2,
+      "tasksCompleted": 1,
       "tasksOngoing": 0
     },
     {
       "project": "Bifrost",
-      "tokensIn": 44557414,
-      "tokensOut": 175594,
-      "totalTokens": 44733008,
-      "turns": 177,
-      "sessions": 7,
-      "bots": [
-        "Heimdall",
-        "Jarvis",
-        "Odin"
-      ],
-      "tasksCompleted": 6,
-      "tasksOngoing": 1
-    },
-    {
-      "project": "Heimdall",
-      "tokensIn": 954560,
-      "tokensOut": 3155,
-      "totalTokens": 957715,
-      "turns": 9,
-      "sessions": 1,
-      "bots": [
-        "Heimdall"
-      ],
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "totalTokens": 0,
+      "turns": 0,
+      "sessions": 0,
+      "bots": [],
       "tasksCompleted": 0,
-      "tasksOngoing": 0
+      "tasksOngoing": 2
     },
     {
       "project": "Mac Superpowers",
@@ -3029,80 +3011,32 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Odin",
-      "tokensIn": 148111463,
-      "tokensOut": 678388,
-      "totalTokens": 148789851,
-      "sessions": 8,
-      "turns": 596
-    },
-    {
-      "bot": "Jarvis",
-      "tokensIn": 2587434,
-      "tokensOut": 7253,
-      "totalTokens": 2594687,
+      "tokensIn": 5002262,
+      "tokensOut": 16869,
+      "totalTokens": 5019131,
       "sessions": 3,
-      "turns": 20
-    },
-    {
-      "bot": "Heimdall",
-      "tokensIn": 1012277,
-      "tokensOut": 3192,
-      "totalTokens": 1015469,
-      "sessions": 4,
-      "turns": 12
+      "turns": 27
     }
   ],
   "achievedGoals": [
     {
-      "id": "bifrost-ultra-minimal-cmdk-redesign",
-      "project": "Bifrost",
-      "bot": "Odin",
-      "goal": "Bifrost Ultra-Minimal Redesign \u2014 Cmd+K Action Palette & One-Line Shortcuts",
-      "shortResult": "Merged to main (a9751ac) \u00b7 Tier 2 APPROVED (777/777 tests) \u00b7 Signed /Applications/Bifrost.app live!",
-      "completedAt": "8:56 PM ET"
-    },
-    {
-      "id": "odin-bifrost-design-reshuffle-25",
-      "project": "Bifrost",
-      "bot": "Odin",
-      "goal": "Pick Your Bifrost Liquid Glass Layouts \u2014 5 Options per Window (25 Visuals)",
-      "shortResult": "Direction locked: radically simpler minimal Liquid Glass \u2014 less UI, one-line activate/shortcuts, deeper config behind Cmd+K.",
-      "completedAt": "8:06 PM ET"
-    },
-    {
-      "id": "odin-inbox-downloads-screenshots",
+      "id": "odin-kanban-webhook-dispatch",
       "project": "Ops & Hardware",
       "bot": "Odin",
-      "goal": "Inbox \u2014 Downloads, Screenshots & Surfaced Files (Live on GitHub Pages Kanban)",
-      "shortResult": "Live in the Inbox tab (#tab=inbox) with all 19 Bifrost Transparent Liquid Glass screenshots across 4 threads (1.13 MB WebP, zoom lightbox + Download).",
-      "completedAt": "7:18 PM ET"
-    },
-    {
-      "id": "",
-      "project": "Bifrost",
-      "bot": "Odin",
-      "goal": "Bifrost consolidated release, quality gate (Q1\u2013Q10, F1\u2013F10) & Mac cutover",
+      "goal": "Fix Kanban Direct-to-Odin Webhook Delivery",
       "shortResult": "",
-      "completedAt": "6:56 PM ET"
-    },
-    {
-      "id": "jarvis-bifrost-mouse-controls",
-      "project": "Bifrost",
-      "bot": "Jarvis",
-      "goal": "Make Bifrost Mouse Controls a usable LinearMouse replacement",
-      "shortResult": "Full LinearMouse v0.12.0 rewrite live in Bifrost; LinearMouse, Command Center & MacSuperpowers moved to Trash and login items cleaned.",
-      "completedAt": "6:55 PM ET"
-    },
-    {
-      "id": "odin-kanban-ghpages-persist",
-      "project": "Ops & Hardware",
-      "bot": "Odin",
-      "goal": "Permanent iPhone & Mac Kanban login + live zero-reload refresh (GitHub Pages)",
-      "shortResult": "Live at https://igouvea.github.io/odin-goals-board/ \u2014 permanent login + zero-reload Refresh verified live on iPhone 390px.",
-      "completedAt": "6:47 PM ET"
+      "completedAt": "12:33 AM ET"
     }
   ],
   "activeGoals": [
+    {
+      "id": "bifrost-command-center-liquid-glass",
+      "project": "Bifrost",
+      "bot": "Odin",
+      "goal": "Bifrost UI \u2014 Command Center Layout in New Liquid Glass Design System",
+      "status": "ongoing",
+      "shortResult": "Worker launched from your 12:33 AM ET Kanban Inbox directive to align Bifrost windows with Command Center in the new Liquid Glass design system."
+    },
     {
       "id": "heimdall-msp-merger",
       "project": "Mac Superpowers",
@@ -3677,6 +3611,62 @@ let INBOX_THREADS = [
 
 let CARDS = [
   {
+    "id": "bifrost-command-center-liquid-glass",
+    "status": "ongoing",
+    "project": "Bifrost",
+    "goal": "Bifrost UI — Command Center Layout in New Liquid Glass Design System",
+    "impact": "Aligns Bifrost's windows with your familiar Command Center layout and ergonomics while keeping the new transparent frosted Liquid Glass design system and Cmd+K power actions.",
+    "where": "Odin · Bifrost Worker (Item #100)",
+    "shortResult": "Worker launched from your 12:33 AM ET Kanban Inbox directive to align Bifrost windows with Command Center in the new Liquid Glass design system.",
+    "premises": [
+      "Keep Command Center's familiar window layout, navigation, and workflow ergonomics across Launcher, Orca Chat, Dictation, Screen Annotation, Settings/Mouse, and Suite.",
+      "Render every surface in Bifrost's new transparent frosted Liquid Glass design system with live waveforms, Reduce Transparency support, and fast Cmd+K secondary actions.",
+      "Preserve 100% of shipped engine features (LinearMouse v0.12.0 Mouse Controls, local Whisper dictation, Screen Annotation rolling cache, Orca @Odin 4-turn history)."
+    ],
+    "risks": [
+      "Re-introducing Command Center structure must not regress PR #1 keyboard/Esc handling, Reduce Transparency accessibility, or any LinearMouse/Suite functionality."
+    ],
+    "tradeoffs": [
+      "Matching Command Center's proven spatial layout restores immediate muscle memory while the translucent Liquid Glass system keeps the UI visually light and modern."
+    ],
+    "milestones": [
+      {
+        "title": "Audit Command Center layouts vs current Bifrost main & implement Liquid Glass alignment",
+        "status": "ongoing",
+        "detail": "Isolated Bifrost worker inspecting Command Center reference and aligning all windows in the new Liquid Glass design system."
+      },
+      {
+        "title": "Run full test suite, signed Release build & capture refreshed screenshots for Inbox",
+        "status": "pending",
+        "detail": "Verify 0 test failures, strict Release codesign, and privacy-clean Retina renders for every window."
+      },
+      {
+        "title": "Independent Tier 2 exact-SHA review, merge to main & install /Applications/Bifrost.app",
+        "status": "pending",
+        "detail": "Merge only after Tier 2 APPROVE, then reinstall signed Release on MacBook Pro and publish screenshots to Inbox."
+      }
+    ],
+    "criteria": "All Bifrost windows match Command Center's familiar layout and ergonomics in the new transparent frosted Liquid Glass design system, pass full tests + Tier 2 exact-SHA review, install live to /Applications/Bifrost.app, and surface refreshed renders in Inbox.",
+    "validationMethod": "Full Bifrost test suite + strict Release codesign + independent Tier 2 exact-SHA review + visual screenshot verification across every window.",
+    "proof": "In progress — Item #100 created and isolated Bifrost worker started from Ivan's 12:33 AM ET Kanban Inbox directive.",
+    "updatedAt": "12:36 AM ET",
+    "updates": [
+      {
+        "at": "12:36 AM ET",
+        "note": "Received Ivan's Kanban Inbox directive ('Keep similar to command center, but with new design system') via live webhook; created Item #100 and launched isolated Bifrost worker."
+      }
+    ],
+    "startedAt": "2026-12-03T05:36:00.000Z",
+    "inboxThreadId": "bifrost-design-reshuffle-2026-12-02",
+    "links": [
+      {
+        "label": "View Design Inbox Thread",
+        "url": "https://igouvea.github.io/odin-goals-board/#tab=inbox",
+        "primary": true
+      }
+    ]
+  },
+  {
     "id": "bifrost-ultra-minimal-cmdk-redesign",
     "status": "complete",
     "project": "Bifrost",
@@ -3818,8 +3808,12 @@ let CARDS = [
         "primary": true
       }
     ],
-    "updatedAt": "8:06 PM ET",
+    "updatedAt": "12:36 AM ET",
     "updates": [
+      {
+        "at": "12:36 AM ET",
+        "note": "Received Ivan's Kanban Inbox directive: 'Keep similar to command center, but with new design system' — spun up Item #100 and an isolated Bifrost worker to align all windows with Command Center's layout in the new Liquid Glass design system."
+      },
       {
         "at": "8:06 PM ET",
         "note": "Ivan locked design direction: much simpler minimal UI, one-line activate/shortcut rows, secondary config/actions behind Cmd+K. Handed off to Bifrost implementation worker (Item #98)."
