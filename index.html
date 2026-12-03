@@ -1661,7 +1661,135 @@
     flex-wrap: wrap;
     gap: 8px;
   }
+  .inbox-top-wrap {
+    margin-bottom: 16px;
+    border-radius: 18px;
+    padding: 14px 16px;
+    background: linear-gradient(155deg, rgba(143,184,255,0.08), rgba(20,24,36,0.72));
+    border: 1px solid rgba(143,184,255,0.28);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .inbox-top-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .inbox-top-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--fg-1);
+  }
+  .inbox-top-sub {
+    font-size: 12px;
+    color: var(--fg-2);
+    margin-top: 2px;
+  }
+  .inbox-top-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .inbox-top-tabs::-webkit-scrollbar { display: none; }
+  .inbox-grp-pill {
+    flex: none;
+    border: 1px solid var(--hairline);
+    background: rgba(255,255,255,0.04);
+    color: var(--fg-2);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .inbox-grp-pill:hover { border-color: rgba(143,184,255,0.4); color: var(--fg-1); }
+  .inbox-grp-pill.active {
+    background: rgba(143,184,255,0.20);
+    border-color: rgba(143,184,255,0.52);
+    color: #EBF3FF;
+  }
+  .inbox-top-cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .inbox-top-card {
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(10,12,20,0.62);
+    border: 1px solid rgba(255,255,255,0.10);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .inbox-top-card:hover { border-color: rgba(158,214,255,0.42); }
+  .inbox-top-card.picked {
+    border-color: rgba(114,224,158,0.65);
+    box-shadow: 0 0 0 1px rgba(114,224,158,0.22) inset;
+  }
+  .inbox-top-card-body {
+    padding: 8px 9px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .inbox-top-card-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 4px;
+  }
+  .btn-pick {
+    font-size: 11px;
+    font-weight: 650;
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(143,184,255,0.38);
+    background: rgba(143,184,255,0.14);
+    color: #D9E8FF;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-pick:hover { background: rgba(143,184,255,0.26); }
+  .btn-pick.picked {
+    border-color: rgba(114,224,158,0.52);
+    background: rgba(114,224,158,0.18);
+    color: #C4F6D6;
+  }
+  @media (max-width: 1180px) {
+    .inbox-top-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 780px) {
+    .inbox-top-cards {
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      gap: 10px;
+      padding-bottom: 4px;
+    }
+    .inbox-top-card {
+      flex: 0 0 250px;
+      scroll-snap-align: start;
+    }
+  }
   @media (max-width: 640px) {
+    .inbox-top-wrap { padding: 12px; }
     .inbox-grid { grid-template-columns: minmax(0, 1fr); }
     .inbox-thread { padding: 12px; }
     .lightbox-backdrop { padding: 8px; }
@@ -1681,7 +1809,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 7:25 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 7:44 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -1731,6 +1859,7 @@
 
     <!-- FIRST PAGE: GOALS BY STATUS -->
     <div class="view active" id="view-status">
+      <section class="inbox-top-wrap" id="inbox-top-strip" aria-label="Inbox surfaced visuals and design options"></section>
       <section class="pulse-wrap" id="pulse-3h-strip" aria-label="Last 3 hours effort and agent overview"></section>
       <div class="board" id="board-status"></div>
       <div class="auto-bar">
@@ -1941,6 +2070,7 @@
         <div class="lightbox-sub" id="lb-sub"></div>
       </div>
       <div class="inbox-thread-actions">
+        <button type="button" class="btn sm primary" id="lb-pick-btn" style="display:none">Pick Option ⚡</button>
         <a class="btn sm primary" id="lb-download" href="#" download>⬇ Download</a>
         <a class="btn sm" id="lb-open-tab" href="#" target="_blank" rel="noopener">Open Full ↗</a>
         <button type="button" class="m-close" id="lb-close-btn" aria-label="Close"><span class="kbd">Esc</span> ×</button>
@@ -2757,41 +2887,41 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "4:25 PM ET \u2013 7:25 PM ET",
-  "generatedAt": "7:25 PM ET",
+  "windowLabel": "4:44 PM ET \u2013 7:44 PM ET",
+  "generatedAt": "7:44 PM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 312357466,
-    "tokensOut": 1157271,
-    "totalTokens": 313514737,
+    "tokensIn": 277942269,
+    "tokensOut": 1094962,
+    "totalTokens": 279037231,
     "tasksCompleted": 8,
     "goalsAchievedCount": 8,
-    "tasksOngoing": 3,
-    "activeSessions": 16
+    "tasksOngoing": 4,
+    "activeSessions": 14
   },
   "byProject": [
     {
       "project": "Bifrost",
-      "tokensIn": 212746441,
-      "tokensOut": 815477,
-      "totalTokens": 213561918,
-      "turns": 1054,
-      "sessions": 9,
+      "tokensIn": 191737965,
+      "tokensOut": 773995,
+      "totalTokens": 192511960,
+      "turns": 889,
+      "sessions": 8,
       "bots": [
         "Heimdall",
         "Jarvis",
         "Odin"
       ],
       "tasksCompleted": 4,
-      "tasksOngoing": 1
+      "tasksOngoing": 2
     },
     {
       "project": "Ops & Hardware",
-      "tokensIn": 99611025,
-      "tokensOut": 341794,
-      "totalTokens": 99952819,
-      "turns": 441,
-      "sessions": 7,
+      "tokensIn": 86204304,
+      "tokensOut": 320967,
+      "totalTokens": 86525271,
+      "turns": 390,
+      "sessions": 6,
       "bots": [
         "Jarvis",
         "Odin"
@@ -2813,20 +2943,20 @@ let PULSE_3H = {
   ],
   "byBot": [
     {
-      "bot": "Jarvis",
-      "tokensIn": 158052122,
-      "tokensOut": 405717,
-      "totalTokens": 158457839,
-      "sessions": 6,
-      "turns": 853
+      "bot": "Odin",
+      "tokensIn": 161007839,
+      "tokensOut": 807021,
+      "totalTokens": 161814860,
+      "sessions": 7,
+      "turns": 672
     },
     {
-      "bot": "Odin",
-      "tokensIn": 154247627,
-      "tokensOut": 751517,
-      "totalTokens": 154999144,
-      "sessions": 7,
-      "turns": 639
+      "bot": "Jarvis",
+      "tokensIn": 116876713,
+      "tokensOut": 287904,
+      "totalTokens": 117164617,
+      "sessions": 4,
+      "turns": 604
     },
     {
       "bot": "Heimdall",
@@ -2889,6 +3019,14 @@ let PULSE_3H = {
   ],
   "activeGoals": [
     {
+      "id": "odin-bifrost-design-reshuffle-25",
+      "project": "Bifrost",
+      "bot": "Odin",
+      "goal": "Pick Your Bifrost Liquid Glass Layouts \u2014 5 Options per Window (25 Visuals)",
+      "status": "needs_me",
+      "shortResult": "25 grouped Liquid Glass options ready right in the top Inbox strip (5 per window, including live recording waveforms) \u2014 tap Pick \u26a1 per window or approve a preset bundle below."
+    },
+    {
       "id": "heimdall-msp-merger",
       "project": "Mac Superpowers",
       "bot": "Heimdall",
@@ -2918,6 +3056,216 @@ let PULSE_3H = {
 
 let INBOX_THREADS = [
   {
+    "id": "bifrost-design-reshuffle-2026-12-02",
+    "title": "Bifrost UI Reshuffle — 5 Liquid Glass Options per Window (25 Total)",
+    "bot": "Odin",
+    "project": "Bifrost",
+    "createdAt": "7:42 PM ET · Dec 2, 2026",
+    "summary": "Reshuffled into 5 distinct transparent frosted Liquid Glass design options grouped per window: Screen Annotation, Dictation (with Live Recording Waveform), Orca @Odin Chat, Transparent Settings & Mouse Controls, and Meetings/Devices/Layouts. Tap any image to zoom/swipe, or tap Pick Option ⚡ to send your choice straight to Odin.",
+    "sections": [
+      {
+        "title": "Screen Annotation (5 Options)",
+        "items": [
+          {
+            "type": "image",
+            "label": "A1 · Floating Top Glass Rail + Live Canvas HUD",
+            "caption": "Translucent top-center tool pill (Arrow, Box, Blur, Text, Mic, Stop) with unobstructed screen canvas",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/01-annotation-a1-floating-rail.webp",
+            "size": "80 KB"
+          },
+          {
+            "type": "image",
+            "label": "A2 · Slim Vertical Edge Dock + Finish Toast",
+            "caption": "Right-edge vertical frosted rail leaves 95% of the screen clear; slides in frosted finish card on Stop",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/02-annotation-a2-edge-dock.webp",
+            "size": "88 KB"
+          },
+          {
+            "type": "image",
+            "label": "A3 · Bottom Glass Studio Dock + Voice Waveform",
+            "caption": "Combines drawing tools with a live voice narration waveform so you see mic levels while annotating",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/03-annotation-a3-studio-waveform.webp",
+            "size": "77 KB"
+          },
+          {
+            "type": "image",
+            "label": "A4 · Dynamic Top Capsule + Radial Tool Wheel",
+            "caption": "Minimal top capsule keeps focus clean; holding Shift or right-click opens a frosted radial palette",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/04-annotation-a4-dynamic-notch.webp",
+            "size": "72 KB"
+          },
+          {
+            "type": "image",
+            "label": "A5 · Post-Capture Review & Rolling Cache Studio",
+            "caption": "Frosted finish studio: video preview + transcript on left, Pin toggle & 6.6/10 GB cache budget on right",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/05-annotation-a5-pack-review.webp",
+            "size": "102 KB"
+          }
+        ]
+      },
+      {
+        "title": "Dictation · Live Waveform (5 Options)",
+        "items": [
+          {
+            "type": "image",
+            "label": "D1 · Floating Glass Pill + 24-Bar Live Waveform",
+            "caption": "Compact frosted pill hovers cleanly with pulsing mic dot, live symmetric audio bars, timer & persona chip",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/06-dictation-d1-symmetric-pill.webp",
+            "size": "50 KB"
+          },
+          {
+            "type": "image",
+            "label": "D2 · Aurora Sine-Wave Ribbon + Streaming Draft",
+            "caption": "Glowing dual-sine aurora ribbon flows smoothly across a Cmd+Space glass slab above live editable text",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/07-dictation-d2-aurora-ribbon.webp",
+            "size": "103 KB"
+          },
+          {
+            "type": "image",
+            "label": "D3 · Frosted Studio Card + Persona Bar + Spectrum",
+            "caption": "Full Cmd+Space-width frosted workspace with live spectrum bars, 1-click persona switcher & editable draft",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/08-dictation-d3-studio-card.webp",
+            "size": "98 KB"
+          },
+          {
+            "type": "image",
+            "label": "D4 · Minimal Top Notch Capsule -> Unfurling Review",
+            "caption": "Whisper-quiet floating top capsule while speaking; smoothly unfurls downward into a review slab on finish",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/09-dictation-d4-top-notch-unfurl.webp",
+            "size": "54 KB"
+          },
+          {
+            "type": "image",
+            "label": "D5 · Dual-Pane Live Dictation & Recent History",
+            "caption": "Left pane shows live waveform & active draft; right pane keeps recent dictations ready for 1-click re-paste",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/10-dictation-d5-dual-history.webp",
+            "size": "114 KB"
+          }
+        ]
+      },
+      {
+        "title": "Orca Chat · @Odin (5 Options)",
+        "items": [
+          {
+            "type": "image",
+            "label": "O1 · Unified Frosted Slab + 4 Turns + Live Waveform",
+            "caption": "Recent conversation turns stacked cleanly above an empty @Odin composer with live voice waveform inside",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/11-orca-o1-unified-slab.webp",
+            "size": "103 KB"
+          },
+          {
+            "type": "image",
+            "label": "O2 · Ultra-Compact Spotlight Bar + Peek Thread",
+            "caption": "Stays sleek like Cmd+Space with a subtle frosted 2-turn context peek above the empty @Odin input",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/12-orca-o2-compact-peek.webp",
+            "size": "70 KB"
+          },
+          {
+            "type": "image",
+            "label": "O3 · Multi-Bot Frosted Rail + Conversation Stage",
+            "caption": "Left translucent bot switcher (@Odin, @Jarvis, @Heimdall) beside frosted thread history and composer",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/13-orca-o3-bot-rail.webp",
+            "size": "83 KB"
+          },
+          {
+            "type": "image",
+            "label": "O4 · Split Review-Before-Enter Dictation Composer",
+            "caption": "Explicit two-stage Dictate -> Review -> Enter deck with audio waveform footer and attachment tray",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/14-orca-o4-review-deck.webp",
+            "size": "97 KB"
+          },
+          {
+            "type": "image",
+            "label": "O5 · Borderless Floating Bubbles Over Wallpaper",
+            "caption": "Detached translucent message bubbles float directly above a sleek Cmd+Space composer bar",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/15-orca-o5-floating-bubbles.webp",
+            "size": "75 KB"
+          }
+        ]
+      },
+      {
+        "title": "Settings & Mouse Controls (5 Options)",
+        "items": [
+          {
+            "type": "image",
+            "label": "S1 · Cmd+Space Frosted Two-Pane Settings",
+            "caption": "Translucent sidebar + floating glass option cards matching Cmd+Space opacity with zero opaque panels",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/16-settings-s1-frosted-twopane.webp",
+            "size": "112 KB"
+          },
+          {
+            "type": "image",
+            "label": "S2 · Frameless Top-Tab Liquid Glass Control Center",
+            "caption": "Removes the left sidebar for maximum horizontal room on per-device Mouse curves & shortcut tables",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/17-settings-s2-top-tabs.webp",
+            "size": "100 KB"
+          },
+          {
+            "type": "image",
+            "label": "S3 · Interactive Visual Mouse Silhouette + Hotspots",
+            "caption": "Click any button directly on a translucent MX Master 4 diagram to remap actions & scroll behavior",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/18-settings-s3-visual-mouse.webp",
+            "size": "95 KB"
+          },
+          {
+            "type": "image",
+            "label": "S4 · Compact Menu-Bar Quick Glass Popover",
+            "caption": "Instant translucent control popover from the menu bar for daily toggles without opening full Settings",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/19-settings-s4-menubar-popover.webp",
+            "size": "80 KB"
+          },
+          {
+            "type": "image",
+            "label": "S5 · 3-Column Profile, Editor & Live Rule-Trace",
+            "caption": "Shows exact provenance chain (Global -> Device -> App) with 1-click per-field Reset and Undo",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/20-settings-s5-rule-trace.webp",
+            "size": "90 KB"
+          }
+        ]
+      },
+      {
+        "title": "Meetings, Devices & Layouts (5 Options)",
+        "items": [
+          {
+            "type": "image",
+            "label": "M1 · Frosted Meeting Recorder + Dual Waveform",
+            "caption": "Live mic + system audio waveform with streaming timestamped transcript and 1-click Send to @Odin",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/21-suite-m1-meeting-waveform.webp",
+            "size": "72 KB"
+          },
+          {
+            "type": "image",
+            "label": "M2 · Multi-Display Ultrawide Layout Picker",
+            "caption": "Visual frosted preview of MacBook Pro 14 + 34-inch Ultrawide snap zones with 1-click Apply & Undo",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/22-suite-m2-display-layouts.webp",
+            "size": "85 KB"
+          },
+          {
+            "type": "image",
+            "label": "M3 · Translucent Liquid Glass Macro Deck",
+            "caption": "Per-app macro tiles styled as frosted glass shortcuts with live trigger badges and app scope pills",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/23-suite-m3-macro-deck.webp",
+            "size": "92 KB"
+          },
+          {
+            "type": "image",
+            "label": "M4 · Unified Hardware & Peripherals Matrix",
+            "caption": "Calm frosted status cards for MX Master 4, Corsair mouse, live Mic meter & connected displays",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/24-suite-m4-devices-matrix.webp",
+            "size": "117 KB"
+          },
+          {
+            "type": "image",
+            "label": "M5 · Unified Bifrost Command Hub (All-in-One)",
+            "caption": "Single frosted glass hub switching smoothly between Meetings, Devices, Macros & Layouts with Cmd+K",
+            "file": "inbox/bifrost-design-reshuffle-2026-12-02/25-suite-m5-command-hub.webp",
+            "size": "113 KB"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "bifrost-liquid-glass-2026-12-02",
     "title": "Bifrost Consolidated Release — 19 Transparent Liquid Glass Screenshots",
     "project": "Bifrost",
@@ -2928,40 +3276,154 @@ let INBOX_THREADS = [
       {
         "title": "Thread 1/4 · Main Cmd+Space Launcher, Transparent Settings & Orca Chat",
         "items": [
-          { "type": "image", "label": "Cmd+Space Launcher", "caption": "Main Bifrost Slab Liquid Glass launcher", "file": "inbox/bifrost-liquid-glass-2026-12-02/01-cmd-space-launcher.webp", "size": "54 KB" },
-          { "type": "image", "label": "Transparent Settings · Shortcuts", "caption": "Frosted Liquid Glass Settings with zero opaque panels", "file": "inbox/bifrost-liquid-glass-2026-12-02/02-settings-shortcuts.webp", "size": "83 KB" },
-          { "type": "image", "label": "Transparent Settings · Launcher Design", "caption": "Design Picker inside translucent Settings", "file": "inbox/bifrost-liquid-glass-2026-12-02/03-settings-design.webp", "size": "84 KB" },
-          { "type": "image", "label": "Orca Chat · Empty @Odin + Recent Turns", "caption": "Empty @Odin composer with recent conversation turns stacked above", "file": "inbox/bifrost-liquid-glass-2026-12-02/04-orca-empty-odin.webp", "size": "37 KB" },
-          { "type": "image", "label": "Orca Chat · Live Waveform & Timer", "caption": "Double-Globe / Ctrl+Shift+D live voice waveform + elapsed timer", "file": "inbox/bifrost-liquid-glass-2026-12-02/05-orca-waveform.webp", "size": "48 KB" }
+          {
+            "type": "image",
+            "label": "Cmd+Space Launcher",
+            "caption": "Main Bifrost Slab Liquid Glass launcher",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/01-cmd-space-launcher.webp",
+            "size": "54 KB"
+          },
+          {
+            "type": "image",
+            "label": "Transparent Settings · Shortcuts",
+            "caption": "Frosted Liquid Glass Settings with zero opaque panels",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/02-settings-shortcuts.webp",
+            "size": "83 KB"
+          },
+          {
+            "type": "image",
+            "label": "Transparent Settings · Launcher Design",
+            "caption": "Design Picker inside translucent Settings",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/03-settings-design.webp",
+            "size": "84 KB"
+          },
+          {
+            "type": "image",
+            "label": "Orca Chat · Empty @Odin + Recent Turns",
+            "caption": "Empty @Odin composer with recent conversation turns stacked above",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/04-orca-empty-odin.webp",
+            "size": "37 KB"
+          },
+          {
+            "type": "image",
+            "label": "Orca Chat · Live Waveform & Timer",
+            "caption": "Double-Globe / Ctrl+Shift+D live voice waveform + elapsed timer",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/05-orca-waveform.webp",
+            "size": "48 KB"
+          }
         ]
       },
       {
         "title": "Thread 2/4 · System-Wide Dictation & Immediate Screen Annotation + Finish Popup",
         "items": [
-          { "type": "image", "label": "Dictation Window", "caption": "Translucent frosted Liquid Glass Dictation workspace", "file": "inbox/bifrost-liquid-glass-2026-12-02/06-dictation-window.webp", "size": "50 KB" },
-          { "type": "image", "label": "Dictation Floating Overlay", "caption": "Compact glass floating overlay during active dictation", "file": "inbox/bifrost-liquid-glass-2026-12-02/07-dictation-overlay.webp", "size": "25 KB" },
-          { "type": "image", "label": "Dictation · Reduce Transparency", "caption": "Accessible opaque fallback when Reduce Transparency is enabled", "file": "inbox/bifrost-liquid-glass-2026-12-02/08-dictation-reduced-transparency.webp", "size": "41 KB" },
-          { "type": "image", "label": "Screen Annotation Preferences", "caption": "Frosted Liquid Glass capture preferences (Cmd+W closes cleanly)", "file": "inbox/bifrost-liquid-glass-2026-12-02/09-screen-annotation.webp", "size": "62 KB" },
-          { "type": "image", "label": "Screen Annotation Finish Popup", "caption": "Frosted glass completion review card (Review pack · Reveal · Copy path)", "file": "inbox/bifrost-liquid-glass-2026-12-02/10-screen-annotation-finish-popup.webp", "size": "20 KB" }
+          {
+            "type": "image",
+            "label": "Dictation Window",
+            "caption": "Translucent frosted Liquid Glass Dictation workspace",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/06-dictation-window.webp",
+            "size": "50 KB"
+          },
+          {
+            "type": "image",
+            "label": "Dictation Floating Overlay",
+            "caption": "Compact glass floating overlay during active dictation",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/07-dictation-overlay.webp",
+            "size": "25 KB"
+          },
+          {
+            "type": "image",
+            "label": "Dictation · Reduce Transparency",
+            "caption": "Accessible opaque fallback when Reduce Transparency is enabled",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/08-dictation-reduced-transparency.webp",
+            "size": "41 KB"
+          },
+          {
+            "type": "image",
+            "label": "Screen Annotation Preferences",
+            "caption": "Frosted Liquid Glass capture preferences (Cmd+W closes cleanly)",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/09-screen-annotation.webp",
+            "size": "62 KB"
+          },
+          {
+            "type": "image",
+            "label": "Screen Annotation Finish Popup",
+            "caption": "Frosted glass completion review card (Review pack · Reveal · Copy path)",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/10-screen-annotation-finish-popup.webp",
+            "size": "20 KB"
+          }
         ]
       },
       {
         "title": "Thread 3/4 · Meetings, Legacy Recovery, Devices Hub, Macros & Grouped Layouts",
         "items": [
-          { "type": "image", "label": "Meetings Workspace", "caption": "Local Whisper / Gemini meeting capture in frosted glass", "file": "inbox/bifrost-liquid-glass-2026-12-02/11-meetings.webp", "size": "54 KB" },
-          { "type": "image", "label": "Legacy Meeting Recovery Review", "caption": "Duplicate-safe recovery sheet preserving originals & local/cloud choice", "file": "inbox/bifrost-liquid-glass-2026-12-02/12-meetings-recovery.webp", "size": "30 KB" },
-          { "type": "image", "label": "Devices Hub", "caption": "Unified translucent Devices & Profiles hub", "file": "inbox/bifrost-liquid-glass-2026-12-02/13-devices-hub.webp", "size": "120 KB" },
-          { "type": "image", "label": "Macros Library", "caption": "Per-device and global Macros in frosted glass", "file": "inbox/bifrost-liquid-glass-2026-12-02/14-macros-library.webp", "size": "78 KB" },
-          { "type": "image", "label": "Grouped Multi-Window Layouts", "caption": "Multi-display grouped layout preview, apply & undo", "file": "inbox/bifrost-liquid-glass-2026-12-02/15-window-controls-grouped.webp", "size": "26 KB" }
+          {
+            "type": "image",
+            "label": "Meetings Workspace",
+            "caption": "Local Whisper / Gemini meeting capture in frosted glass",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/11-meetings.webp",
+            "size": "54 KB"
+          },
+          {
+            "type": "image",
+            "label": "Legacy Meeting Recovery Review",
+            "caption": "Duplicate-safe recovery sheet preserving originals & local/cloud choice",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/12-meetings-recovery.webp",
+            "size": "30 KB"
+          },
+          {
+            "type": "image",
+            "label": "Devices Hub",
+            "caption": "Unified translucent Devices & Profiles hub",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/13-devices-hub.webp",
+            "size": "120 KB"
+          },
+          {
+            "type": "image",
+            "label": "Macros Library",
+            "caption": "Per-device and global Macros in frosted glass",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/14-macros-library.webp",
+            "size": "78 KB"
+          },
+          {
+            "type": "image",
+            "label": "Grouped Multi-Window Layouts",
+            "caption": "Multi-display grouped layout preview, apply & undo",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/15-window-controls-grouped.webp",
+            "size": "26 KB"
+          }
         ]
       },
       {
         "title": "Thread 4/4 · Mouse Controls (Full LinearMouse v0.12.0 Rewrite in Frosted Glass)",
         "items": [
-          { "type": "image", "label": "Mouse Controls · Scrolling", "caption": "Per-axis scroll, 120 Hz smoothing & Logitech HID++ 0x2121 Hi-Res Wheel", "file": "inbox/bifrost-liquid-glass-2026-12-02/16-mouse-scrolling.webp", "size": "77 KB" },
-          { "type": "image", "label": "Mouse Controls · Buttons & Gestures", "caption": "Universal Back/Forward, button mappings, chords, long-press & Gesture Button", "file": "inbox/bifrost-liquid-glass-2026-12-02/17-mouse-buttons.webp", "size": "87 KB" },
-          { "type": "image", "label": "Mouse Controls · Rule Trace & Recovery", "caption": "Per-override provenance trace, per-field Reset & atomic Undo", "file": "inbox/bifrost-liquid-glass-2026-12-02/18-mouse-rule-trace.webp", "size": "105 KB" },
-          { "type": "image", "label": "Mouse Controls · Light Mode", "caption": "Light Aqua transparent frosted Liquid Glass rendering", "file": "inbox/bifrost-liquid-glass-2026-12-02/19-mouse-light-mode.webp", "size": "76 KB" }
+          {
+            "type": "image",
+            "label": "Mouse Controls · Scrolling",
+            "caption": "Per-axis scroll, 120 Hz smoothing & Logitech HID++ 0x2121 Hi-Res Wheel",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/16-mouse-scrolling.webp",
+            "size": "77 KB"
+          },
+          {
+            "type": "image",
+            "label": "Mouse Controls · Buttons & Gestures",
+            "caption": "Universal Back/Forward, button mappings, chords, long-press & Gesture Button",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/17-mouse-buttons.webp",
+            "size": "87 KB"
+          },
+          {
+            "type": "image",
+            "label": "Mouse Controls · Rule Trace & Recovery",
+            "caption": "Per-override provenance trace, per-field Reset & atomic Undo",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/18-mouse-rule-trace.webp",
+            "size": "105 KB"
+          },
+          {
+            "type": "image",
+            "label": "Mouse Controls · Light Mode",
+            "caption": "Light Aqua transparent frosted Liquid Glass rendering",
+            "file": "inbox/bifrost-liquid-glass-2026-12-02/19-mouse-light-mode.webp",
+            "size": "76 KB"
+          }
         ]
       }
     ]
@@ -2969,6 +3431,88 @@ let INBOX_THREADS = [
 ];
 
 let CARDS = [
+  {
+    "id": "odin-bifrost-design-reshuffle-25",
+    "status": "needs_me",
+    "project": "Bifrost",
+    "inboxThreadId": "bifrost-design-reshuffle-2026-12-02",
+    "goal": "Pick Your Bifrost Liquid Glass Layouts — 5 Options per Window (25 Visuals)",
+    "impact": "Locks in the exact Liquid Glass layout you prefer for every Bifrost window — Screen Annotation, Dictation (live waveform), Orca @Odin Chat, Transparent Settings & Mouse Controls, and Meetings/Devices/Layouts — before polishing any further.",
+    "where": "Odin · Inbox & Bifrost",
+    "shortResult": "25 grouped Liquid Glass options ready right in the top Inbox strip (5 per window, including live recording waveforms) — tap Pick ⚡ per window or approve a preset bundle below.",
+    "decision": {
+      "question": "Which Bifrost Liquid Glass combo should Odin ship across all 5 windows?",
+      "options": [
+        {
+          "label": "★ Recommended Clean Glass Set (A1 + D1 + O1 + S1 + M1)",
+          "recommended": true,
+          "tag": "Approve",
+          "message": "Approved Recommended Clean Glass Set: A1 (Floating Top Rail) + D1 (Floating Pill 24-Bar Waveform) + O1 (Unified Slab + 4 Turns) + S1 (Frosted Two-Pane Settings) + M1 (Meeting Dual Waveform)."
+        },
+        {
+          "label": "Waveform-Forward Studio Set (A3 + D2 + O1 + S3 + M5)",
+          "tag": "Approve",
+          "message": "Approved Waveform-Forward Studio Set: A3 (Bottom Studio + Voice Waveform) + D2 (Aurora Sine-Wave Ribbon) + O1 (Unified Slab) + S3 (Interactive Visual Mouse) + M5 (Unified Command Hub)."
+        },
+        {
+          "label": "Ultra-Minimal Stealth Set (A4 + D4 + O2 + S4 + M2)",
+          "tag": "Approve",
+          "message": "Approved Ultra-Minimal Stealth Set: A4 (Dynamic Top Capsule + Radial Wheel) + D4 (Top Notch Unfurl) + O2 (Compact Spotlight Peek) + S4 (Menu-Bar Popover) + M2 (Ultrawide Layout Picker)."
+        },
+        {
+          "label": "Custom mix (write my picks, e.g. A2 + D3 + O5…)",
+          "tag": "Change",
+          "needsNote": true,
+          "message": "My Bifrost window picks: Annotation = , Dictation = , Orca Chat = , Settings = , Meetings/Suite = "
+        }
+      ]
+    },
+    "premises": [
+      "Every window uses Cmd+Space translucent frosted Liquid Glass with zero opaque panels.",
+      "Dictation, Annotation voice narration, Orca Chat voice, and Meeting capture all show live audio waveforms while recording."
+    ],
+    "risks": [
+      "Mixing radically different chrome idioms across windows can feel fragmented — choosing 1 primary style per window keeps Bifrost cohesive."
+    ],
+    "tradeoffs": [
+      "Minimal floating capsules maximize screen visibility while studio cards surface persona switchers and live transcripts without extra clicks."
+    ],
+    "milestones": [
+      {
+        "title": "Generate 25 privacy-clean Retina Liquid Glass design options (5 per window)",
+        "status": "complete",
+        "detail": "Rendered 5 grouped options each for Screen Annotation, Dictation (live waveforms), Orca @Odin Chat, Settings & Mouse Controls, and Meetings/Devices/Layouts."
+      },
+      {
+        "title": "Surface Inbox at top of main dashboard with 1-tap Pick ⚡ & direct Odin reply",
+        "status": "complete",
+        "detail": "Added grouped top-of-dashboard Inbox strip, swipeable Lightbox Pick ⚡ buttons, and fixed Inbox direct comment webhook dispatch."
+      },
+      {
+        "title": "Apply Ivan’s selected window designs to Bifrost.app",
+        "status": "ongoing",
+        "detail": "Waiting for your 1-tap option picks or preset approval."
+      }
+    ],
+    "criteria": "Ivan selects his preferred option for each of the 5 Bifrost window groups via Pick ⚡ or the decision buttons.",
+    "validationMethod": "Verify all 25 options render crisply on iPhone & Mac, Lightbox swipe + Pick ⚡ work end-to-end, and Inbox comments dispatch cleanly via Orca webhook.",
+    "proof": "All 25 Retina WebP options are live at the top of the main dashboard and in the Inbox tab (#tab=inbox), grouped per window with 1-tap Pick ⚡.",
+    "links": [
+      {
+        "label": "Open Full 25-Option Inbox",
+        "url": "https://igouvea.github.io/odin-goals-board/#tab=inbox",
+        "primary": true
+      }
+    ],
+    "updatedAt": "7:42 PM ET",
+    "updates": [
+      {
+        "at": "7:42 PM ET",
+        "note": "Reshuffled into 5 grouped Liquid Glass options per window (25 total, including live recording waveforms for Dictation, Annotation, Orca Chat & Meetings) and surfaced Inbox directly at the top of the main dashboard."
+      }
+    ],
+    "startedAt": "2026-12-03T00:32:00.000Z"
+  },
   {
     "id": "odin-inbox-downloads-screenshots",
     "status": "complete",
@@ -9428,6 +9972,60 @@ function closeLightbox() {
   if (bd) bd.classList.remove('open');
 }
 
+let inboxTopCollapsed = false;
+let inboxTopActiveGroupKey = null;
+const pickedDesignOptions = {};
+
+async function sendInboxComment(thread, commentText, triggerBtn, inputEl) {
+  const msg = String(commentText || '').trim();
+  if (!msg || !thread) return { ok: false, reason: 'empty' };
+  const targetBot = thread.bot || 'Odin';
+  const doSend = async () => {
+    if (triggerBtn) triggerBtn.disabled = true;
+    try {
+      const res = await postToOrcaWebhook({
+        targetBot,
+        tag: 'Inbox',
+        comment: msg,
+        goal: {
+          id: thread.id,
+          project: thread.project || 'Ops & Hardware',
+          goal: thread.title
+        }
+      });
+      if (triggerBtn) triggerBtn.disabled = false;
+      if (res && res.ok) {
+        if (inputEl) inputEl.value = '';
+        flashToast(`Sent to ${targetBot} ⚡`);
+        return res;
+      }
+      flashToast(`Dispatch failed (${(res && res.reason) || 'network_error'})`);
+      return res || { ok: false, reason: 'unknown' };
+    } catch (err) {
+      if (triggerBtn) triggerBtn.disabled = false;
+      flashToast(`Dispatch failed (${(err && err.message) || 'error'})`);
+      return { ok: false, reason: (err && err.message) || 'error' };
+    }
+  };
+  if (!isDispatchConnected()) {
+    openDispatchModal(doSend);
+    return { ok: false, reason: 'auth_modal_opened' };
+  }
+  return await doSend();
+}
+
+async function pickInboxOption(thread, sectionTitle, item, triggerBtn) {
+  const key = `${thread.id}::${sectionTitle}::${item.label}`;
+  const msg = `[Bifrost Design Pick] ${sectionTitle} -> ${item.label}`;
+  const res = await sendInboxComment(thread, msg, triggerBtn, null);
+  if (res && res.ok) {
+    pickedDesignOptions[key] = true;
+    renderInboxTopStrip();
+    renderInbox();
+    renderLightbox();
+  }
+}
+
 function renderLightbox() {
   const item = lightboxItems[lightboxIdx];
   if (!item) return;
@@ -9437,6 +10035,7 @@ function renderLightbox() {
   const sub = document.getElementById('lb-sub');
   const dl = document.getElementById('lb-download');
   const openTab = document.getElementById('lb-open-tab');
+  const pickBtn = document.getElementById('lb-pick-btn');
   const counter = document.getElementById('lb-counter');
   const prevBtn = document.getElementById('lb-prev-btn');
   const nextBtn = document.getElementById('lb-next-btn');
@@ -9445,6 +10044,18 @@ function renderLightbox() {
   if (sub) sub.textContent = [item.sectionTitle, item.caption, item.size].filter(Boolean).join(' · ');
   if (dl) { dl.href = url; dl.setAttribute('download', item.downloadName || (item.file || '').split('/').pop() || 'download'); }
   if (openTab) openTab.href = url;
+  if (pickBtn) {
+    if (item.pickable && item.threadRef) {
+      const pKey = `${item.threadRef.id}::${item.sectionTitle || ''}::${item.label || ''}`;
+      const isPicked = Boolean(pickedDesignOptions[pKey]);
+      pickBtn.style.display = 'inline-flex';
+      pickBtn.textContent = isPicked ? '✓ Picked' : 'Pick Option ⚡';
+      pickBtn.onclick = () => pickInboxOption(item.threadRef, item.sectionTitle || 'Window Option', item, pickBtn);
+    } else {
+      pickBtn.style.display = 'none';
+      pickBtn.onclick = null;
+    }
+  }
   if (counter) counter.textContent = `${lightboxIdx + 1} of ${lightboxItems.length}`;
   if (prevBtn) prevBtn.disabled = lightboxIdx <= 0;
   if (nextBtn) nextBtn.disabled = lightboxIdx >= lightboxItems.length - 1;
@@ -9481,6 +10092,155 @@ if (typeof document.addEventListener === 'function') {
   });
 }
 
+function renderInboxTopStrip() {
+  const wrap = document.getElementById('inbox-top-strip');
+  if (!wrap) return;
+  const threads = Array.isArray(INBOX_THREADS) ? INBOX_THREADS : [];
+  if (!threads.length) {
+    wrap.style.display = 'none';
+    return;
+  }
+  wrap.style.display = 'flex';
+  const seen = loadInboxSeen();
+  const unreadCount = threads.filter((t) => !seen[t.id]).length;
+  const totalAssets = threads.reduce((n, t) => n + (t.sections || []).reduce((m, s) => m + (s.items || []).length, 0), 0);
+
+  // Build quick window-group tabs across the primary thread's sections + secondary threads
+  const groups = [];
+  const primary = threads[0];
+  const primaryPickable = /reshuffle|options/i.test(primary.id + ' ' + primary.title);
+  for (const sec of (primary.sections || [])) {
+    const imgs = (sec.items || []).filter((i) => i.type === 'image');
+    if (!imgs.length) continue;
+    const shortTitle = sec.title.replace(/\s*\(5 Options\)\s*/i, '');
+    groups.push({
+      key: `${primary.id}::${sec.title}`,
+      label: `${shortTitle} (${imgs.length})`,
+      sectionTitle: sec.title,
+      thread: primary,
+      pickable: primaryPickable,
+      items: imgs.map((it) => ({ ...it, sectionTitle: sec.title, pickable: primaryPickable, threadRef: primary }))
+    });
+  }
+  for (let ti = 1; ti < threads.length; ti++) {
+    const t = threads[ti];
+    const imgs = [];
+    for (const sec of (t.sections || [])) {
+      for (const it of (sec.items || [])) {
+        if (it.type === 'image') imgs.push({ ...it, sectionTitle: sec.title, pickable: false, threadRef: t });
+      }
+    }
+    if (!imgs.length) continue;
+    groups.push({
+      key: `${t.id}::all`,
+      label: `${t.project || 'Inbox'} · ${imgs.length} Shipped`,
+      sectionTitle: t.title,
+      thread: t,
+      pickable: false,
+      items: imgs
+    });
+  }
+
+  if (!groups.length) {
+    wrap.style.display = 'none';
+    return;
+  }
+  if (!inboxTopActiveGroupKey || !groups.some((g) => g.key === inboxTopActiveGroupKey)) {
+    inboxTopActiveGroupKey = groups[0].key;
+  }
+  const activeGrp = groups.find((g) => g.key === inboxTopActiveGroupKey) || groups[0];
+
+  const headerHtml = `
+    <div class="inbox-top-head">
+      <div>
+        <div class="inbox-top-title">
+          <span>📥 Inbox</span>
+          ${unreadCount > 0 ? `<span class="inbox-badge">${unreadCount} new</span>` : ''}
+          <span class="proj-tag">${escapeHtml(primary.project || 'Bifrost')}</span>
+          <span class="inbox-sec-count">${totalAssets} visuals ready</span>
+        </div>
+        <div class="inbox-top-sub">${escapeHtml(activeGrp.thread.title)} · Tap any option to zoom &amp; swipe, or tap <strong>Pick ⚡</strong> to send directly to ${escapeHtml(activeGrp.thread.bot || 'Odin')}.</div>
+      </div>
+      <div class="inbox-thread-actions">
+        <button type="button" class="btn sm primary" id="inbox-top-open-full">Full Inbox (${totalAssets}) →</button>
+        <button type="button" class="btn sm" id="inbox-top-toggle">${inboxTopCollapsed ? 'Show Inbox' : 'Hide'}</button>
+      </div>
+    </div>
+  `;
+
+  if (inboxTopCollapsed) {
+    wrap.innerHTML = headerHtml;
+    const tog = wrap.querySelector('#inbox-top-toggle');
+    if (tog) tog.onclick = () => { inboxTopCollapsed = false; renderInboxTopStrip(); };
+    const openFull = wrap.querySelector('#inbox-top-open-full');
+    if (openFull) openFull.onclick = () => { const tb = document.querySelector('.tab-btn[data-view="inbox"]'); if (tb) tb.click(); };
+    return;
+  }
+
+  const tabsHtml = `<div class="inbox-top-tabs" role="tablist" aria-label="Inbox window groups">${groups.map((g) => `
+    <button type="button" class="inbox-grp-pill${g.key === activeGrp.key ? ' active' : ''}" data-inbox-grp="${escapeHtml(g.key)}" role="tab" aria-selected="${g.key === activeGrp.key ? 'true' : 'false'}">${escapeHtml(g.label)}</button>
+  `).join('')}</div>`;
+
+  const displayItems = activeGrp.items.slice(0, 10);
+  const cardsHtml = `<div class="inbox-top-cards">${displayItems.map((it, idx) => {
+    const url = resolveInboxAssetUrl(it.file);
+    const fname = it.downloadName || (it.file || '').split('/').pop() || 'option.webp';
+    const pKey = `${activeGrp.thread.id}::${it.sectionTitle || ''}::${it.label || ''}`;
+    const isPicked = Boolean(pickedDesignOptions[pKey]);
+    return `<div class="inbox-top-card${isPicked ? ' picked' : ''}">
+      <button type="button" class="inbox-shot-btn" data-top-lb-idx="${idx}" aria-label="Zoom ${escapeHtml(it.label || 'option')}">
+        <img src="${escapeHtml(url)}" alt="${escapeHtml(it.label || '')}" loading="lazy" />
+      </button>
+      <div class="inbox-top-card-body">
+        <div class="inbox-shot-label">${escapeHtml(it.label || fname)}</div>
+        ${it.caption ? `<div class="inbox-shot-cap">${escapeHtml(it.caption)}</div>` : ''}
+        <div class="inbox-top-card-foot">
+          ${activeGrp.pickable ? `<button type="button" class="btn-pick${isPicked ? ' picked' : ''}" data-top-pick-idx="${idx}">${isPicked ? '✓ Picked' : 'Pick ⚡'}</button>` : `<span class="inbox-sec-count">${escapeHtml(it.size || '')}</span>`}
+          <a class="inbox-dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}" title="Download (${escapeHtml(it.size || 'file')})">⬇</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+
+  const replyHtml = `
+    <div class="inbox-reply-bar">
+      <input type="text" class="inbox-reply-input" id="inbox-top-reply-input" placeholder="Comment to ${escapeHtml(activeGrp.thread.bot || 'Odin')} about ${escapeHtml(activeGrp.label)} (e.g. A1 + D2 + O1)…" />
+      <button type="button" class="btn sm primary" id="inbox-top-reply-send">Send to ${escapeHtml(activeGrp.thread.bot || 'Odin')} ⚡</button>
+    </div>
+  `;
+
+  wrap.innerHTML = headerHtml + tabsHtml + cardsHtml + replyHtml;
+
+  const tog = wrap.querySelector('#inbox-top-toggle');
+  if (tog) tog.onclick = () => { inboxTopCollapsed = true; renderInboxTopStrip(); };
+  const openFull = wrap.querySelector('#inbox-top-open-full');
+  if (openFull) openFull.onclick = () => { const tb = document.querySelector('.tab-btn[data-view="inbox"]'); if (tb) tb.click(); };
+  wrap.querySelectorAll('[data-inbox-grp]').forEach((btn) => {
+    btn.onclick = () => {
+      inboxTopActiveGroupKey = btn.getAttribute('data-inbox-grp');
+      renderInboxTopStrip();
+    };
+  });
+  wrap.querySelectorAll('[data-top-lb-idx]').forEach((btn) => {
+    btn.onclick = () => openLightbox(activeGrp.items, Number(btn.getAttribute('data-top-lb-idx')));
+  });
+  wrap.querySelectorAll('[data-top-pick-idx]').forEach((btn) => {
+    btn.onclick = () => {
+      const it = displayItems[Number(btn.getAttribute('data-top-pick-idx'))];
+      if (it) pickInboxOption(activeGrp.thread, it.sectionTitle || activeGrp.sectionTitle, it, btn);
+    };
+  });
+  const topSend = wrap.querySelector('#inbox-top-reply-send');
+  const topInput = wrap.querySelector('#inbox-top-reply-input');
+  if (topSend && topInput) {
+    const triggerSend = () => sendInboxComment(activeGrp.thread, `[${activeGrp.label}] ${topInput.value}`, topSend, topInput);
+    topSend.onclick = triggerSend;
+    topInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); triggerSend(); }
+    });
+  }
+}
+
 function renderInbox() {
   const feed = document.getElementById('inbox-feed');
   const badge = document.getElementById('inbox-tab-badge');
@@ -9507,10 +10267,11 @@ function renderInbox() {
   feed.innerHTML = '';
   for (const thread of visible) {
     const isUnread = !seen[thread.id];
+    const isPickableThread = /reshuffle|options/i.test(thread.id + ' ' + thread.title);
     const allThreadImages = [];
     for (const sec of (thread.sections || [])) {
       for (const it of (sec.items || [])) {
-        if (it.type === 'image') allThreadImages.push({ ...it, sectionTitle: sec.title });
+        if (it.type === 'image') allThreadImages.push({ ...it, sectionTitle: sec.title, pickable: isPickableThread, threadRef: thread });
       }
     }
     const card = document.createElement('article');
@@ -9523,7 +10284,9 @@ function renderInbox() {
         const idx = imgCursor++;
         const url = resolveInboxAssetUrl(it.file);
         const fname = it.downloadName || (it.file || '').split('/').pop() || 'image.webp';
-        return `<div class="inbox-shot">
+        const pKey = `${thread.id}::${sec.title}::${it.label || ''}`;
+        const isPicked = Boolean(pickedDesignOptions[pKey]);
+        return `<div class="inbox-shot${isPicked ? ' picked' : ''}">
           <button type="button" class="inbox-shot-btn" data-lb-idx="${idx}" aria-label="Zoom ${escapeHtml(it.label || 'image')}">
             <img src="${escapeHtml(url)}" alt="${escapeHtml(it.label || '')}" loading="lazy" />
           </button>
@@ -9532,7 +10295,10 @@ function renderInbox() {
               <div class="inbox-shot-label">${escapeHtml(it.label || fname)}</div>
               ${it.caption ? `<div class="inbox-shot-cap">${escapeHtml(it.caption)}</div>` : ''}
             </div>
-            <a class="inbox-dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}" title="Download (${escapeHtml(it.size || 'file')})">⬇</a>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              ${isPickableThread ? `<button type="button" class="btn-pick${isPicked ? ' picked' : ''}" data-inbox-pick-idx="${idx}">${isPicked ? '✓ Picked' : 'Pick ⚡'}</button>` : ''}
+              <a class="inbox-dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}" title="Download (${escapeHtml(it.size || 'file')})">⬇</a>
+            </div>
           </div>
         </div>`;
       }).join('')}</div>` : '';
@@ -9579,6 +10345,12 @@ function renderInbox() {
     card.querySelectorAll('[data-lb-idx]').forEach((btn) => {
       btn.onclick = () => openLightbox(allThreadImages, Number(btn.getAttribute('data-lb-idx')));
     });
+    card.querySelectorAll('[data-inbox-pick-idx]').forEach((btn) => {
+      btn.onclick = () => {
+        const it = allThreadImages[Number(btn.getAttribute('data-inbox-pick-idx'))];
+        if (it) pickInboxOption(thread, it.sectionTitle || 'Window Option', it, btn);
+      };
+    });
     const seenBtn = card.querySelector('[data-toggle-seen]');
     if (seenBtn) {
       seenBtn.onclick = () => {
@@ -9587,31 +10359,17 @@ function renderInbox() {
         else cur[thread.id] = Date.now();
         saveInboxSeen(cur);
         renderInbox();
+        renderInboxTopStrip();
       };
     }
     const sendBtn = card.querySelector('[data-inbox-send]');
     const inputEl = card.querySelector('[data-inbox-input]');
     if (sendBtn && inputEl) {
-      sendBtn.onclick = async () => {
-        const msg = (inputEl.value || '').trim();
-        if (!msg) return;
-        const doSend = async () => {
-          sendBtn.disabled = true;
-          const res = await dispatchToBot({
-            source: 'kanban-inbox',
-            bot: thread.bot || 'Odin',
-            goalId: thread.id,
-            goalTitle: thread.title,
-            tag: 'Inbox',
-            comment: msg
-          });
-          sendBtn.disabled = false;
-          if (res.ok) { inputEl.value = ''; flashToast(`Sent to ${thread.bot || 'Odin'} ⚡`); }
-          else flashToast(`Dispatch failed (${res.reason})`);
-        };
-        if (!isDispatchConnected()) openDispatchModal(doSend);
-        else await doSend();
-      };
+      const triggerSend = () => sendInboxComment(thread, inputEl.value, sendBtn, inputEl);
+      sendBtn.onclick = triggerSend;
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); triggerSend(); }
+      });
     }
     feed.appendChild(card);
   }
@@ -9626,6 +10384,7 @@ if (inboxMarkAllBtn) {
     for (const t of (INBOX_THREADS || [])) cur[t.id] = Date.now();
     saveInboxSeen(cur);
     renderInbox();
+    renderInboxTopStrip();
     flashToast('All inbox threads marked viewed');
   };
 }
@@ -9634,6 +10393,7 @@ function renderAll() {
   renderTopbarPills();
   renderNeedsMePopup();
   renderFilterBar();
+  renderInboxTopStrip();
   renderPulse3h();
   renderStatusBoard();
   renderProjectBoard();
