@@ -1767,9 +1767,76 @@
   }
   .btn-pick:hover { background: rgba(143,184,255,0.26); }
   .btn-pick.picked {
-    border-color: rgba(114,224,158,0.52);
-    background: rgba(114,224,158,0.18);
+    border-color: rgba(114,224,158,0.58);
+    background: rgba(114,224,158,0.22);
     color: #C4F6D6;
+  }
+  .inbox-shot.picked {
+    border-color: rgba(114,224,158,0.65);
+    box-shadow: 0 0 0 1px rgba(114,224,158,0.22) inset;
+  }
+  .sel-badge {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(18, 168, 92, 0.92);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    pointer-events: none;
+  }
+  .sel-tray {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(114,224,158,0.08);
+    border: 1px solid rgba(114,224,158,0.34);
+  }
+  .sel-tray.empty {
+    background: rgba(255,255,255,0.025);
+    border-color: rgba(255,255,255,0.09);
+  }
+  .sel-tray-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sel-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .sel-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(114,224,158,0.18);
+    border: 1px solid rgba(114,224,158,0.44);
+    color: #D2FBE0;
+  }
+  .sel-pill button {
+    all: unset;
+    cursor: pointer;
+    font-weight: 700;
+    opacity: 0.8;
+    padding: 0 2px;
+  }
+  .sel-pill button:hover { opacity: 1; }
+  .inbox-grp-pill.has-sel {
+    border-color: rgba(114,224,158,0.48);
+    color: #C8F7D9;
   }
   @media (max-width: 1180px) {
     .inbox-top-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1809,7 +1876,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 7:44 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 7:54 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2070,8 +2137,9 @@
         <div class="lightbox-sub" id="lb-sub"></div>
       </div>
       <div class="inbox-thread-actions">
-        <button type="button" class="btn sm primary" id="lb-pick-btn" style="display:none">Pick Option ⚡</button>
-        <a class="btn sm primary" id="lb-download" href="#" download>⬇ Download</a>
+        <button type="button" class="btn sm" id="lb-pick-btn" style="display:none">Select Option</button>
+        <button type="button" class="btn sm primary" id="lb-send-sel-btn" style="display:none">Send Selected ⚡</button>
+        <a class="btn sm" id="lb-download" href="#" download>⬇ Download</a>
         <a class="btn sm" id="lb-open-tab" href="#" target="_blank" rel="noopener">Open Full ↗</a>
         <button type="button" class="m-close" id="lb-close-btn" aria-label="Close"><span class="kbd">Esc</span> ×</button>
       </div>
@@ -2887,13 +2955,13 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "4:44 PM ET \u2013 7:44 PM ET",
-  "generatedAt": "7:44 PM ET",
+  "windowLabel": "4:54 PM ET \u2013 7:54 PM ET",
+  "generatedAt": "7:54 PM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 277942269,
-    "tokensOut": 1094962,
-    "totalTokens": 279037231,
+    "tokensIn": 266403725,
+    "tokensOut": 1074591,
+    "totalTokens": 267478316,
     "tasksCompleted": 8,
     "goalsAchievedCount": 8,
     "tasksOngoing": 4,
@@ -2901,12 +2969,26 @@ let PULSE_3H = {
   },
   "byProject": [
     {
+      "project": "Ops & Hardware",
+      "tokensIn": 137036443,
+      "tokensOut": 577604,
+      "totalTokens": 137614047,
+      "turns": 584,
+      "sessions": 7,
+      "bots": [
+        "Jarvis",
+        "Odin"
+      ],
+      "tasksCompleted": 4,
+      "tasksOngoing": 0
+    },
+    {
       "project": "Bifrost",
-      "tokensIn": 191737965,
-      "tokensOut": 773995,
-      "totalTokens": 192511960,
-      "turns": 889,
-      "sessions": 8,
+      "tokensIn": 129367282,
+      "tokensOut": 496987,
+      "totalTokens": 129864269,
+      "turns": 639,
+      "sessions": 7,
       "bots": [
         "Heimdall",
         "Jarvis",
@@ -2914,20 +2996,6 @@ let PULSE_3H = {
       ],
       "tasksCompleted": 4,
       "tasksOngoing": 2
-    },
-    {
-      "project": "Ops & Hardware",
-      "tokensIn": 86204304,
-      "tokensOut": 320967,
-      "totalTokens": 86525271,
-      "turns": 390,
-      "sessions": 6,
-      "bots": [
-        "Jarvis",
-        "Odin"
-      ],
-      "tasksCompleted": 4,
-      "tasksOngoing": 0
     },
     {
       "project": "Mac Superpowers",
@@ -2944,19 +3012,19 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Odin",
-      "tokensIn": 161007839,
-      "tokensOut": 807021,
-      "totalTokens": 161814860,
+      "tokensIn": 162249613,
+      "tokensOut": 824666,
+      "totalTokens": 163074279,
       "sessions": 7,
-      "turns": 672
+      "turns": 677
     },
     {
       "bot": "Jarvis",
-      "tokensIn": 116876713,
-      "tokensOut": 287904,
-      "totalTokens": 117164617,
+      "tokensIn": 104096395,
+      "tokensOut": 249888,
+      "totalTokens": 104346283,
       "sessions": 4,
-      "turns": 604
+      "turns": 543
     },
     {
       "bot": "Heimdall",
@@ -8767,9 +8835,15 @@ function getCardAttachmentSections(c) {
 
 function getCardFlatAttachments(c) {
   const secs = getCardAttachmentSections(c);
+  const th = (c && c.inboxThreadId && Array.isArray(INBOX_THREADS))
+    ? INBOX_THREADS.find((t) => t.id === c.inboxThreadId)
+    : null;
+  const fallbackThread = th || (c ? { id: c.id, title: c.goal, project: c.project, bot: inferGoalAttribution(c).bot.split(' ')[0] } : null);
   const flat = [];
   for (const s of secs) {
-    for (const it of s.items) flat.push({ ...it, sectionTitle: s.title });
+    for (const it of s.items) {
+      flat.push({ ...it, sectionTitle: s.title, pickable: true, threadRef: fallbackThread });
+    }
   }
   return flat;
 }
@@ -9050,37 +9124,45 @@ function openModal(id, opts) {
       const attSecs = getCardAttachmentSections(c);
       const flatAtts = getCardFlatAttachments(c);
       if (!flatAtts.length) return '';
+      const thRef = (c.inboxThreadId && Array.isArray(INBOX_THREADS) && INBOX_THREADS.find((t) => t.id === c.inboxThreadId))
+        || { id: c.id, title: c.goal, project: c.project, bot: inferGoalAttribution(c).bot.split(' ')[0] };
       let runIdx = 0;
       return `
-        <div class="m-att-box">
+        <div class="m-att-box" data-m-att-thread="${escapeHtml(thRef.id)}">
           <div class="m-att-head">
-            <div class="m-sec-title" style="margin-bottom:0;">Attached Screenshots &amp; Visual Proof (${flatAtts.length})</div>
+            <div class="m-sec-title" style="margin-bottom:0;">Select Options &amp; Visual Proof (${flatAtts.length})</div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="btn sm primary" id="m-open-lb-first">View Fullscreen Gallery →</button>
               <button type="button" class="btn sm" id="m-jump-inbox">Open Inbox Tab</button>
             </div>
           </div>
+          ${renderSelectionTrayHtml(thRef, 'modal')}
           ${attSecs.map((sec) => `
             <div class="inbox-sec">
               <div class="inbox-sec-head">
                 <span>${escapeHtml(sec.title)}</span>
-                <span class="inbox-sec-count">${sec.items.length} shot${sec.items.length === 1 ? '' : 's'}</span>
+                <span class="inbox-sec-count">${sec.items.length} option${sec.items.length === 1 ? '' : 's'}</span>
               </div>
               <div class="inbox-grid">
                 ${sec.items.map((it) => {
                   const thisIdx = runIdx++;
                   const url = resolveInboxAssetUrl(it.file);
+                  const isSel = isInboxOptionSelected(thRef.id, sec.title, it.label);
                   return `
-                    <div class="inbox-shot">
+                    <div class="inbox-shot${isSel ? ' picked' : ''}">
                       <button type="button" class="inbox-shot-btn" data-m-att-idx="${thisIdx}" style="border:0;background:transparent;padding:0;cursor:pointer;display:block;width:100%;" title="Tap to zoom: ${escapeHtml(it.label)}">
                         <img src="${escapeHtml(url)}" alt="${escapeHtml(it.label)}" loading="lazy" style="width:100%;height:148px;object-fit:cover;display:block;" />
+                        ${isSel ? '<span class="sel-badge">✓ Selected</span>' : ''}
                       </button>
                       <div style="padding:8px 9px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
                         <div style="min-width:0;">
                           <div style="font-size:11.5px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(it.label)}</div>
                           ${it.size ? `<div style="font-size:10.5px;color:var(--faint);font-family:var(--font-mono);">${escapeHtml(it.size)}</div>` : ''}
                         </div>
-                        <a class="btn sm" href="${escapeHtml(url)}" download="${escapeHtml((it.file || '').split('/').pop() || 'shot.webp')}" style="text-decoration:none;flex:none;">⬇</a>
+                        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+                          <button type="button" class="btn-pick${isSel ? ' picked' : ''}" data-m-sel-idx="${thisIdx}">${isSel ? '✓ Selected' : 'Select'}</button>
+                          <a class="inbox-dl-link" href="${escapeHtml(url)}" download="${escapeHtml((it.file || '').split('/').pop() || 'shot.webp')}" title="Download">⬇</a>
+                        </div>
                       </div>
                     </div>
                   `;
@@ -9221,6 +9303,22 @@ function openModal(id, opts) {
   modalEl.querySelectorAll('[data-m-att-idx]').forEach((btn) => {
     btn.onclick = () => openLightbox(modalFlatAtts, Number(btn.dataset.mAttIdx) || 0);
   });
+  const modalAttBox = modalEl.querySelector('.m-att-box');
+  if (modalAttBox && modalFlatAtts.length) {
+    const thRef = modalFlatAtts[0].threadRef;
+    modalAttBox.querySelectorAll('[data-m-sel-idx]').forEach((btn) => {
+      btn.onclick = () => {
+        const it = modalFlatAtts[Number(btn.dataset.mSelIdx)];
+        if (it && thRef) {
+          toggleInboxOptionSelection(thRef, it.sectionTitle || 'Options', it);
+          openModal(id, { keepQueue: Boolean(activeDecisionQueue) });
+        }
+      };
+    });
+    if (thRef) {
+      wireSelectionTray(modalAttBox, thRef, () => openModal(id, { keepQueue: Boolean(activeDecisionQueue) }));
+    }
+  }
   modalEl.focus();
 
   let curTag = saved.tag || 'Note';
@@ -9974,7 +10072,190 @@ function closeLightbox() {
 
 let inboxTopCollapsed = false;
 let inboxTopActiveGroupKey = null;
-const pickedDesignOptions = {};
+const INBOX_SEL_KEY = 'odin_kanban_inbox_sel_v1';
+let memoryInboxSelections = {};
+const inboxSelectionNotes = {};
+
+function loadInboxSelections() {
+  try {
+    if (storageAvailable && window.localStorage) {
+      const raw = window.localStorage.getItem(INBOX_SEL_KEY);
+      if (raw) { memoryInboxSelections = JSON.parse(raw) || {}; return memoryInboxSelections; }
+    }
+  } catch {}
+  return memoryInboxSelections;
+}
+
+function saveInboxSelections(map) {
+  memoryInboxSelections = map || {};
+  try {
+    if (storageAvailable && window.localStorage) {
+      window.localStorage.setItem(INBOX_SEL_KEY, JSON.stringify(memoryInboxSelections));
+    }
+  } catch {}
+}
+
+function getThreadSelections(threadId) {
+  const all = loadInboxSelections();
+  return (all && all[threadId] && typeof all[threadId] === 'object') ? all[threadId] : {};
+}
+
+function isInboxOptionSelected(threadId, sectionTitle, label) {
+  const map = getThreadSelections(threadId);
+  return Boolean(map[sectionTitle] && map[sectionTitle].label === label);
+}
+
+function getShortSectionName(sectionTitle) {
+  return String(sectionTitle || 'Option').replace(/\s*\(\d+\s*Options?\)\s*/i, '').trim();
+}
+
+function getShortOptionCode(label) {
+  const m = String(label || '').match(/^([A-Z]\d+)\s*[·:-]/);
+  return m ? m[1] : String(label || '').slice(0, 24);
+}
+
+function toggleInboxOptionSelection(thread, sectionTitle, item) {
+  if (!thread || !item) return;
+  const all = { ...loadInboxSelections() };
+  const cur = { ...(all[thread.id] || {}) };
+  if (cur[sectionTitle] && cur[sectionTitle].label === item.label) {
+    delete cur[sectionTitle];
+    flashToast(`Removed ${getShortOptionCode(item.label)}`);
+  } else {
+    cur[sectionTitle] = { label: item.label, file: item.file || '', caption: item.caption || '' };
+    flashToast(`Selected ${getShortSectionName(sectionTitle)}: ${getShortOptionCode(item.label)} ✓`);
+  }
+  if (Object.keys(cur).length) all[thread.id] = cur;
+  else delete all[thread.id];
+  saveInboxSelections(all);
+  renderInboxTopStrip();
+  renderInbox();
+  renderLightbox();
+}
+
+function clearThreadSelections(threadId) {
+  const all = { ...loadInboxSelections() };
+  delete all[threadId];
+  saveInboxSelections(all);
+  delete inboxSelectionNotes[threadId];
+  renderInboxTopStrip();
+  renderInbox();
+  renderLightbox();
+}
+
+function formatSelectionsMessage(thread, extraNote) {
+  const selMap = getThreadSelections(thread.id);
+  const entries = Object.entries(selMap);
+  const note = String(extraNote || '').trim();
+  if (!entries.length && !note) return '';
+  const lines = [];
+  if (entries.length) {
+    lines.push(`[Selected Options — ${thread.title}]`);
+    for (const [sec, obj] of entries) {
+      lines.push(`- ${getShortSectionName(sec)}: ${obj.label}`);
+    }
+  }
+  if (note) {
+    lines.push(entries.length ? `Note: ${note}` : note);
+  }
+  return lines.join('\n');
+}
+
+function renderSelectionTrayHtml(thread, scopeId) {
+  const selMap = getThreadSelections(thread.id);
+  const entries = Object.entries(selMap);
+  const totalGroups = (thread.sections || []).length;
+  const bot = thread.bot || 'Odin';
+  const curNote = inboxSelectionNotes[thread.id] || '';
+  const pillsHtml = entries.length
+    ? entries.map(([sec, obj]) => `
+        <span class="sel-pill">
+          <span><strong>${escapeHtml(getShortSectionName(sec))}:</strong> ${escapeHtml(getShortOptionCode(obj.label))}</span>
+          <button type="button" data-sel-remove="${escapeHtml(sec)}" aria-label="Remove ${escapeHtml(obj.label)}">×</button>
+        </span>
+      `).join('')
+    : `<span class="inbox-sec-count">Tap <strong>Select</strong> on any option across the windows above (or inside full-screen zoom) to build your picks, then send straight to ${escapeHtml(bot)}.</span>`;
+  const sendLabel = entries.length
+    ? `Send Selected (${entries.length}${totalGroups > 1 ? '/' + totalGroups : ''}) to ${bot} ⚡`
+    : `Send to ${bot} ⚡`;
+  return `
+    <div class="sel-tray${entries.length ? '' : ' empty'}" data-sel-tray="${escapeHtml(scopeId)}">
+      <div class="sel-tray-top">
+        <div class="sel-pills">${pillsHtml}</div>
+        ${entries.length ? `
+          <div class="inbox-thread-actions">
+            <button type="button" class="btn sm" data-sel-copy>Copy</button>
+            <button type="button" class="btn sm" data-sel-clear>Clear</button>
+          </div>
+        ` : ''}
+      </div>
+      <div class="inbox-reply-bar" style="border-top:none;padding-top:0;">
+        <input type="text" class="inbox-reply-input" data-sel-note value="${escapeHtml(curNote)}" placeholder="${entries.length ? `Optional note with your ${entries.length} selected pick${entries.length === 1 ? '' : 's'}…` : `Comment or custom picks for ${escapeHtml(bot)} (e.g. A1 + D2 + O1)…`}" />
+        <button type="button" class="btn sm primary" data-sel-send>${escapeHtml(sendLabel)}</button>
+      </div>
+    </div>
+  `;
+}
+
+function wireSelectionTray(rootEl, thread, onMutate) {
+  if (!rootEl || !thread) return;
+  const tray = rootEl.querySelector('[data-sel-tray]');
+  if (!tray) return;
+  const noteInput = tray.querySelector('[data-sel-note]');
+  const sendBtn = tray.querySelector('[data-sel-send]');
+  const copyBtn = tray.querySelector('[data-sel-copy]');
+  const clearBtn = tray.querySelector('[data-sel-clear]');
+  if (noteInput) {
+    noteInput.addEventListener('input', () => { inboxSelectionNotes[thread.id] = noteInput.value; });
+  }
+  tray.querySelectorAll('[data-sel-remove]').forEach((btn) => {
+    btn.onclick = () => {
+      const sec = btn.getAttribute('data-sel-remove');
+      const all = { ...loadInboxSelections() };
+      const cur = { ...(all[thread.id] || {}) };
+      delete cur[sec];
+      if (Object.keys(cur).length) all[thread.id] = cur;
+      else delete all[thread.id];
+      saveInboxSelections(all);
+      renderInboxTopStrip();
+      renderInbox();
+      renderLightbox();
+      if (typeof onMutate === 'function') onMutate();
+    };
+  });
+  if (clearBtn) {
+    clearBtn.onclick = () => {
+      clearThreadSelections(thread.id);
+      if (typeof onMutate === 'function') onMutate();
+    };
+  }
+  if (copyBtn) {
+    copyBtn.onclick = async () => {
+      const msg = formatSelectionsMessage(thread, noteInput ? noteInput.value : '');
+      if (!msg) return;
+      const ok = await copyText(msg);
+      flashToast(ok ? 'Selected options copied!' : 'Copy blocked by sandbox');
+    };
+  }
+  const triggerSend = async () => {
+    const msg = formatSelectionsMessage(thread, noteInput ? noteInput.value : '');
+    if (!msg) {
+      flashToast('Select at least 1 option or type a note first');
+      return;
+    }
+    const res = await sendInboxComment(thread, msg, sendBtn, noteInput);
+    if (res && res.ok) {
+      delete inboxSelectionNotes[thread.id];
+      if (typeof onMutate === 'function') onMutate();
+    }
+  };
+  if (sendBtn) sendBtn.onclick = triggerSend;
+  if (noteInput) {
+    noteInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); triggerSend(); }
+    });
+  }
+}
 
 async function sendInboxComment(thread, commentText, triggerBtn, inputEl) {
   const msg = String(commentText || '').trim();
@@ -10014,18 +10295,6 @@ async function sendInboxComment(thread, commentText, triggerBtn, inputEl) {
   return await doSend();
 }
 
-async function pickInboxOption(thread, sectionTitle, item, triggerBtn) {
-  const key = `${thread.id}::${sectionTitle}::${item.label}`;
-  const msg = `[Bifrost Design Pick] ${sectionTitle} -> ${item.label}`;
-  const res = await sendInboxComment(thread, msg, triggerBtn, null);
-  if (res && res.ok) {
-    pickedDesignOptions[key] = true;
-    renderInboxTopStrip();
-    renderInbox();
-    renderLightbox();
-  }
-}
-
 function renderLightbox() {
   const item = lightboxItems[lightboxIdx];
   if (!item) return;
@@ -10036,6 +10305,7 @@ function renderLightbox() {
   const dl = document.getElementById('lb-download');
   const openTab = document.getElementById('lb-open-tab');
   const pickBtn = document.getElementById('lb-pick-btn');
+  const sendSelBtn = document.getElementById('lb-send-sel-btn');
   const counter = document.getElementById('lb-counter');
   const prevBtn = document.getElementById('lb-prev-btn');
   const nextBtn = document.getElementById('lb-next-btn');
@@ -10045,15 +10315,30 @@ function renderLightbox() {
   if (dl) { dl.href = url; dl.setAttribute('download', item.downloadName || (item.file || '').split('/').pop() || 'download'); }
   if (openTab) openTab.href = url;
   if (pickBtn) {
-    if (item.pickable && item.threadRef) {
-      const pKey = `${item.threadRef.id}::${item.sectionTitle || ''}::${item.label || ''}`;
-      const isPicked = Boolean(pickedDesignOptions[pKey]);
+    if (item.threadRef) {
+      const secTitle = item.sectionTitle || 'Options';
+      const isSel = isInboxOptionSelected(item.threadRef.id, secTitle, item.label);
       pickBtn.style.display = 'inline-flex';
-      pickBtn.textContent = isPicked ? '✓ Picked' : 'Pick Option ⚡';
-      pickBtn.onclick = () => pickInboxOption(item.threadRef, item.sectionTitle || 'Window Option', item, pickBtn);
+      pickBtn.className = isSel ? 'btn sm btn-pick picked' : 'btn sm';
+      pickBtn.textContent = isSel ? '✓ Selected' : 'Select Option';
+      pickBtn.onclick = () => toggleInboxOptionSelection(item.threadRef, secTitle, item);
     } else {
       pickBtn.style.display = 'none';
       pickBtn.onclick = null;
+    }
+  }
+  if (sendSelBtn) {
+    const selEntries = item.threadRef ? Object.entries(getThreadSelections(item.threadRef.id)) : [];
+    if (item.threadRef && selEntries.length) {
+      sendSelBtn.style.display = 'inline-flex';
+      sendSelBtn.textContent = `Send Selected (${selEntries.length}) to ${item.threadRef.bot || 'Odin'} ⚡`;
+      sendSelBtn.onclick = async () => {
+        const msg = formatSelectionsMessage(item.threadRef, inboxSelectionNotes[item.threadRef.id] || '');
+        if (msg) await sendInboxComment(item.threadRef, msg, sendSelBtn, null);
+      };
+    } else {
+      sendSelBtn.style.display = 'none';
+      sendSelBtn.onclick = null;
     }
   }
   if (counter) counter.textContent = `${lightboxIdx + 1} of ${lightboxItems.length}`;
@@ -10159,7 +10444,7 @@ function renderInboxTopStrip() {
           <span class="proj-tag">${escapeHtml(primary.project || 'Bifrost')}</span>
           <span class="inbox-sec-count">${totalAssets} visuals ready</span>
         </div>
-        <div class="inbox-top-sub">${escapeHtml(activeGrp.thread.title)} · Tap any option to zoom &amp; swipe, or tap <strong>Pick ⚡</strong> to send directly to ${escapeHtml(activeGrp.thread.bot || 'Odin')}.</div>
+        <div class="inbox-top-sub">${escapeHtml(activeGrp.thread.title)} · Tap any image to zoom &amp; swipe, tap <strong>Select</strong> across windows, then hit <strong>Send Selected ⚡</strong> straight to ${escapeHtml(activeGrp.thread.bot || 'Odin')}.</div>
       </div>
       <div class="inbox-thread-actions">
         <button type="button" class="btn sm primary" id="inbox-top-open-full">Full Inbox (${totalAssets}) →</button>
@@ -10177,39 +10462,38 @@ function renderInboxTopStrip() {
     return;
   }
 
-  const tabsHtml = `<div class="inbox-top-tabs" role="tablist" aria-label="Inbox window groups">${groups.map((g) => `
-    <button type="button" class="inbox-grp-pill${g.key === activeGrp.key ? ' active' : ''}" data-inbox-grp="${escapeHtml(g.key)}" role="tab" aria-selected="${g.key === activeGrp.key ? 'true' : 'false'}">${escapeHtml(g.label)}</button>
-  `).join('')}</div>`;
+  const tabsHtml = `<div class="inbox-top-tabs" role="tablist" aria-label="Inbox window groups">${groups.map((g) => {
+    const selObj = getThreadSelections(g.thread.id)[g.sectionTitle];
+    const hasSel = Boolean(selObj);
+    const pillLabel = hasSel ? `✓ ${getShortSectionName(g.sectionTitle)}: ${getShortOptionCode(selObj.label)}` : g.label;
+    return `<button type="button" class="inbox-grp-pill${g.key === activeGrp.key ? ' active' : ''}${hasSel ? ' has-sel' : ''}" data-inbox-grp="${escapeHtml(g.key)}" role="tab" aria-selected="${g.key === activeGrp.key ? 'true' : 'false'}">${escapeHtml(pillLabel)}</button>`;
+  }).join('')}</div>`;
 
   const displayItems = activeGrp.items.slice(0, 10);
   const cardsHtml = `<div class="inbox-top-cards">${displayItems.map((it, idx) => {
     const url = resolveInboxAssetUrl(it.file);
     const fname = it.downloadName || (it.file || '').split('/').pop() || 'option.webp';
-    const pKey = `${activeGrp.thread.id}::${it.sectionTitle || ''}::${it.label || ''}`;
-    const isPicked = Boolean(pickedDesignOptions[pKey]);
-    return `<div class="inbox-top-card${isPicked ? ' picked' : ''}">
+    const secTitle = it.sectionTitle || activeGrp.sectionTitle;
+    const isSel = isInboxOptionSelected(activeGrp.thread.id, secTitle, it.label);
+    return `<div class="inbox-top-card${isSel ? ' picked' : ''}">
       <button type="button" class="inbox-shot-btn" data-top-lb-idx="${idx}" aria-label="Zoom ${escapeHtml(it.label || 'option')}">
         <img src="${escapeHtml(url)}" alt="${escapeHtml(it.label || '')}" loading="lazy" />
+        ${isSel ? '<span class="sel-badge">✓ Selected</span>' : ''}
       </button>
       <div class="inbox-top-card-body">
         <div class="inbox-shot-label">${escapeHtml(it.label || fname)}</div>
         ${it.caption ? `<div class="inbox-shot-cap">${escapeHtml(it.caption)}</div>` : ''}
         <div class="inbox-top-card-foot">
-          ${activeGrp.pickable ? `<button type="button" class="btn-pick${isPicked ? ' picked' : ''}" data-top-pick-idx="${idx}">${isPicked ? '✓ Picked' : 'Pick ⚡'}</button>` : `<span class="inbox-sec-count">${escapeHtml(it.size || '')}</span>`}
+          <button type="button" class="btn-pick${isSel ? ' picked' : ''}" data-top-pick-idx="${idx}">${isSel ? '✓ Selected' : 'Select'}</button>
           <a class="inbox-dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}" title="Download (${escapeHtml(it.size || 'file')})">⬇</a>
         </div>
       </div>
     </div>`;
   }).join('')}</div>`;
 
-  const replyHtml = `
-    <div class="inbox-reply-bar">
-      <input type="text" class="inbox-reply-input" id="inbox-top-reply-input" placeholder="Comment to ${escapeHtml(activeGrp.thread.bot || 'Odin')} about ${escapeHtml(activeGrp.label)} (e.g. A1 + D2 + O1)…" />
-      <button type="button" class="btn sm primary" id="inbox-top-reply-send">Send to ${escapeHtml(activeGrp.thread.bot || 'Odin')} ⚡</button>
-    </div>
-  `;
+  const trayHtml = renderSelectionTrayHtml(activeGrp.thread, 'top');
 
-  wrap.innerHTML = headerHtml + tabsHtml + cardsHtml + replyHtml;
+  wrap.innerHTML = headerHtml + tabsHtml + cardsHtml + trayHtml;
 
   const tog = wrap.querySelector('#inbox-top-toggle');
   if (tog) tog.onclick = () => { inboxTopCollapsed = true; renderInboxTopStrip(); };
@@ -10227,18 +10511,10 @@ function renderInboxTopStrip() {
   wrap.querySelectorAll('[data-top-pick-idx]').forEach((btn) => {
     btn.onclick = () => {
       const it = displayItems[Number(btn.getAttribute('data-top-pick-idx'))];
-      if (it) pickInboxOption(activeGrp.thread, it.sectionTitle || activeGrp.sectionTitle, it, btn);
+      if (it) toggleInboxOptionSelection(activeGrp.thread, it.sectionTitle || activeGrp.sectionTitle, it);
     };
   });
-  const topSend = wrap.querySelector('#inbox-top-reply-send');
-  const topInput = wrap.querySelector('#inbox-top-reply-input');
-  if (topSend && topInput) {
-    const triggerSend = () => sendInboxComment(activeGrp.thread, `[${activeGrp.label}] ${topInput.value}`, topSend, topInput);
-    topSend.onclick = triggerSend;
-    topInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); triggerSend(); }
-    });
-  }
+  wireSelectionTray(wrap, activeGrp.thread);
 }
 
 function renderInbox() {
@@ -10284,11 +10560,11 @@ function renderInbox() {
         const idx = imgCursor++;
         const url = resolveInboxAssetUrl(it.file);
         const fname = it.downloadName || (it.file || '').split('/').pop() || 'image.webp';
-        const pKey = `${thread.id}::${sec.title}::${it.label || ''}`;
-        const isPicked = Boolean(pickedDesignOptions[pKey]);
-        return `<div class="inbox-shot${isPicked ? ' picked' : ''}">
+        const isSel = isInboxOptionSelected(thread.id, sec.title, it.label);
+        return `<div class="inbox-shot${isSel ? ' picked' : ''}">
           <button type="button" class="inbox-shot-btn" data-lb-idx="${idx}" aria-label="Zoom ${escapeHtml(it.label || 'image')}">
             <img src="${escapeHtml(url)}" alt="${escapeHtml(it.label || '')}" loading="lazy" />
+            ${isSel ? '<span class="sel-badge">✓ Selected</span>' : ''}
           </button>
           <div class="inbox-shot-meta">
             <div>
@@ -10296,7 +10572,7 @@ function renderInbox() {
               ${it.caption ? `<div class="inbox-shot-cap">${escapeHtml(it.caption)}</div>` : ''}
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-              ${isPickableThread ? `<button type="button" class="btn-pick${isPicked ? ' picked' : ''}" data-inbox-pick-idx="${idx}">${isPicked ? '✓ Picked' : 'Pick ⚡'}</button>` : ''}
+              <button type="button" class="btn-pick${isSel ? ' picked' : ''}" data-inbox-pick-idx="${idx}">${isSel ? '✓ Selected' : 'Select'}</button>
               <a class="inbox-dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}" title="Download (${escapeHtml(it.size || 'file')})">⬇</a>
             </div>
           </div>
@@ -10337,10 +10613,7 @@ function renderInbox() {
         </div>
       </div>
       ${sectionsHtml}
-      <div class="inbox-reply-bar">
-        <input type="text" class="inbox-reply-input" data-inbox-input="${escapeHtml(thread.id)}" placeholder="Reply to ${escapeHtml(thread.bot || 'Odin')} about this inbox thread…" />
-        <button type="button" class="btn sm primary" data-inbox-send="${escapeHtml(thread.id)}">Send to ${escapeHtml(thread.bot || 'Odin')} ⚡</button>
-      </div>
+      ${renderSelectionTrayHtml(thread, 'inbox-' + thread.id)}
     `;
     card.querySelectorAll('[data-lb-idx]').forEach((btn) => {
       btn.onclick = () => openLightbox(allThreadImages, Number(btn.getAttribute('data-lb-idx')));
@@ -10348,7 +10621,7 @@ function renderInbox() {
     card.querySelectorAll('[data-inbox-pick-idx]').forEach((btn) => {
       btn.onclick = () => {
         const it = allThreadImages[Number(btn.getAttribute('data-inbox-pick-idx'))];
-        if (it) pickInboxOption(thread, it.sectionTitle || 'Window Option', it, btn);
+        if (it) toggleInboxOptionSelection(thread, it.sectionTitle || 'Options', it);
       };
     });
     const seenBtn = card.querySelector('[data-toggle-seen]');
@@ -10362,15 +10635,7 @@ function renderInbox() {
         renderInboxTopStrip();
       };
     }
-    const sendBtn = card.querySelector('[data-inbox-send]');
-    const inputEl = card.querySelector('[data-inbox-input]');
-    if (sendBtn && inputEl) {
-      const triggerSend = () => sendInboxComment(thread, inputEl.value, sendBtn, inputEl);
-      sendBtn.onclick = triggerSend;
-      inputEl.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); triggerSend(); }
-      });
-    }
+    wireSelectionTray(card, thread);
     feed.appendChild(card);
   }
 }
