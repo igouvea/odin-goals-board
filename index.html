@@ -182,6 +182,7 @@
   }
   .title { font-size: 18px; font-weight: 680; letter-spacing: -0.025em; line-height: 1.2; }
   .sub { font-size: 12px; color: var(--faint); margin-top: 2px; }
+  .board-freshness { display: flex; flex-wrap: wrap; gap: 2px 12px; font-variant-numeric: tabular-nums; }
 
   .pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
   .pill {
@@ -1876,7 +1877,10 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Thursday, Dec 3, 2026 · 11:52 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub board-freshness">
+          <span>Board data as of <span id="board-snapshot-at">Thursday, Dec 3, 2026 · 2:17 PM ET</span></span>
+          <span id="board-refresh-status">Updates not checked yet</span>
+        </div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -1901,7 +1905,7 @@
 
       <div class="notes-bar">
         <button type="button" class="btn" id="auto-refresh-btn" title="Auto-refreshes board every 5 minutes (pauses while reading a modal or typing). Click to toggle.">↻ Auto 5m</button>
-        <button type="button" class="btn" id="refresh-now-btn" title="Refresh board now (preserves bot connection &amp; notes)">↻ Refresh</button>
+        <button type="button" class="btn" id="refresh-now-btn" title="Check for the latest published board (preserves bot connection &amp; notes)">↻ Refresh</button>
         <button type="button" class="btn" id="dispatch-connect-btn" title="Connect your private Orca Webhook URL to send comments straight to Odin, Jarvis, or Heimdall">⚡ Connect Bots</button>
         <button type="button" class="btn primary" id="send-all-notes" disabled style="display:none">Send All (<span id="send-note-count">0</span>) ⚡</button>
         <button type="button" class="btn" id="copy-all-notes" disabled>Copy Notes (<span id="note-count">0</span>)</button>
@@ -2993,29 +2997,42 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "8:52 AM ET \u2013 11:52 AM ET",
-  "generatedAt": "11:52 AM ET",
+  "windowLabel": "11:17 AM ET \u2013 2:17 PM ET",
+  "generatedAt": "2:17 PM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 12011023,
-    "tokensOut": 36992,
-    "totalTokens": 12048015,
+    "tokensIn": 67215250,
+    "tokensOut": 130115,
+    "totalTokens": 67345365,
     "tasksCompleted": 0,
     "goalsAchievedCount": 0,
     "tasksOngoing": 3,
-    "activeSessions": 4
+    "activeSessions": 6
   },
   "byProject": [
     {
       "project": "Ops & Hardware",
-      "tokensIn": 12011023,
-      "tokensOut": 36992,
-      "totalTokens": 12048015,
-      "turns": 85,
+      "tokensIn": 66003709,
+      "tokensOut": 125666,
+      "totalTokens": 66129375,
+      "turns": 267,
       "sessions": 4,
       "bots": [
         "Jarvis",
         "Odin"
+      ],
+      "tasksCompleted": 0,
+      "tasksOngoing": 0
+    },
+    {
+      "project": "Heimdall",
+      "tokensIn": 1211541,
+      "tokensOut": 4449,
+      "totalTokens": 1215990,
+      "turns": 11,
+      "sessions": 2,
+      "bots": [
+        "Heimdall"
       ],
       "tasksCompleted": 0,
       "tasksOngoing": 0
@@ -3046,19 +3063,27 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Jarvis",
-      "tokensIn": 10432900,
-      "tokensOut": 23052,
-      "totalTokens": 10455952,
-      "sessions": 1,
-      "turns": 71
+      "tokensIn": 64912797,
+      "tokensOut": 117486,
+      "totalTokens": 65030283,
+      "sessions": 2,
+      "turns": 260
+    },
+    {
+      "bot": "Heimdall",
+      "tokensIn": 1211541,
+      "tokensOut": 4449,
+      "totalTokens": 1215990,
+      "sessions": 2,
+      "turns": 11
     },
     {
       "bot": "Odin",
-      "tokensIn": 1578123,
-      "tokensOut": 13940,
-      "totalTokens": 1592063,
-      "sessions": 3,
-      "turns": 14
+      "tokensIn": 1090912,
+      "tokensOut": 8180,
+      "totalTokens": 1099092,
+      "sessions": 2,
+      "turns": 7
     }
   ],
   "achievedGoals": [],
@@ -11844,10 +11869,17 @@ function extractJsonDecl(htmlText, varName) {
   return null;
 }
 
+const boardCheckTimeFormatter = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', second: '2-digit'
+});
+let lastBoardCheckAt = null;
+
 async function safeBoardReload(manual = false) {
   if (boardRefreshInFlight) return;
   boardRefreshInFlight = true;
   const button = document.getElementById('refresh-now-btn');
+  const checkStatus = document.getElementById('board-refresh-status');
+  if (manual && checkStatus) checkStatus.textContent = 'Checking for updates…';
   if (manual && button) {
     button.disabled = true;
     button.textContent = '↻ Checking…';
@@ -11872,16 +11904,20 @@ async function safeBoardReload(manual = false) {
     const nextRepos = extractJsonDecl(fresh, 'REPO_PRODUCTION');
     const nextInbox = extractJsonDecl(fresh, 'INBOX_THREADS');
     const nextVault = extractJsonDecl(fresh, 'ENCRYPTED_DISPATCH_VAULT');
-    const subM = fresh.match(/<div class="sub">([\s\S]*?)<\/div>/);
-    const subEl = document.querySelector('.chrome .sub');
+    const nextSnapshot = fresh.match(/<span id="board-snapshot-at">([^<]+)<\/span>/)?.[1];
+    const snapshot = document.getElementById('board-snapshot-at');
     const changed = [
       [nextCards, CARDS], [nextProjects, PROJECTS], [nextPulse, PULSE_3H],
       [nextAnalytics, BOT_ANALYTICS], [nextRepos, REPO_PRODUCTION],
       [nextInbox, INBOX_THREADS], [nextVault, ENCRYPTED_DISPATCH_VAULT]
     ].some(([next, current]) => next !== null && JSON.stringify(next) !== JSON.stringify(current))
-      || Boolean(subM && subEl && subEl.innerHTML !== subM[1]);
+      || Boolean(nextSnapshot && snapshot && snapshot.textContent !== nextSnapshot);
     nextAutoRefreshAt = Date.now() + AUTO_REFRESH_MS;
     updateAutoRefreshButton();
+    lastBoardCheckAt = boardCheckTimeFormatter.format(new Date()) + ' ET';
+    if (checkStatus) {
+      checkStatus.textContent = `Last checked ${lastBoardCheckAt} · ${changed ? 'Updated' : 'No newer snapshot'}`;
+    }
     if (!changed) {
       if (manual) flashToast('You have the latest published board.');
       return;
@@ -11894,10 +11930,15 @@ async function safeBoardReload(manual = false) {
     if (Array.isArray(nextInbox)) INBOX_THREADS = nextInbox;
     if (nextVault && typeof nextVault === 'object') ENCRYPTED_DISPATCH_VAULT = nextVault;
     CARDS = nextCards;
-    if (subM && subEl) subEl.innerHTML = subM[1];
+    if (nextSnapshot && snapshot) snapshot.textContent = nextSnapshot;
     renderAll();
     if (manual) flashToast('Board updated ↻');
   } catch {
+    if (checkStatus) {
+      checkStatus.textContent = lastBoardCheckAt
+        ? `Check failed · Last checked ${lastBoardCheckAt}`
+        : 'Couldn’t check for updates';
+    }
     if (onGitHubPages || (!manual && !storageAvailable && isDispatchConnected())) {
       nextAutoRefreshAt = Date.now() + (onGitHubPages ? 60000 : AUTO_REFRESH_MS);
       updateAutoRefreshButton();
