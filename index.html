@@ -1876,7 +1876,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 8:36 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 8:49 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2172,6 +2172,10 @@
       <input type="file" id="d-pass-file" accept=".json,.txt,.md,application/json,text/plain" style="display:none" />
     </div>
     <div class="dispatch-banner" id="d-status-msg" style="display:none;"></div>
+    <div id="d-diag-row" style="display:none;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.035);border:1px solid var(--hairline);font-size:11.5px;color:var(--fg-2);">
+      <span id="d-diag-text"></span>
+      <button type="button" class="btn sm primary" id="d-test-ping-btn">Send Test Ping ⚡</button>
+    </div>
     <details class="pass-setup-details" id="d-setup-details">
       <summary><span>First time? Create your pass file once</span><span style="opacity:0.7">▸</span></summary>
       <div class="pass-setup-body">
@@ -2955,13 +2959,13 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "5:36 PM ET \u2013 8:36 PM ET",
-  "generatedAt": "8:36 PM ET",
+  "windowLabel": "5:49 PM ET \u2013 8:49 PM ET",
+  "generatedAt": "8:49 PM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 215552011,
-    "tokensOut": 840912,
-    "totalTokens": 216392923,
+    "tokensIn": 165821557,
+    "tokensOut": 742888,
+    "totalTokens": 166564445,
     "tasksCompleted": 7,
     "goalsAchievedCount": 8,
     "tasksOngoing": 4,
@@ -2970,11 +2974,11 @@ let PULSE_3H = {
   "byProject": [
     {
       "project": "Bifrost",
-      "tokensIn": 118291493,
-      "tokensOut": 369568,
-      "totalTokens": 118661061,
-      "turns": 500,
-      "sessions": 8,
+      "tokensIn": 108050571,
+      "tokensOut": 444116,
+      "totalTokens": 108494687,
+      "turns": 421,
+      "sessions": 9,
       "bots": [
         "Heimdall",
         "Jarvis",
@@ -2985,11 +2989,11 @@ let PULSE_3H = {
     },
     {
       "project": "Ops & Hardware",
-      "tokensIn": 96305958,
-      "tokensOut": 468189,
-      "totalTokens": 96774147,
-      "turns": 410,
-      "sessions": 7,
+      "tokensIn": 56816426,
+      "tokensOut": 295617,
+      "totalTokens": 57112043,
+      "turns": 273,
+      "sessions": 6,
       "bots": [
         "Jarvis",
         "Odin"
@@ -3025,19 +3029,19 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Odin",
-      "tokensIn": 162892537,
-      "tokensOut": 712945,
-      "totalTokens": 163605482,
+      "tokensIn": 144393511,
+      "tokensOut": 695736,
+      "totalTokens": 145089247,
       "sessions": 8,
-      "turns": 644
+      "turns": 594
     },
     {
       "bot": "Jarvis",
-      "tokensIn": 51647197,
-      "tokensOut": 124775,
-      "totalTokens": 51771972,
+      "tokensIn": 20415769,
+      "tokensOut": 43960,
+      "totalTokens": 20459729,
       "sessions": 4,
-      "turns": 263
+      "turns": 97
     },
     {
       "bot": "Heimdall",
@@ -8181,12 +8185,39 @@ function saveNotes(obj) {
   });
 })();
 
+function sanitizeWebhookUrl(raw) {
+  return String(raw || '').trim().replace(/^["'`]+|["'`,;]+$/g, '').trim();
+}
+
+function diagnoseWebhookUrl(raw) {
+  const clean = sanitizeWebhookUrl(raw);
+  if (!clean) return { valid: false, reason: 'empty', summary: 'Not connected' };
+  let parsed;
+  try { parsed = new URL(clean); } catch {
+    return { valid: false, reason: 'malformed', summary: 'Saved URL is malformed (not a valid https:// URL)' };
+  }
+  if (!/^https?:$/i.test(parsed.protocol)) {
+    return { valid: false, reason: 'protocol', summary: `Invalid protocol (${parsed.protocol}) — expected https://` };
+  }
+  if (/github\.io|share\.orca\.dev/i.test(parsed.hostname)) {
+    return { valid: false, reason: 'board_url', summary: `Saved URL points to ${parsed.hostname} (the board itself), NOT your Orca webhook! Paste Copy URL from Orca.` };
+  }
+  const segs = parsed.pathname.split('/').filter(Boolean);
+  const hookSeg = segs.find((s) => /^wh_/i.test(s));
+  const maskedSeg = hookSeg ? (hookSeg.slice(0, 7) + '…') : (segs[0] ? '/' + segs[0] + '/…' : '/');
+  return {
+    valid: true,
+    isOrcaHook: /^hooks\.orca\.dev$/i.test(parsed.hostname),
+    summary: `Target: ${parsed.hostname} · ${maskedSeg} (key hidden)`
+  };
+}
+
 function isDispatchConnected() {
-  return Boolean(dispatchConfig.url && /^https?:\/\//i.test(dispatchConfig.url.trim()));
+  return diagnoseWebhookUrl(dispatchConfig.url).valid;
 }
 
 function saveDispatchConfig(url, passphrase, rememberUrl) {
-  const cleanUrl = (url || '').trim();
+  const cleanUrl = sanitizeWebhookUrl(url);
   const cleanPass = passphrase || '';
   const rem = rememberUrl === undefined ? true : Boolean(rememberUrl);
   dispatchConfig = { url: cleanUrl, passphrase: cleanPass, rememberUrl: rem };
@@ -8223,10 +8254,13 @@ function updateDispatchButtons() {
   const connBtn = document.getElementById('dispatch-connect-btn');
   const sendAllBtn = document.getElementById('send-all-notes');
   const count = Object.values(loadNotes()).filter((v) => v && v.text && v.text.trim()).length;
-  const connected = isDispatchConnected();
+  const diag = diagnoseWebhookUrl(dispatchConfig.url);
+  const connected = diag.valid;
   if (connBtn) {
     connBtn.classList.toggle('connected', connected);
-    connBtn.textContent = connected ? '⚡ Bots Connected' : '⚡ Connect Bots';
+    if (connected) connBtn.textContent = '⚡ Bots Connected';
+    else if (dispatchConfig.url && !diag.valid) connBtn.textContent = '⚠️ Fix Bot URL';
+    else connBtn.textContent = '⚡ Connect Bots';
   }
   if (sendAllBtn) {
     sendAllBtn.style.display = count > 0 ? 'inline-flex' : 'none';
@@ -8257,15 +8291,16 @@ function buildGoalContextPayload(c) {
 }
 
 async function postToOrcaWebhook(payload) {
-  if (!isDispatchConnected()) return { ok: false, reason: 'not_connected' };
-  const url = dispatchConfig.url.trim();
+  const diag = diagnoseWebhookUrl(dispatchConfig.url);
+  if (!diag.valid) return { ok: false, reason: diag.reason || 'not_connected' };
+  const url = sanitizeWebhookUrl(dispatchConfig.url);
   const bodyStr = JSON.stringify({
     source: 'kanban',
     sentAt: new Date().toISOString(),
     passphrase: dispatchConfig.passphrase || '',
     ...payload
   });
-  const isOrcaHook = /^https:\/\/hooks\.orca\.dev\/hooks\//i.test(url);
+  const isOrcaHook = /^https:\/\/hooks\.orca\.dev\//i.test(url);
   if (!isOrcaHook) {
     try {
       const res = await fetch(url, {
@@ -8313,7 +8348,21 @@ function openDispatchModal(onConnected) {
   if (passEl) passEl.value = dispatchConfig.passphrase || '';
   if (remEl) remEl.checked = dispatchConfig.url ? Boolean(dispatchConfig.rememberUrl) : true;
   if (stEl) { stEl.style.display = 'none'; stEl.textContent = ''; }
-  if (detEl) detEl.open = false;
+  const diagRow = document.getElementById('d-diag-row');
+  const diagText = document.getElementById('d-diag-text');
+  const diagPing = document.getElementById('d-test-ping-btn');
+  const diag = diagnoseWebhookUrl(dispatchConfig.url);
+  if (diagRow && diagText) {
+    if (dispatchConfig.url) {
+      diagRow.style.display = 'flex';
+      diagText.textContent = diag.valid ? `✓ ${diag.summary}` : `⚠️ ${diag.summary}`;
+      diagText.style.color = diag.valid ? '#A5EABF' : '#FF9A9A';
+      if (diagPing) diagPing.style.display = diag.valid ? 'inline-flex' : 'none';
+    } else {
+      diagRow.style.display = 'none';
+    }
+  }
+  if (detEl) detEl.open = Boolean(dispatchConfig.url && !diag.valid);
   document.getElementById('dispatch-backdrop').classList.add('open');
   if (dzEl) dzEl.focus();
 }
@@ -8332,23 +8381,23 @@ function parseAuthPassText(raw) {
   try {
     const obj = JSON.parse(text);
     if (obj && typeof obj === 'object') {
-      url = String(obj.webhookUrl || obj.webhook_url || obj.url || obj.webhook || '').trim();
+      url = sanitizeWebhookUrl(obj.webhookUrl || obj.webhook_url || obj.webhook || obj.url || '');
       passphrase = String(obj.passphrase || obj.pass || obj.password || '').trim();
       if (typeof obj.remember === 'boolean') remember = obj.remember;
       else if (typeof obj.rememberUrl === 'boolean') remember = obj.rememberUrl;
     }
   } catch {
-    const urlLine = text.match(/(?:webhookUrl|webhook_url|webhook|url)\s*[:=]\s*(\S+)/i);
-    if (urlLine) url = urlLine[1].replace(/^["']|["']$/g, '').trim();
+    const urlLine = text.match(/(?:webhookUrl|webhook_url|webhook)\s*["']?\s*[:=]\s*["']?(\S+)/i);
+    if (urlLine) url = sanitizeWebhookUrl(urlLine[1]);
     if (!url) {
-      const bareHook = text.match(/https?:\/\/hooks\.orca\.dev\/[^\s"'<>]+/i) || text.match(/https?:\/\/[^\s"'<>]+/i);
-      if (bareHook) url = bareHook[0].trim();
+      const bareHook = text.match(/https?:\/\/hooks\.orca\.dev\/[^\s"'<>`,;]+/i);
+      if (bareHook) url = sanitizeWebhookUrl(bareHook[0]);
     }
-    const passLine = text.match(/(?:passphrase|pass|password)\s*[:=]\s*(.+)/i);
-    if (passLine) passphrase = passLine[1].replace(/^["']|["']$/g, '').trim();
+    const passLine = text.match(/(?:passphrase|pass|password)\s*["']?\s*[:=]\s*(.+)/i);
+    if (passLine) passphrase = passLine[1].replace(/^["']|["',;\s]+$/g, '').trim();
   }
 
-  const isPlaceholder = !url || /PASTE_ORCA_COPY_URL_HERE|PASTE[_-]YOUR|YOUR[_-]WEBHOOK/i.test(url) || !/^https?:\/\//i.test(url);
+  const isPlaceholder = !url || /PASTE_ORCA_COPY_URL_HERE|PASTE[_-]YOUR|YOUR[_-]WEBHOOK/i.test(url) || !diagnoseWebhookUrl(url).valid;
   return { ok: true, url: isPlaceholder ? '' : url, passphrase, remember, needsUrl: isPlaceholder };
 }
 
@@ -10168,6 +10217,27 @@ if (dSaveBtn) {
   };
 }
 const dClearBtn = document.getElementById('d-clear-btn');
+const dTestPingBtn = document.getElementById('d-test-ping-btn');
+if (dTestPingBtn) {
+  dTestPingBtn.onclick = async () => {
+    dTestPingBtn.disabled = true;
+    const res = await postToOrcaWebhook({
+      targetBot: 'Odin',
+      tag: 'Ping',
+      comment: 'Kanban live connection test ping from browser'
+    });
+    dTestPingBtn.disabled = false;
+    const st = document.getElementById('d-status-msg');
+    if (st) {
+      st.className = res.ok ? 'dispatch-banner ok' : 'dispatch-banner err';
+      st.textContent = res.ok
+        ? `Ping dispatched (${res.mode}) — check Odin chat in 5s to confirm delivery.`
+        : `Ping failed (${res.reason}) — re-paste your Orca Copy URL below.`;
+      st.style.display = 'block';
+    }
+    flashToast(res.ok ? 'Test ping sent to Odin ⚡' : `Ping failed (${res.reason})`);
+  };
+}
 if (dClearBtn) {
   dClearBtn.onclick = () => {
     saveDispatchConfig('', '', false);
@@ -10647,7 +10717,7 @@ function renderInboxTopStrip() {
   for (const sec of (primary.sections || [])) {
     const imgs = (sec.items || []).filter((i) => i.type === 'image');
     if (!imgs.length) continue;
-    const shortTitle = sec.title.replace(/\s*\(5 Options\)\s*/i, '');
+    const shortTitle = sec.title.replace(/\s*\(\d+(?:\s*Options?)?\)\s*$/i, '').trim();
     groups.push({
       key: `${primary.id}::${sec.title}`,
       label: `${shortTitle} (${imgs.length})`,
