@@ -1876,7 +1876,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 12:36 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 12:43 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2959,25 +2959,25 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "9:36 PM ET \u2013 12:36 AM ET",
-  "generatedAt": "12:36 AM ET",
+  "windowLabel": "9:43 PM ET \u2013 12:43 AM ET",
+  "generatedAt": "12:43 AM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 5002262,
-    "tokensOut": 16869,
-    "totalTokens": 5019131,
+    "tokensIn": 12625007,
+    "tokensOut": 51510,
+    "totalTokens": 12676517,
     "tasksCompleted": 1,
     "goalsAchievedCount": 1,
-    "tasksOngoing": 4,
-    "activeSessions": 3
+    "tasksOngoing": 5,
+    "activeSessions": 4
   },
   "byProject": [
     {
       "project": "Ops & Hardware",
-      "tokensIn": 5002262,
-      "tokensOut": 16869,
-      "totalTokens": 5019131,
-      "turns": 27,
+      "tokensIn": 11575701,
+      "tokensOut": 39188,
+      "totalTokens": 11614889,
+      "turns": 55,
       "sessions": 3,
       "bots": [
         "Odin"
@@ -2987,14 +2987,16 @@ let PULSE_3H = {
     },
     {
       "project": "Bifrost",
-      "tokensIn": 0,
-      "tokensOut": 0,
-      "totalTokens": 0,
-      "turns": 0,
-      "sessions": 0,
-      "bots": [],
+      "tokensIn": 1049306,
+      "tokensOut": 12322,
+      "totalTokens": 1061628,
+      "turns": 16,
+      "sessions": 1,
+      "bots": [
+        "Odin"
+      ],
       "tasksCompleted": 0,
-      "tasksOngoing": 2
+      "tasksOngoing": 3
     },
     {
       "project": "Mac Superpowers",
@@ -3011,11 +3013,11 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Odin",
-      "tokensIn": 5002262,
-      "tokensOut": 16869,
-      "totalTokens": 5019131,
-      "sessions": 3,
-      "turns": 27
+      "tokensIn": 12625007,
+      "tokensOut": 51510,
+      "totalTokens": 12676517,
+      "sessions": 4,
+      "turns": 71
     }
   ],
   "achievedGoals": [
@@ -3029,6 +3031,14 @@ let PULSE_3H = {
     }
   ],
   "activeGoals": [
+    {
+      "id": "bifrost-live-glass-zorder-hotfix",
+      "project": "Bifrost",
+      "bot": "Odin",
+      "goal": "Hotfix: Fix Live Bifrost Content Rendering Behind Frosted Glass",
+      "status": "ongoing",
+      "shortResult": "Urgent hotfix worker debugging live NSWindow/glassEffect z-order with real live macOS window screenshot proof before immediate reinstall."
+    },
     {
       "id": "bifrost-command-center-liquid-glass",
       "project": "Bifrost",
@@ -3610,6 +3620,53 @@ let INBOX_THREADS = [
 ];
 
 let CARDS = [
+  {
+    "id": "bifrost-live-glass-zorder-hotfix",
+    "status": "ongoing",
+    "project": "Bifrost",
+    "goal": "Hotfix: Fix Live Bifrost Content Rendering Behind Frosted Glass",
+    "impact": "Restores razor-sharp readable foreground text above the frosted Liquid Glass layer in live macOS windows (caught via Ivan’s real desktop screenshot — offscreen snapshots had missed live AppKit/SwiftUI layer z-order).",
+    "where": "Odin · Bifrost Hotfix Worker (Item #101)",
+    "shortResult": "Urgent hotfix worker debugging live NSWindow/glassEffect z-order with real live macOS window screenshot proof before immediate reinstall.",
+    "premises": [
+      "Offscreen SwiftUI ImageRenderer snapshots do not reproduce real macOS NSWindow/NSGlassEffectView subview compositing.",
+      "Fix must be verified with real live macOS window captures before merging and reinstalling /Applications/Bifrost.app."
+    ],
+    "risks": [
+      "Fixing only one window could leave Settings, Orca Chat, Mouse Controls, or Cmd+K palettes blurred — fix at the shared glass surface modifier/hosting layer."
+    ],
+    "tradeoffs": [
+      "Shipping a surgical hotfix immediately unblocks live Bifrost usability in minutes while the Command Center layout alignment branch continues in parallel."
+    ],
+    "milestones": [
+      {
+        "title": "Identify live NSWindow/SwiftUI frosted glass z-order root cause across all windows",
+        "status": "ongoing",
+        "detail": "Inspecting shared glass surface & panel hosting order."
+      },
+      {
+        "title": "Verify fix with REAL live macOS window screenshots + full test suite",
+        "status": "ongoing",
+        "detail": "Must visually inspect live running windows, not just ImageRenderer."
+      },
+      {
+        "title": "Fast Tier 2 review, merge to main & reinstall /Applications/Bifrost.app",
+        "status": "ongoing",
+        "detail": "Pending fix verification."
+      }
+    ],
+    "criteria": "All live Bifrost macOS windows render foreground text crisply ON TOP of the frosted glass blur, verified with real live window screenshots, tests green, Tier 2 approved, and reinstalled.",
+    "validationMethod": "Real live macOS window capture of signed Release /Applications/Bifrost.app + full swift test + independent Tier 2 review.",
+    "proof": "Hotfix worker launched on Item #101 with Ivan’s live blurred screenshot as repro; also alerted active Command Center layout worker.",
+    "updatedAt": "12:43 AM ET",
+    "updates": [
+      {
+        "at": "12:43 AM ET",
+        "note": "Launched urgent hotfix worker (Item #101) to fix live macOS frosted glass z-order rendering content behind blur, with mandatory live-window screenshot verification."
+      }
+    ],
+    "startedAt": "2026-12-03T05:43:40.396Z"
+  },
   {
     "id": "bifrost-command-center-liquid-glass",
     "status": "ongoing",
