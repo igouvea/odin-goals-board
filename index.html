@@ -1491,6 +1491,126 @@
     .foot-hints { display: none; }
   }
 
+  /* ===== INBOX VIEW & LIGHTBOX (Bifrost Slab Liquid Glass) ===== */
+  .inbox-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 18px; height: 18px; padding: 0 5px; margin-left: 5px;
+    border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    background: rgba(143,184,255,0.22); color: #BFD8FF;
+    border: 1px solid rgba(143,184,255,0.38);
+  }
+  .inbox-badge.empty { display: none; }
+  .inbox-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 14px 16px; margin-bottom: 14px;
+    border-radius: 14px; background: rgba(255,255,255,0.035);
+    border: 1px solid var(--hairline);
+  }
+  .inbox-head-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+  .inbox-head-sub { font-size: 12px; color: var(--fg-2); margin-top: 2px; }
+  .inbox-feed { display: flex; flex-direction: column; gap: 16px; }
+  .inbox-thread {
+    border-radius: 16px; padding: 16px;
+    background: rgba(255,255,255,0.038); border: 1px solid var(--hairline);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .inbox-thread.unread {
+    border-color: rgba(143,184,255,0.34);
+    box-shadow: 0 0 0 1px rgba(143,184,255,0.10) inset;
+  }
+  .inbox-thread-top {
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px;
+  }
+  .inbox-thread-title { font-size: 15.5px; font-weight: 700; line-height: 1.3; margin-top: 4px; }
+  .inbox-thread-summary { font-size: 12.5px; color: var(--fg-2); line-height: 1.45; margin-top: 4px; max-width: 820px; }
+  .inbox-thread-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .inbox-sec {
+    border-radius: 12px; padding: 12px;
+    background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .inbox-sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12.5px; font-weight: 650; color: var(--fg-1);
+  }
+  .inbox-sec-count { font-size: 11px; color: var(--fg-3); font-weight: 500; }
+  .inbox-grid {
+    display: grid; gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+  .inbox-shot {
+    border-radius: 11px; overflow: hidden;
+    background: rgba(10,12,18,0.55); border: 1px solid rgba(255,255,255,0.09);
+    display: flex; flex-direction: column;
+  }
+  .inbox-shot:hover { border-color: rgba(158,214,255,0.36); }
+  .inbox-shot-btn {
+    all: unset; cursor: pointer; display: block; position: relative;
+    aspect-ratio: 16 / 10; overflow: hidden; background: rgba(0,0,0,0.32);
+  }
+  .inbox-shot-btn img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .inbox-shot-meta {
+    padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .inbox-shot-label { font-size: 12px; font-weight: 600; color: var(--fg-1); line-height: 1.25; }
+  .inbox-shot-cap { font-size: 11px; color: var(--fg-3); margin-top: 2px; line-height: 1.3; }
+  .inbox-dl-link {
+    flex-shrink: 0; font-size: 11px; font-weight: 600; color: #A9CBFF; text-decoration: none;
+    padding: 4px 8px; border-radius: 7px; border: 1px solid rgba(143,184,255,0.28);
+    background: rgba(143,184,255,0.10);
+  }
+  .inbox-dl-link:hover { background: rgba(143,184,255,0.20); }
+  .inbox-files { display: flex; flex-wrap: wrap; gap: 8px; }
+  .inbox-file-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 12px; border-radius: 10px; flex: 1 1 280px;
+    background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09);
+  }
+  .inbox-reply-bar {
+    display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .inbox-reply-input {
+    flex: 1 1 220px; min-height: 36px; padding: 7px 11px; border-radius: 9px;
+    border: 1px solid var(--hairline); background: rgba(0,0,0,0.26); color: var(--fg-1);
+    font: inherit; font-size: 12.5px;
+  }
+  .lightbox-backdrop {
+    position: fixed; inset: 0; z-index: 1200; display: none;
+    align-items: center; justify-content: center; padding: 18px;
+    background: rgba(6,8,14,0.82); backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+  }
+  .lightbox-backdrop.open { display: flex; }
+  .lightbox-box {
+    max-width: min(1180px, 96vw); max-height: 92vh; width: 100%;
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 14px; border-radius: 18px;
+    background: rgba(20,23,32,0.88); border: 1px solid rgba(158,214,255,0.28);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.58);
+  }
+  .lightbox-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .lightbox-title { font-size: 13.5px; font-weight: 700; }
+  .lightbox-sub { font-size: 11.5px; color: var(--fg-2); margin-top: 2px; }
+  .lightbox-img-wrap {
+    flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center;
+    overflow: auto; border-radius: 12px; background: rgba(0,0,0,0.35);
+  }
+  .lightbox-img-wrap img {
+    max-width: 100%; max-height: 74vh; width: auto; height: auto; display: block; border-radius: 8px;
+  }
+  .lightbox-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  @media (max-width: 640px) {
+    .inbox-grid { grid-template-columns: minmax(0, 1fr); }
+    .inbox-thread { padding: 12px; }
+    .lightbox-backdrop { padding: 8px; }
+    .lightbox-box { padding: 10px; }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .card, .pill, .f-chip, .btn, .tab-btn, .m-close { transition: background-color 0.16s ease, border-color 0.16s ease; }
   }
@@ -1504,7 +1624,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 7:15 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 7:18 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -1518,6 +1638,7 @@
         <div class="tabs" role="tablist">
           <button type="button" class="tab-btn active" data-view="status" role="tab" aria-selected="true">Goals</button>
           <button type="button" class="tab-btn" data-view="project" role="tab" aria-selected="false">By Project</button>
+          <button type="button" class="tab-btn" data-view="inbox" role="tab" aria-selected="false">Inbox<span class="inbox-badge" id="inbox-tab-badge">1</span></button>
           <button type="button" class="tab-btn" data-view="metrics" role="tab" aria-selected="false">Production &amp; ROI</button>
         </div>
         <div class="search-box">
@@ -1721,6 +1842,21 @@
         </div>
       </div>
     </div>
+
+    <!-- INBOX: DOWNLOADS, SCREENSHOTS & SURFACED FILES -->
+    <div class="view" id="view-inbox">
+      <div class="inbox-head">
+        <div>
+          <div class="inbox-head-title">Inbox · Downloads, Screenshots &amp; Surfaced Files</div>
+          <div class="inbox-head-sub" id="inbox-head-sub">Threaded visual proofs, PDFs, and downloadable files surfaced by Odin — tap any image to zoom or download.</div>
+        </div>
+        <div class="inbox-thread-actions">
+          <button type="button" class="btn sm" id="inbox-unread-toggle">Unread Only: Off</button>
+          <button type="button" class="btn sm" id="inbox-mark-all-read">Mark All Read</button>
+        </div>
+      </div>
+      <div class="inbox-feed" id="inbox-feed"></div>
+    </div>
   </div>
 
   <footer class="foot">
@@ -1737,6 +1873,29 @@
 <!-- GOAL DETAIL GLASS MODAL -->
 <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="m-title-el">
   <div class="modal" id="modal-content" tabindex="-1"></div>
+</div>
+
+<!-- INBOX IMAGE LIGHTBOX -->
+<div class="lightbox-backdrop" id="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="lightbox-box">
+    <div class="lightbox-top">
+      <div>
+        <div class="lightbox-title" id="lb-title"></div>
+        <div class="lightbox-sub" id="lb-sub"></div>
+      </div>
+      <div class="inbox-thread-actions">
+        <a class="btn sm primary" id="lb-download" href="#" download>⬇ Download</a>
+        <a class="btn sm" id="lb-open-tab" href="#" target="_blank" rel="noopener">Open Full ↗</a>
+        <button type="button" class="m-close" id="lb-close-btn" aria-label="Close"><span class="kbd">Esc</span> ×</button>
+      </div>
+    </div>
+    <div class="lightbox-img-wrap"><img id="lb-img" alt="" /></div>
+    <div class="lightbox-nav">
+      <button type="button" class="btn sm" id="lb-prev-btn">← Prev</button>
+      <span class="inbox-sec-count" id="lb-counter"></span>
+      <button type="button" class="btn sm" id="lb-next-btn">Next →</button>
+    </div>
+  </div>
 </div>
 
 <!-- BOT DISPATCH WEBHOOK SETUP MODAL (Zero secrets stored in HTML — browser session only) -->
@@ -2541,47 +2700,47 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "4:15 PM ET \u2013 7:15 PM ET",
-  "generatedAt": "7:15 PM ET",
+  "windowLabel": "4:18 PM ET \u2013 7:18 PM ET",
+  "generatedAt": "7:18 PM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 319918243,
-    "tokensOut": 1182122,
-    "totalTokens": 321100365,
-    "tasksCompleted": 8,
-    "goalsAchievedCount": 7,
-    "tasksOngoing": 4,
+    "tokensIn": 319262898,
+    "tokensOut": 1179112,
+    "totalTokens": 320442010,
+    "tasksCompleted": 7,
+    "goalsAchievedCount": 8,
+    "tasksOngoing": 3,
     "activeSessions": 16
   },
   "byProject": [
     {
       "project": "Bifrost",
-      "tokensIn": 214856829,
-      "tokensOut": 842496,
-      "totalTokens": 215699325,
-      "turns": 1115,
+      "tokensIn": 213782821,
+      "tokensOut": 826858,
+      "totalTokens": 214609679,
+      "turns": 1097,
       "sessions": 9,
       "bots": [
         "Heimdall",
         "Jarvis",
         "Odin"
       ],
-      "tasksCompleted": 5,
+      "tasksCompleted": 4,
       "tasksOngoing": 1
     },
     {
       "project": "Ops & Hardware",
-      "tokensIn": 105061414,
-      "tokensOut": 339626,
-      "totalTokens": 105401040,
-      "turns": 473,
+      "tokensIn": 105480077,
+      "tokensOut": 352254,
+      "totalTokens": 105832331,
+      "turns": 469,
       "sessions": 7,
       "bots": [
         "Jarvis",
         "Odin"
       ],
       "tasksCompleted": 3,
-      "tasksOngoing": 1
+      "tasksOngoing": 0
     },
     {
       "project": "Mac Superpowers",
@@ -2598,19 +2757,19 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Jarvis",
-      "tokensIn": 179373076,
-      "tokensOut": 468454,
-      "totalTokens": 179841530,
+      "tokensIn": 174451009,
+      "tokensOut": 453527,
+      "totalTokens": 174904536,
       "sessions": 6,
-      "turns": 972
+      "turns": 944
     },
     {
       "bot": "Odin",
-      "tokensIn": 140487450,
-      "tokensOut": 713631,
-      "totalTokens": 141201081,
+      "tokensIn": 144754172,
+      "tokensOut": 725548,
+      "totalTokens": 145479720,
       "sessions": 7,
-      "turns": 613
+      "turns": 619
     },
     {
       "bot": "Heimdall",
@@ -2622,6 +2781,14 @@ let PULSE_3H = {
     }
   ],
   "achievedGoals": [
+    {
+      "id": "odin-inbox-downloads-screenshots",
+      "project": "Ops & Hardware",
+      "bot": "Odin",
+      "goal": "Inbox \u2014 Downloads, Screenshots & Surfaced Files (Live on GitHub Pages Kanban)",
+      "shortResult": "Live in the Inbox tab (#tab=inbox) with all 19 Bifrost Transparent Liquid Glass screenshots across 4 threads (1.13 MB WebP, zoom lightbox + Download).",
+      "completedAt": "7:18 PM ET"
+    },
     {
       "id": "",
       "project": "Bifrost",
@@ -2661,25 +2828,9 @@ let PULSE_3H = {
       "goal": "Full Bifrost repo audit & Double-Globe frosted-glass chat verification",
       "shortResult": "Tier 2 Audit APPROVED (0 Blocker, 0 Major, 4 Minor); consolidated 4-track release shipped & installed live on MacBook Pro.",
       "completedAt": "6:46 PM ET"
-    },
-    {
-      "id": "jarvis-bifrost-orca-composer",
-      "project": "Bifrost",
-      "bot": "Jarvis",
-      "goal": "Open and draft Orca conversations from Bifrost",
-      "shortResult": "Shipped to main & installed live on MacBook Pro (empty @Odin + 4 visible turns + waveform/timer + transparent Settings & Liquid Glass).",
-      "completedAt": "6:46 PM ET"
     }
   ],
   "activeGoals": [
-    {
-      "id": "odin-inbox-downloads-screenshots",
-      "project": "Ops & Hardware",
-      "bot": "Odin",
-      "goal": "Inbox \u2014 Downloads, Screenshots & Surfaced Files (19 Bifrost Shots Ready)",
-      "status": "needs_me",
-      "shortResult": "19 Bifrost Transparent Liquid Glass screenshots posted across 4 threads in Orca Inbox (Item #97) ready for your review."
-    },
     {
       "id": "heimdall-msp-merger",
       "project": "Mac Superpowers",
@@ -2708,79 +2859,111 @@ let PULSE_3H = {
 };
 /* PULSE_3H_END */
 
+let INBOX_THREADS = [
+  {
+    "id": "bifrost-liquid-glass-2026-12-02",
+    "title": "Bifrost Consolidated Release — 19 Transparent Liquid Glass Screenshots",
+    "project": "Bifrost",
+    "bot": "Odin",
+    "createdAt": "6:55 PM ET · Dec 2, 2026",
+    "summary": "All 4 shipped release tracks + unified Cmd+Space transparent frosted Liquid Glass across Settings, Orca Chat (empty @Odin + recent turns + waveform/timer), System-Wide Dictation, Immediate Screen Annotation + Finish Popup, Meetings, Devices/Macros, Grouped Window Layouts, and full LinearMouse v0.12.0 Mouse Controls.",
+    "sections": [
+      {
+        "title": "Thread 1/4 · Main Cmd+Space Launcher, Transparent Settings & Orca Chat",
+        "items": [
+          { "type": "image", "label": "Cmd+Space Launcher", "caption": "Main Bifrost Slab Liquid Glass launcher", "file": "inbox/bifrost-liquid-glass-2026-12-02/01-cmd-space-launcher.webp", "size": "54 KB" },
+          { "type": "image", "label": "Transparent Settings · Shortcuts", "caption": "Frosted Liquid Glass Settings with zero opaque panels", "file": "inbox/bifrost-liquid-glass-2026-12-02/02-settings-shortcuts.webp", "size": "83 KB" },
+          { "type": "image", "label": "Transparent Settings · Launcher Design", "caption": "Design Picker inside translucent Settings", "file": "inbox/bifrost-liquid-glass-2026-12-02/03-settings-design.webp", "size": "84 KB" },
+          { "type": "image", "label": "Orca Chat · Empty @Odin + Recent Turns", "caption": "Empty @Odin composer with recent conversation turns stacked above", "file": "inbox/bifrost-liquid-glass-2026-12-02/04-orca-empty-odin.webp", "size": "37 KB" },
+          { "type": "image", "label": "Orca Chat · Live Waveform & Timer", "caption": "Double-Globe / Ctrl+Shift+D live voice waveform + elapsed timer", "file": "inbox/bifrost-liquid-glass-2026-12-02/05-orca-waveform.webp", "size": "48 KB" }
+        ]
+      },
+      {
+        "title": "Thread 2/4 · System-Wide Dictation & Immediate Screen Annotation + Finish Popup",
+        "items": [
+          { "type": "image", "label": "Dictation Window", "caption": "Translucent frosted Liquid Glass Dictation workspace", "file": "inbox/bifrost-liquid-glass-2026-12-02/06-dictation-window.webp", "size": "50 KB" },
+          { "type": "image", "label": "Dictation Floating Overlay", "caption": "Compact glass floating overlay during active dictation", "file": "inbox/bifrost-liquid-glass-2026-12-02/07-dictation-overlay.webp", "size": "25 KB" },
+          { "type": "image", "label": "Dictation · Reduce Transparency", "caption": "Accessible opaque fallback when Reduce Transparency is enabled", "file": "inbox/bifrost-liquid-glass-2026-12-02/08-dictation-reduced-transparency.webp", "size": "41 KB" },
+          { "type": "image", "label": "Screen Annotation Preferences", "caption": "Frosted Liquid Glass capture preferences (Cmd+W closes cleanly)", "file": "inbox/bifrost-liquid-glass-2026-12-02/09-screen-annotation.webp", "size": "62 KB" },
+          { "type": "image", "label": "Screen Annotation Finish Popup", "caption": "Frosted glass completion review card (Review pack · Reveal · Copy path)", "file": "inbox/bifrost-liquid-glass-2026-12-02/10-screen-annotation-finish-popup.webp", "size": "20 KB" }
+        ]
+      },
+      {
+        "title": "Thread 3/4 · Meetings, Legacy Recovery, Devices Hub, Macros & Grouped Layouts",
+        "items": [
+          { "type": "image", "label": "Meetings Workspace", "caption": "Local Whisper / Gemini meeting capture in frosted glass", "file": "inbox/bifrost-liquid-glass-2026-12-02/11-meetings.webp", "size": "54 KB" },
+          { "type": "image", "label": "Legacy Meeting Recovery Review", "caption": "Duplicate-safe recovery sheet preserving originals & local/cloud choice", "file": "inbox/bifrost-liquid-glass-2026-12-02/12-meetings-recovery.webp", "size": "30 KB" },
+          { "type": "image", "label": "Devices Hub", "caption": "Unified translucent Devices & Profiles hub", "file": "inbox/bifrost-liquid-glass-2026-12-02/13-devices-hub.webp", "size": "120 KB" },
+          { "type": "image", "label": "Macros Library", "caption": "Per-device and global Macros in frosted glass", "file": "inbox/bifrost-liquid-glass-2026-12-02/14-macros-library.webp", "size": "78 KB" },
+          { "type": "image", "label": "Grouped Multi-Window Layouts", "caption": "Multi-display grouped layout preview, apply & undo", "file": "inbox/bifrost-liquid-glass-2026-12-02/15-window-controls-grouped.webp", "size": "26 KB" }
+        ]
+      },
+      {
+        "title": "Thread 4/4 · Mouse Controls (Full LinearMouse v0.12.0 Rewrite in Frosted Glass)",
+        "items": [
+          { "type": "image", "label": "Mouse Controls · Scrolling", "caption": "Per-axis scroll, 120 Hz smoothing & Logitech HID++ 0x2121 Hi-Res Wheel", "file": "inbox/bifrost-liquid-glass-2026-12-02/16-mouse-scrolling.webp", "size": "77 KB" },
+          { "type": "image", "label": "Mouse Controls · Buttons & Gestures", "caption": "Universal Back/Forward, button mappings, chords, long-press & Gesture Button", "file": "inbox/bifrost-liquid-glass-2026-12-02/17-mouse-buttons.webp", "size": "87 KB" },
+          { "type": "image", "label": "Mouse Controls · Rule Trace & Recovery", "caption": "Per-override provenance trace, per-field Reset & atomic Undo", "file": "inbox/bifrost-liquid-glass-2026-12-02/18-mouse-rule-trace.webp", "size": "105 KB" },
+          { "type": "image", "label": "Mouse Controls · Light Mode", "caption": "Light Aqua transparent frosted Liquid Glass rendering", "file": "inbox/bifrost-liquid-glass-2026-12-02/19-mouse-light-mode.webp", "size": "76 KB" }
+        ]
+      }
+    ]
+  }
+];
+
 let CARDS = [
   {
     "id": "odin-inbox-downloads-screenshots",
-    "status": "needs_me",
+    "status": "complete",
     "project": "Ops & Hardware",
-    "goal": "Inbox — Downloads, Screenshots & Surfaced Files (19 Bifrost Shots Ready)",
-    "impact": "Your persistent Orca Inbox is live so every screenshot, PDF, report, or downloadable asset Odin surfaces arrives in organized threads in one place.",
-    "where": "Odin · Needs Me",
-    "shortResult": "19 Bifrost Transparent Liquid Glass screenshots posted across 4 threads in Orca Inbox (Item #97) ready for your review.",
+    "goal": "Inbox — Downloads, Screenshots & Surfaced Files (Live on GitHub Pages Kanban)",
+    "impact": "Your persistent Inbox now lives directly inside this GitHub Pages Kanban (Inbox tab) so every screenshot, PDF, report, or downloadable asset Odin surfaces arrives in organized threads with zoom lightbox + 1-tap Download on iPhone & Mac.",
+    "where": "Odin · Inbox Tab",
+    "shortResult": "Live in the Inbox tab (#tab=inbox) with all 19 Bifrost Transparent Liquid Glass screenshots across 4 threads (1.13 MB WebP, zoom lightbox + Download).",
     "premises": [
-      "Surfacing visual proofs, PDFs, and downloadable files in one standing Orca Inbox item keeps chat clean while making assets easy to review and download."
+      "Housing the Inbox right inside the persistent GitHub Pages Kanban lets Ivan browse visual proofs and download files on both iPhone and Mac with permanent bot auth."
     ],
     "risks": [
-      "Without a single standing Inbox, screenshots and reports get scattered across separate chats."
+      "Hosted screenshots on GitHub Pages must be scrubbed of personal paths, emails, or secrets."
     ],
     "tradeoffs": [
-      "Keeping the Inbox open and surfacing it under Needs You whenever new drops arrive ensures nothing gets missed."
+      "Converting full-resolution screenshots to WebP (1.13 MB total for 19 Retina shots) keeps mobile loading instantaneous while preserving full clarity and 1-tap downloads."
     ],
     "milestones": [
       {
-        "title": "Create standing Orca Inbox & save preference to Odin memory",
+        "title": "Build dedicated Inbox tab, Lightbox zoom & Download UI in Kanban",
         "status": "complete",
-        "detail": "Created Orca Item #97 and saved standing Inbox preference to MEMORY.md."
+        "detail": "Added Inbox tab with unread badge, threaded galleries, full-screen zoom lightbox (Prev/Next/Esc + Download), Mark Read persistence, and inline bot reply."
       },
       {
-        "title": "Post all 19 Bifrost Liquid Glass screenshots in 4 organized threads",
+        "title": "Privacy-scrub & publish all 19 Bifrost Liquid Glass screenshots to GitHub Pages",
         "status": "complete",
-        "detail": "Thread 1: Launcher/Settings/Orca (5); Thread 2: Dictation/Annotation (5); Thread 3: Meetings/Devices/Macros/Layouts (5); Thread 4: Mouse Controls (4)."
-      },
-      {
-        "title": "Ivan reviews surfaced Bifrost screenshots",
-        "status": "needs_me",
-        "detail": "Open Inbox in Orca to inspect the 19 screenshots, or tap a quick decision below."
+        "detail": "Masked local path prefixes on 2 shots, converted all 19 to crisp Retina WebP (1.13 MB total), wired auto-sync in publish-kanban.mjs, and saved standing Inbox rule to MEMORY.md."
       }
     ],
-    "criteria": "Standing Inbox live with all 19 Bifrost Liquid Glass screenshots viewable/downloadable in organized threads and future drops routed there automatically.",
-    "validationMethod": "Verified 19 PNG attachments posted across 4 threaded comments in Orca Item #97 and standing preference saved to MEMORY.md.",
-    "proof": "19 Bifrost Liquid Glass PNGs attached across 4 threads in Orca Item #97 (Launcher/Settings/Orca, Dictation/Annotation, Meetings/Devices/Layouts, Mouse Controls); surfaced as Needs You.",
-    "decision": {
-      "question": "19 Bifrost Transparent Liquid Glass screenshots are ready in your Orca Inbox (4 threads). How do they look?",
-      "options": [
-        {
-          "label": "★ Reviewed screenshots — looks great, clear inbox flag",
-          "recommended": true,
-          "tag": "Approve",
-          "message": "Reviewed the 19 Bifrost Liquid Glass screenshots in Inbox (Item #97) — looks great! Clear Needs Me on the Kanban until the next drop."
-        },
-        {
-          "label": "Looks good, keep Inbox pinned in Needs Me for later",
-          "tag": "Note",
-          "message": "Keep Inbox (Item #97) visible under Needs Me while I finish reviewing the 19 screenshots."
-        },
-        {
-          "label": "Flag a UI fix from one of the screenshots…",
-          "tag": "Change",
-          "needsNote": true,
-          "message": "UI tweak spotted in Bifrost Inbox screenshots: "
-        }
-      ]
-    },
-    "links": [],
-    "updatedAt": "7:15 PM ET",
+    "criteria": "Inbox tab live on https://igouvea.github.io/odin-goals-board/#tab=inbox with all 19 privacy-clean Bifrost screenshots viewable in lightbox and downloadable on iPhone & Mac.",
+    "validationMethod": "Verify publish-kanban.mjs sandbox tests pass, sync inbox assets to GitHub Pages, and verify live HTTP 200 on both the board and served WebP screenshot assets.",
+    "proof": "Live in the Inbox tab on https://igouvea.github.io/odin-goals-board/#tab=inbox with 19 privacy-scrubbed Retina WebP screenshots across 4 threads, zoom lightbox, 1-tap Download, inline Odin reply, and automatic publish-kanban.mjs sync.",
+    "links": [
+      {
+        "label": "Open Inbox Tab",
+        "url": "https://igouvea.github.io/odin-goals-board/#tab=inbox",
+        "primary": true
+      }
+    ],
+    "updatedAt": "7:18 PM ET",
     "updates": [
       {
-        "at": "7:15 PM ET",
-        "note": "Surfaced standing Orca Inbox (Item #97) with all 19 Bifrost Liquid Glass screenshots (4 threads) on the live Kanban board."
+        "at": "7:18 PM ET",
+        "note": "Built persistent Inbox tab right inside the GitHub Pages Kanban with 19 privacy-scrubbed Bifrost Liquid Glass screenshots across 4 threads, full-screen zoom lightbox, 1-tap Download, and automatic publish-kanban.mjs sync."
       },
       {
         "at": "7:12 PM ET",
-        "note": "Created Inbox in Orca, uploaded all 19 Bifrost screenshots across 4 threads, and saved Inbox rule to Odin memory."
+        "note": "Created initial Inbox in Orca and saved standing Inbox preference to Odin memory."
       }
     ],
-    "startedAt": "2026-12-03T00:10:00.000Z"
+    "startedAt": "2026-12-03T00:10:00.000Z",
+    "endedAt": "2026-12-03T00:18:00.000Z"
   },
   {
     "id": "odin-kanban-ghpages-persist",
@@ -8987,6 +9170,248 @@ if (sendAllBtn) {
   };
 }
 
+// ===== INBOX RENDERER & LIGHTBOX =====
+const INBOX_SEEN_KEY = 'odin_kanban_inbox_seen_v1';
+let memoryInboxSeen = {};
+let inboxUnreadOnly = false;
+let lightboxItems = [];
+let lightboxIdx = 0;
+
+function loadInboxSeen() {
+  try {
+    if (storageAvailable && window.localStorage) {
+      const raw = window.localStorage.getItem(INBOX_SEEN_KEY);
+      if (raw) { memoryInboxSeen = JSON.parse(raw) || {}; return memoryInboxSeen; }
+    }
+  } catch {}
+  return memoryInboxSeen;
+}
+
+function saveInboxSeen(map) {
+  memoryInboxSeen = map || {};
+  try {
+    if (storageAvailable && window.localStorage) {
+      window.localStorage.setItem(INBOX_SEEN_KEY, JSON.stringify(memoryInboxSeen));
+    }
+  } catch {}
+}
+
+function resolveInboxAssetUrl(relPath) {
+  if (!relPath) return '#';
+  if (/^https?:\/\//i.test(relPath)) return relPath;
+  const clean = relPath.replace(/^\.?\//, '');
+  try {
+    if (typeof window !== 'undefined' && window.location && /github\.io/i.test(window.location.hostname || '')) {
+      return './' + clean;
+    }
+  } catch {}
+  return 'https://igouvea.github.io/odin-goals-board/' + clean;
+}
+
+function openLightbox(items, idx) {
+  if (!Array.isArray(items) || !items.length) return;
+  lightboxItems = items;
+  lightboxIdx = Math.max(0, Math.min(idx, items.length - 1));
+  const bd = document.getElementById('lightbox-backdrop');
+  if (!bd) return;
+  renderLightbox();
+  bd.classList.add('open');
+}
+
+function closeLightbox() {
+  const bd = document.getElementById('lightbox-backdrop');
+  if (bd) bd.classList.remove('open');
+}
+
+function renderLightbox() {
+  const item = lightboxItems[lightboxIdx];
+  if (!item) return;
+  const url = resolveInboxAssetUrl(item.file);
+  const img = document.getElementById('lb-img');
+  const title = document.getElementById('lb-title');
+  const sub = document.getElementById('lb-sub');
+  const dl = document.getElementById('lb-download');
+  const openTab = document.getElementById('lb-open-tab');
+  const counter = document.getElementById('lb-counter');
+  const prevBtn = document.getElementById('lb-prev-btn');
+  const nextBtn = document.getElementById('lb-next-btn');
+  if (img) { img.src = url; img.alt = item.label || ''; }
+  if (title) title.textContent = item.label || 'Preview';
+  if (sub) sub.textContent = [item.sectionTitle, item.caption, item.size].filter(Boolean).join(' · ');
+  if (dl) { dl.href = url; dl.setAttribute('download', item.downloadName || (item.file || '').split('/').pop() || 'download'); }
+  if (openTab) openTab.href = url;
+  if (counter) counter.textContent = `${lightboxIdx + 1} of ${lightboxItems.length}`;
+  if (prevBtn) prevBtn.disabled = lightboxIdx <= 0;
+  if (nextBtn) nextBtn.disabled = lightboxIdx >= lightboxItems.length - 1;
+}
+
+const lbBackdrop = document.getElementById('lightbox-backdrop');
+if (lbBackdrop) lbBackdrop.addEventListener('click', (e) => { if (e.target.id === 'lightbox-backdrop') closeLightbox(); });
+const lbCloseBtn = document.getElementById('lb-close-btn');
+if (lbCloseBtn) lbCloseBtn.onclick = closeLightbox;
+const lbPrevBtn = document.getElementById('lb-prev-btn');
+if (lbPrevBtn) lbPrevBtn.onclick = () => { if (lightboxIdx > 0) { lightboxIdx--; renderLightbox(); } };
+const lbNextBtn = document.getElementById('lb-next-btn');
+if (lbNextBtn) lbNextBtn.onclick = () => { if (lightboxIdx < lightboxItems.length - 1) { lightboxIdx++; renderLightbox(); } };
+if (typeof document.addEventListener === 'function') {
+  document.addEventListener('keydown', (e) => {
+    const bd = document.getElementById('lightbox-backdrop');
+    if (!bd || !bd.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft' && lightboxIdx > 0) { lightboxIdx--; renderLightbox(); }
+    else if (e.key === 'ArrowRight' && lightboxIdx < lightboxItems.length - 1) { lightboxIdx++; renderLightbox(); }
+  });
+}
+
+function renderInbox() {
+  const feed = document.getElementById('inbox-feed');
+  const badge = document.getElementById('inbox-tab-badge');
+  const sub = document.getElementById('inbox-head-sub');
+  const seen = loadInboxSeen();
+  const threads = Array.isArray(INBOX_THREADS) ? INBOX_THREADS : [];
+  const unreadCount = threads.filter((t) => !seen[t.id]).length;
+  if (badge) {
+    badge.textContent = String(unreadCount);
+    badge.classList.toggle('empty', unreadCount === 0);
+  }
+  const totalAssets = threads.reduce((n, t) => n + (t.sections || []).reduce((m, s) => m + (s.items || []).length, 0), 0);
+  if (sub) {
+    sub.textContent = `${threads.length} thread${threads.length === 1 ? '' : 's'} · ${totalAssets} asset${totalAssets === 1 ? '' : 's'} · Tap any image to zoom or download`;
+  }
+  const toggleBtn = document.getElementById('inbox-unread-toggle');
+  if (toggleBtn) toggleBtn.textContent = inboxUnreadOnly ? 'Unread Only: On' : 'Unread Only: Off';
+  if (!feed) return;
+  const visible = inboxUnreadOnly ? threads.filter((t) => !seen[t.id]) : threads;
+  if (!visible.length) {
+    feed.innerHTML = `<div class="inbox-thread"><div class="inbox-thread-summary">${inboxUnreadOnly ? 'All inbox threads are marked read.' : 'No surfaced files or screenshots yet.'}</div></div>`;
+    return;
+  }
+  feed.innerHTML = '';
+  for (const thread of visible) {
+    const isUnread = !seen[thread.id];
+    const allThreadImages = [];
+    for (const sec of (thread.sections || [])) {
+      for (const it of (sec.items || [])) {
+        if (it.type === 'image') allThreadImages.push({ ...it, sectionTitle: sec.title });
+      }
+    }
+    const card = document.createElement('article');
+    card.className = 'inbox-thread' + (isUnread ? ' unread' : '');
+    let imgCursor = 0;
+    const sectionsHtml = (thread.sections || []).map((sec) => {
+      const imgs = (sec.items || []).filter((i) => i.type === 'image');
+      const files = (sec.items || []).filter((i) => i.type !== 'image');
+      const imgGrid = imgs.length ? `<div class="inbox-grid">${imgs.map((it) => {
+        const idx = imgCursor++;
+        const url = resolveInboxAssetUrl(it.file);
+        const fname = it.downloadName || (it.file || '').split('/').pop() || 'image.webp';
+        return `<div class="inbox-shot">
+          <button type="button" class="inbox-shot-btn" data-lb-idx="${idx}" aria-label="Zoom ${escapeHtml(it.label || 'image')}">
+            <img src="${escapeHtml(url)}" alt="${escapeHtml(it.label || '')}" loading="lazy" />
+          </button>
+          <div class="inbox-shot-meta">
+            <div>
+              <div class="inbox-shot-label">${escapeHtml(it.label || fname)}</div>
+              ${it.caption ? `<div class="inbox-shot-cap">${escapeHtml(it.caption)}</div>` : ''}
+            </div>
+            <a class="inbox-dl-link" href="${escapeHtml(url)}" download="${escapeHtml(fname)}" title="Download (${escapeHtml(it.size || 'file')})">⬇</a>
+          </div>
+        </div>`;
+      }).join('')}</div>` : '';
+      const fileList = files.length ? `<div class="inbox-files">${files.map((it) => {
+        const url = resolveInboxAssetUrl(it.file || it.url);
+        const fname = it.downloadName || (it.file || '').split('/').pop() || 'file';
+        return `<div class="inbox-file-row">
+          <div>
+            <div class="inbox-shot-label">${escapeHtml(it.label || fname)}</div>
+            <div class="inbox-shot-cap">${escapeHtml([it.caption, it.size].filter(Boolean).join(' · '))}</div>
+          </div>
+          <div class="inbox-thread-actions">
+            <a class="btn sm" href="${escapeHtml(url)}" target="_blank" rel="noopener">View ↗</a>
+            ${it.type === 'file' ? `<a class="btn sm primary" href="${escapeHtml(url)}" download="${escapeHtml(fname)}">⬇ Download</a>` : ''}
+          </div>
+        </div>`;
+      }).join('')}</div>` : '';
+      return `<section class="inbox-sec">
+        <div class="inbox-sec-head"><span>${escapeHtml(sec.title)}</span><span class="inbox-sec-count">${(sec.items || []).length} item${(sec.items || []).length === 1 ? '' : 's'}</span></div>
+        ${imgGrid}${fileList}
+      </section>`;
+    }).join('');
+    card.innerHTML = `
+      <div class="inbox-thread-top">
+        <div>
+          <div class="c-badges">
+            <span class="status-pill ${isUnread ? 'needs_me' : 'complete'}"><span class="s-dot ${isUnread ? 'needs_me' : 'complete'}" aria-hidden="true"></span>${isUnread ? 'New in Inbox' : 'Viewed'}</span>
+            <span class="proj-tag">${escapeHtml(thread.project || 'Inbox')}</span>
+            <span class="proj-tag">${escapeHtml(thread.bot || 'Odin')} · ${escapeHtml(thread.createdAt || '')}</span>
+          </div>
+          <div class="inbox-thread-title">${escapeHtml(thread.title)}</div>
+          ${thread.summary ? `<div class="inbox-thread-summary">${escapeHtml(thread.summary)}</div>` : ''}
+        </div>
+        <div class="inbox-thread-actions">
+          <button type="button" class="btn sm" data-toggle-seen="${escapeHtml(thread.id)}">${isUnread ? '✓ Mark Viewed' : 'Mark Unread'}</button>
+        </div>
+      </div>
+      ${sectionsHtml}
+      <div class="inbox-reply-bar">
+        <input type="text" class="inbox-reply-input" data-inbox-input="${escapeHtml(thread.id)}" placeholder="Reply to ${escapeHtml(thread.bot || 'Odin')} about this inbox thread…" />
+        <button type="button" class="btn sm primary" data-inbox-send="${escapeHtml(thread.id)}">Send to ${escapeHtml(thread.bot || 'Odin')} ⚡</button>
+      </div>
+    `;
+    card.querySelectorAll('[data-lb-idx]').forEach((btn) => {
+      btn.onclick = () => openLightbox(allThreadImages, Number(btn.getAttribute('data-lb-idx')));
+    });
+    const seenBtn = card.querySelector('[data-toggle-seen]');
+    if (seenBtn) {
+      seenBtn.onclick = () => {
+        const cur = loadInboxSeen();
+        if (cur[thread.id]) delete cur[thread.id];
+        else cur[thread.id] = Date.now();
+        saveInboxSeen(cur);
+        renderInbox();
+      };
+    }
+    const sendBtn = card.querySelector('[data-inbox-send]');
+    const inputEl = card.querySelector('[data-inbox-input]');
+    if (sendBtn && inputEl) {
+      sendBtn.onclick = async () => {
+        const msg = (inputEl.value || '').trim();
+        if (!msg) return;
+        const doSend = async () => {
+          sendBtn.disabled = true;
+          const res = await dispatchToBot({
+            source: 'kanban-inbox',
+            bot: thread.bot || 'Odin',
+            goalId: thread.id,
+            goalTitle: thread.title,
+            tag: 'Inbox',
+            comment: msg
+          });
+          sendBtn.disabled = false;
+          if (res.ok) { inputEl.value = ''; flashToast(`Sent to ${thread.bot || 'Odin'} ⚡`); }
+          else flashToast(`Dispatch failed (${res.reason})`);
+        };
+        if (!isDispatchConnected()) openDispatchModal(doSend);
+        else await doSend();
+      };
+    }
+    feed.appendChild(card);
+  }
+}
+
+const inboxUnreadBtn = document.getElementById('inbox-unread-toggle');
+if (inboxUnreadBtn) inboxUnreadBtn.onclick = () => { inboxUnreadOnly = !inboxUnreadOnly; renderInbox(); };
+const inboxMarkAllBtn = document.getElementById('inbox-mark-all-read');
+if (inboxMarkAllBtn) {
+  inboxMarkAllBtn.onclick = () => {
+    const cur = loadInboxSeen();
+    for (const t of (INBOX_THREADS || [])) cur[t.id] = Date.now();
+    saveInboxSeen(cur);
+    renderInbox();
+    flashToast('All inbox threads marked viewed');
+  };
+}
+
 function renderAll() {
   renderTopbarPills();
   renderNeedsMePopup();
@@ -8994,6 +9419,7 @@ function renderAll() {
   renderPulse3h();
   renderStatusBoard();
   renderProjectBoard();
+  renderInbox();
   renderMetrics();
   updateNotesBar();
   updateElapsedTimers();
@@ -9006,7 +9432,8 @@ let autoRefreshTimerId = null;
 function isUserBusyForReload() {
   const m1 = document.getElementById('modal-backdrop');
   const m2 = document.getElementById('dispatch-backdrop');
-  if ((m1 && m1.classList.contains('open')) || (m2 && m2.classList.contains('open'))) return true;
+  const m3 = document.getElementById('lightbox-backdrop');
+  if ((m1 && m1.classList.contains('open')) || (m2 && m2.classList.contains('open')) || (m3 && m3.classList.contains('open'))) return true;
   const ae = document.activeElement;
   if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) return true;
   return false;
@@ -9053,10 +9480,12 @@ async function safeBoardReload(manual = false) {
           const nextPulse = extractJsonDecl(fresh, 'PULSE_3H');
           const nextAnalytics = extractJsonDecl(fresh, 'BOT_ANALYTICS');
           const nextRepos = extractJsonDecl(fresh, 'REPO_PRODUCTION');
+          const nextInbox = extractJsonDecl(fresh, 'INBOX_THREADS');
           if (Array.isArray(nextProjects)) PROJECTS = nextProjects;
           if (nextPulse && typeof nextPulse === 'object') PULSE_3H = nextPulse;
           if (nextAnalytics && typeof nextAnalytics === 'object') BOT_ANALYTICS = nextAnalytics;
           if (Array.isArray(nextRepos)) REPO_PRODUCTION = nextRepos;
+          if (Array.isArray(nextInbox)) INBOX_THREADS = nextInbox;
           CARDS = nextCards;
           const subM = fresh.match(/<div class="sub">([\s\S]*?)<\/div>/);
           const subEl = document.querySelector('.chrome .sub');
