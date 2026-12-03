@@ -1876,7 +1876,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 6:11 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Thursday, Dec 3, 2026 · 11:44 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2992,44 +2992,32 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "3:11 AM ET \u2013 6:11 AM ET",
-  "generatedAt": "6:11 AM ET",
+  "windowLabel": "8:44 AM ET \u2013 11:44 AM ET",
+  "generatedAt": "11:44 AM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 49986517,
-    "tokensOut": 271462,
-    "totalTokens": 50257979,
-    "tasksCompleted": 3,
-    "goalsAchievedCount": 3,
+    "tokensIn": 7051347,
+    "tokensOut": 26569,
+    "totalTokens": 7077916,
+    "tasksCompleted": 0,
+    "goalsAchievedCount": 0,
     "tasksOngoing": 3,
-    "activeSessions": 7
+    "activeSessions": 4
   },
   "byProject": [
     {
       "project": "Ops & Hardware",
-      "tokensIn": 39843662,
-      "tokensOut": 233570,
-      "totalTokens": 40077232,
-      "turns": 197,
-      "sessions": 6,
+      "tokensIn": 7051347,
+      "tokensOut": 26569,
+      "totalTokens": 7077916,
+      "turns": 56,
+      "sessions": 4,
       "bots": [
+        "Jarvis",
         "Odin"
       ],
       "tasksCompleted": 0,
       "tasksOngoing": 0
-    },
-    {
-      "project": "Bifrost",
-      "tokensIn": 10142855,
-      "tokensOut": 37892,
-      "totalTokens": 10180747,
-      "turns": 28,
-      "sessions": 1,
-      "bots": [
-        "Odin"
-      ],
-      "tasksCompleted": 3,
-      "tasksOngoing": 1
     },
     {
       "project": "Mac Superpowers",
@@ -3041,44 +3029,38 @@ let PULSE_3H = {
       "bots": [],
       "tasksCompleted": 0,
       "tasksOngoing": 2
+    },
+    {
+      "project": "Bifrost",
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "totalTokens": 0,
+      "turns": 0,
+      "sessions": 0,
+      "bots": [],
+      "tasksCompleted": 0,
+      "tasksOngoing": 1
     }
   ],
   "byBot": [
     {
-      "bot": "Odin",
-      "tokensIn": 49986517,
-      "tokensOut": 271462,
-      "totalTokens": 50257979,
-      "sessions": 7,
-      "turns": 225
-    }
-  ],
-  "achievedGoals": [
-    {
-      "id": "bifrost-fix-live-audit-defects",
-      "project": "Bifrost",
-      "bot": "Odin",
-      "goal": "Fix All 7 Bifrost Live Audit Findings (LinearMouse Stop, Dictation AX, Shortcuts & Narrow Layouts)",
-      "shortResult": "All 7 live audit findings fixed, merged to main (PR #5), signed & running live at /Applications/Bifrost.app!",
-      "completedAt": "6:11 AM ET"
+      "bot": "Jarvis",
+      "tokensIn": 5473224,
+      "tokensOut": 12629,
+      "totalTokens": 5485853,
+      "sessions": 1,
+      "turns": 42
     },
     {
-      "id": "bifrost-double-globe-rich-transcript",
-      "project": "Bifrost",
       "bot": "Odin",
-      "goal": "Double-Globe (fn\u00d72) Orca Chat: Rich ~2-Message Transcript Viewport",
-      "shortResult": "Merged to main (PR #4), first-pass Tier 2 APPROVED, signed & running live at /Applications/Bifrost.app!",
-      "completedAt": "5:44 AM ET"
-    },
-    {
-      "id": "bifrost-full-pipeline-live-render-audit",
-      "project": "Bifrost",
-      "bot": "Odin",
-      "goal": "Full Live Pipeline & Render Audit \u2014 Command Center, Mac Superpowers & LinearMouse in Bifrost",
-      "shortResult": "All 55 live macOS windows verified crisp (0 blurred-behind-frost); caught 2 high-severity bugs + 5 polish gaps \u2014 fix worker launched immediately!",
-      "completedAt": "5:41 AM ET"
+      "tokensIn": 1578123,
+      "tokensOut": 13940,
+      "totalTokens": 1592063,
+      "sessions": 3,
+      "turns": 14
     }
   ],
+  "achievedGoals": [],
   "activeGoals": [
     {
       "id": "heimdall-msp-merger",
@@ -11774,6 +11756,7 @@ function renderAll() {
 const AUTO_REFRESH_MS = 5 * 60 * 1000;
 let nextAutoRefreshAt = Date.now() + AUTO_REFRESH_MS;
 let autoRefreshTimerId = null;
+let boardRefreshInFlight = false;
 
 function isUserBusyForReload() {
   const m1 = document.getElementById('modal-backdrop');
@@ -11813,52 +11796,73 @@ function extractJsonDecl(htmlText, varName) {
 }
 
 async function safeBoardReload(manual = false) {
-  writeWindowNameState();
-  // 1. Try zero-reload in-place refresh first (keeps auth & scroll 100% alive in memory)
+  if (boardRefreshInFlight) return;
+  boardRefreshInFlight = true;
+  const button = document.getElementById('refresh-now-btn');
+  if (manual && button) {
+    button.disabled = true;
+    button.textContent = '↻ Checking…';
+  }
+  let onGitHubPages = false;
   try {
-    if (typeof fetch === 'function' && typeof window !== 'undefined' && window.location && /^https?:/i.test(window.location.href)) {
-      const res = await fetch(window.location.href, { cache: 'no-store' });
-      if (res && res.ok) {
-        const fresh = await res.text();
-        const nextCards = extractJsonDecl(fresh, 'CARDS');
-        if (Array.isArray(nextCards) && nextCards.length) {
-          const nextProjects = extractJsonDecl(fresh, 'PROJECTS');
-          const nextPulse = extractJsonDecl(fresh, 'PULSE_3H');
-          const nextAnalytics = extractJsonDecl(fresh, 'BOT_ANALYTICS');
-          const nextRepos = extractJsonDecl(fresh, 'REPO_PRODUCTION');
-          const nextInbox = extractJsonDecl(fresh, 'INBOX_THREADS');
-          const nextVault = extractJsonDecl(fresh, 'ENCRYPTED_DISPATCH_VAULT');
-          if (Array.isArray(nextProjects)) PROJECTS = nextProjects;
-          if (nextPulse && typeof nextPulse === 'object') PULSE_3H = nextPulse;
-          if (nextAnalytics && typeof nextAnalytics === 'object') BOT_ANALYTICS = nextAnalytics;
-          if (Array.isArray(nextRepos)) REPO_PRODUCTION = nextRepos;
-          if (Array.isArray(nextInbox)) INBOX_THREADS = nextInbox;
-          if (nextVault && typeof nextVault === 'object') ENCRYPTED_DISPATCH_VAULT = nextVault;
-          CARDS = nextCards;
-          const subM = fresh.match(/<div class="sub">([\s\S]*?)<\/div>/);
-          const subEl = document.querySelector('.chrome .sub');
-          if (subM && subEl) subEl.innerHTML = subM[1];
-          nextAutoRefreshAt = Date.now() + AUTO_REFRESH_MS;
-          renderAll();
-          updateAutoRefreshButton();
-          if (manual) flashToast('Board refreshed (auth preserved) ↻');
-          return;
-        }
-      }
-    }
-  } catch {}
+    writeWindowNameState();
+    const url = new URL(window.location.href);
+    onGitHubPages = url.hostname.endsWith('.github.io');
+    url.hash = '';
+    if (onGitHubPages) url.searchParams.set('_refresh', String(Date.now()));
+    const response = await fetch(url.href, { cache: 'no-store' });
+    if (!response.ok) throw new Error('Board fetch failed');
 
-  // 2. Fallback: manual Refresh ALWAYS reloads; background auto-refresh skips reload inside share.orca.dev sandbox when connected so it never kicks you out silently
-  if (!manual && !storageAvailable && isDispatchConnected()) {
+    const fresh = await response.text();
+    const nextCards = extractJsonDecl(fresh, 'CARDS');
+    if (!Array.isArray(nextCards) || !nextCards.length) throw new Error('Board data unavailable');
+
+    const nextProjects = extractJsonDecl(fresh, 'PROJECTS');
+    const nextPulse = extractJsonDecl(fresh, 'PULSE_3H');
+    const nextAnalytics = extractJsonDecl(fresh, 'BOT_ANALYTICS');
+    const nextRepos = extractJsonDecl(fresh, 'REPO_PRODUCTION');
+    const nextInbox = extractJsonDecl(fresh, 'INBOX_THREADS');
+    const nextVault = extractJsonDecl(fresh, 'ENCRYPTED_DISPATCH_VAULT');
+    const subM = fresh.match(/<div class="sub">([\s\S]*?)<\/div>/);
+    const subEl = document.querySelector('.chrome .sub');
+    const changed = [
+      [nextCards, CARDS], [nextProjects, PROJECTS], [nextPulse, PULSE_3H],
+      [nextAnalytics, BOT_ANALYTICS], [nextRepos, REPO_PRODUCTION],
+      [nextInbox, INBOX_THREADS], [nextVault, ENCRYPTED_DISPATCH_VAULT]
+    ].some(([next, current]) => next !== null && JSON.stringify(next) !== JSON.stringify(current))
+      || Boolean(subM && subEl && subEl.innerHTML !== subM[1]);
     nextAutoRefreshAt = Date.now() + AUTO_REFRESH_MS;
     updateAutoRefreshButton();
-    return;
-  }
-  try {
-    if (typeof window !== 'undefined' && window.location && typeof window.location.reload === 'function') {
+    if (!changed) {
+      if (manual) flashToast('You have the latest published board.');
+      return;
+    }
+
+    if (Array.isArray(nextProjects)) PROJECTS = nextProjects;
+    if (nextPulse && typeof nextPulse === 'object') PULSE_3H = nextPulse;
+    if (nextAnalytics && typeof nextAnalytics === 'object') BOT_ANALYTICS = nextAnalytics;
+    if (Array.isArray(nextRepos)) REPO_PRODUCTION = nextRepos;
+    if (Array.isArray(nextInbox)) INBOX_THREADS = nextInbox;
+    if (nextVault && typeof nextVault === 'object') ENCRYPTED_DISPATCH_VAULT = nextVault;
+    CARDS = nextCards;
+    if (subM && subEl) subEl.innerHTML = subM[1];
+    renderAll();
+    if (manual) flashToast('Board updated ↻');
+  } catch {
+    if (onGitHubPages || (!manual && !storageAvailable && isDispatchConnected())) {
+      nextAutoRefreshAt = Date.now() + (onGitHubPages ? 60000 : AUTO_REFRESH_MS);
+      updateAutoRefreshButton();
+      if (manual) flashToast('Couldn’t check for updates. Try Refresh again.');
+    } else if (typeof window !== 'undefined' && window.location && typeof window.location.reload === 'function') {
       window.location.reload();
     }
-  } catch {}
+  } finally {
+    boardRefreshInFlight = false;
+    if (manual && button) {
+      button.disabled = false;
+      button.textContent = '↻ Refresh';
+    }
+  }
 }
 
 function updateAutoRefreshButton() {
