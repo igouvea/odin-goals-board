@@ -1876,7 +1876,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 5:24 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 5:37 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2163,19 +2163,48 @@
       </div>
       <button type="button" class="m-close" id="d-close-btn" aria-label="Close"><span class="kbd">Esc</span> ×</button>
     </div>
-    <div class="dispatch-banner">
-      Upload your <strong>odin-kanban-pass.json</strong> file to authenticate in one click — no manual URL needed once you have your pass file.
-    </div>
-    <div class="pass-dropzone" id="d-pass-dropzone" role="button" tabindex="0" aria-label="Upload or drop auth pass file">
-      <div class="pass-dz-title">⬆ Upload or Drop Pass File (<code>odin-kanban-pass.json</code>)</div>
-      <div class="pass-dz-sub">Authenticates immediately · Works on Mac &amp; iPhone</div>
-      <input type="file" id="d-pass-file" accept=".json,.txt,.md,application/json,text/plain" style="display:none" />
+    <div id="d-vault-unlock-box" style="display:none;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:rgba(143,184,255,0.08);border:1px solid rgba(143,184,255,0.34);">
+      <div style="font-size:12.5px;font-weight:680;color:var(--fg-1);">🔐 Unlock with Face ID / iCloud Keychain</div>
+      <div style="font-size:11.5px;color:var(--dim);line-height:1.4;">Tap the password field to autofill with <strong>Face ID / Passwords</strong>. Decryption happens locally in your browser (AES-256-GCM · PBKDF2 600k) and stays saved on this device.</div>
+      <form id="d-vault-unlock-form" autocomplete="on" method="post" action="javascript:void(0)" style="display:flex;flex-direction:column;gap:8px;">
+        <input type="text" name="username" autocomplete="username" value="odin-kanban" readonly tabindex="-1" aria-hidden="true" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;" />
+        <input type="password" id="d-vault-pass" name="password" class="dispatch-field" autocomplete="current-password" placeholder="Tap for Face ID / iCloud Keychain password…" required />
+        <button type="submit" class="btn primary" id="d-vault-unlock-btn">🔓 Unlock &amp; Connect Bots</button>
+      </form>
     </div>
     <div class="dispatch-banner" id="d-status-msg" style="display:none;"></div>
     <div id="d-diag-row" style="display:none;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.035);border:1px solid var(--hairline);font-size:11.5px;color:var(--fg-2);">
       <span id="d-diag-text"></span>
       <button type="button" class="btn sm primary" id="d-test-ping-btn">Send Test Ping ⚡</button>
     </div>
+    <details class="pass-setup-details" id="d-vault-seal-details" style="display:none;">
+      <summary><span>🔐 Set Up Face ID / iCloud Keychain Vault for iPhone</span><span style="opacity:0.7">▸</span></summary>
+      <div class="pass-setup-body">
+        <div style="font-size:11.5px;color:var(--dim);line-height:1.45;">
+          Pick or let Safari generate a <strong>strong iCloud Keychain password (12+ chars)</strong>. Your webhook URL is encrypted locally with <strong>AES-256-GCM (PBKDF2 600k)</strong> — only opaque ciphertext is sent to Odin to embed in the board, so iPhone unlocks with Face ID.
+        </div>
+        <form id="d-vault-seal-form" autocomplete="on" method="post" action="javascript:void(0)" style="display:flex;flex-direction:column;gap:8px;">
+          <input type="text" name="username" autocomplete="username" value="odin-kanban" readonly tabindex="-1" aria-hidden="true" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;" />
+          <label class="dispatch-label" for="d-vault-new-pass">Strong Vault Password (save in iCloud Keychain / Passwords)</label>
+          <input type="password" id="d-vault-new-pass" name="password" class="dispatch-field" autocomplete="new-password" minlength="12" placeholder="12+ char strong password (Safari can auto-generate)…" required />
+          <div style="display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap;">
+            <button type="button" class="btn" id="d-vault-copy-btn">Encrypt &amp; Copy Blob</button>
+            <button type="submit" class="btn primary" id="d-vault-seal-btn">Seal &amp; Send to Odin 🔐</button>
+          </div>
+        </form>
+        <textarea id="d-vault-out" readonly style="display:none;width:100%;min-height:66px;font-family:var(--font-mono);font-size:10.5px;background:rgba(0,0,0,0.35);color:var(--fg-2);border:1px solid var(--hairline);border-radius:8px;padding:7px;resize:vertical;"></textarea>
+      </div>
+    </details>
+    <details class="pass-setup-details" id="d-pass-file-details">
+      <summary><span>Or upload pass file (<code>odin-kanban-pass.json</code>)</span><span style="opacity:0.7">▸</span></summary>
+      <div class="pass-setup-body">
+        <div class="pass-dropzone" id="d-pass-dropzone" role="button" tabindex="0" aria-label="Upload or drop auth pass file">
+          <div class="pass-dz-title">⬆ Upload or Drop Pass File (<code>odin-kanban-pass.json</code>)</div>
+          <div class="pass-dz-sub">Authenticates immediately · Works on Mac &amp; iPhone</div>
+          <input type="file" id="d-pass-file" accept=".json,.txt,.md,application/json,text/plain" style="display:none" />
+        </div>
+      </div>
+    </details>
     <details class="pass-setup-details" id="d-setup-details">
       <summary><span>First time? Create your pass file once</span><span style="opacity:0.7">▸</span></summary>
       <div class="pass-setup-body">
@@ -2209,6 +2238,10 @@
 
 <script>
 const STORAGE_KEY = 'odin_kanban_annotations_v1';
+
+/* ENCRYPTED_VAULT_START */
+let ENCRYPTED_DISPATCH_VAULT = null;
+/* ENCRYPTED_VAULT_END */
 
 let PROJECTS = [
   {
@@ -2959,45 +2992,45 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "2:24 AM ET \u2013 5:24 AM ET",
-  "generatedAt": "5:24 AM ET",
+  "windowLabel": "2:37 AM ET \u2013 5:37 AM ET",
+  "generatedAt": "5:37 AM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 2753835,
-    "tokensOut": 27392,
-    "totalTokens": 2781227,
+    "tokensIn": 22640846,
+    "tokensOut": 144300,
+    "totalTokens": 22785146,
     "tasksCompleted": 0,
     "goalsAchievedCount": 0,
     "tasksOngoing": 5,
-    "activeSessions": 6
+    "activeSessions": 8
   },
   "byProject": [
     {
-      "project": "Bifrost",
-      "tokensIn": 1957836,
-      "tokensOut": 7045,
-      "totalTokens": 1964881,
-      "turns": 6,
-      "sessions": 1,
-      "bots": [
-        "Odin"
-      ],
-      "tasksCompleted": 0,
-      "tasksOngoing": 3
-    },
-    {
       "project": "Ops & Hardware",
-      "tokensIn": 737185,
-      "tokensOut": 17683,
-      "totalTokens": 754868,
-      "turns": 11,
-      "sessions": 3,
+      "tokensIn": 18564837,
+      "tokensOut": 121564,
+      "totalTokens": 18686401,
+      "turns": 85,
+      "sessions": 5,
       "bots": [
         "Jarvis",
         "Odin"
       ],
       "tasksCompleted": 0,
       "tasksOngoing": 0
+    },
+    {
+      "project": "Bifrost",
+      "tokensIn": 4017195,
+      "tokensOut": 20072,
+      "totalTokens": 4037267,
+      "turns": 12,
+      "sessions": 1,
+      "bots": [
+        "Odin"
+      ],
+      "tasksCompleted": 0,
+      "tasksOngoing": 3
     },
     {
       "project": "Heimdall",
@@ -3027,11 +3060,11 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Odin",
-      "tokensIn": 2670455,
-      "tokensOut": 23872,
-      "totalTokens": 2694327,
-      "sessions": 3,
-      "turns": 16
+      "tokensIn": 22557466,
+      "tokensOut": 140780,
+      "totalTokens": 22698246,
+      "sessions": 5,
+      "turns": 96
     },
     {
       "bot": "Heimdall",
@@ -8718,9 +8751,23 @@ function openDispatchModal(onConnected) {
       diagRow.style.display = 'none';
     }
   }
+  const hasVault = Boolean(ENCRYPTED_DISPATCH_VAULT && ENCRYPTED_DISPATCH_VAULT.ct && ENCRYPTED_DISPATCH_VAULT.salt && ENCRYPTED_DISPATCH_VAULT.iv);
+  const unlockBox = document.getElementById('d-vault-unlock-box');
+  const sealDet = document.getElementById('d-vault-seal-details');
+  const passFileDet = document.getElementById('d-pass-file-details');
+  const vaultOut = document.getElementById('d-vault-out');
+  if (vaultOut) { vaultOut.style.display = 'none'; vaultOut.value = ''; }
+  if (unlockBox) unlockBox.style.display = (hasVault && !diag.valid) ? 'flex' : 'none';
+  if (sealDet) {
+    sealDet.style.display = diag.valid ? 'block' : 'none';
+    sealDet.open = Boolean(diag.valid && !hasVault);
+  }
+  if (passFileDet) passFileDet.open = Boolean(!hasVault && !diag.valid);
   if (detEl) detEl.open = Boolean(dispatchConfig.url && !diag.valid);
   document.getElementById('dispatch-backdrop').classList.add('open');
-  if (dzEl) dzEl.focus();
+  const vpEl = document.getElementById('d-vault-pass');
+  if (hasVault && !diag.valid && vpEl) vpEl.focus();
+  else if (dzEl && !diag.valid) dzEl.focus();
 }
 function closeDispatchModal() {
   const b = document.getElementById('dispatch-backdrop');
@@ -10573,6 +10620,152 @@ if (dSaveBtn) {
   };
 }
 const dClearBtn = document.getElementById('d-clear-btn');
+function b64uEncode(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+function b64uDecode(str) {
+  const s = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+  const pad = s.length % 4 ? '='.repeat(4 - (s.length % 4)) : '';
+  const bin = atob(s + pad);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function deriveVaultKey(password, saltBytes, iterations, usages) {
+  const subtle = (typeof crypto !== 'undefined' && crypto.subtle) ? crypto.subtle : null;
+  if (!subtle) throw new Error('Web Crypto requires HTTPS (open https://igouvea.github.io/odin-goals-board/).');
+  const baseKey = await subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  return await subtle.deriveKey(
+    { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' },
+    baseKey,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    usages
+  );
+}
+async function sealDispatchVault(password, webhookUrl, passphrase) {
+  const pass = String(password || '');
+  if (pass.length < 12) throw new Error('Use at least 12 characters (let Safari / iCloud Keychain generate a strong password).');
+  const diag = diagnoseWebhookUrl(webhookUrl);
+  if (!diag.valid) throw new Error(diag.summary);
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const iter = 600000;
+  const key = await deriveVaultKey(pass, salt, iter, ['encrypt']);
+  const plain = JSON.stringify({ webhookUrl: sanitizeWebhookUrl(webhookUrl), passphrase: String(passphrase || '') });
+  const ctBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(plain));
+  return { v: 1, kdf: 'PBKDF2-SHA256', iter, salt: b64uEncode(salt), iv: b64uEncode(iv), ct: b64uEncode(new Uint8Array(ctBuf)) };
+}
+async function unlockDispatchVault(password, vaultObj) {
+  if (!vaultObj || !vaultObj.salt || !vaultObj.iv || !vaultObj.ct) throw new Error('No encrypted vault configured yet.');
+  const salt = b64uDecode(vaultObj.salt);
+  const iv = b64uDecode(vaultObj.iv);
+  const ct = b64uDecode(vaultObj.ct);
+  const iter = Number(vaultObj.iter) || 600000;
+  const key = await deriveVaultKey(String(password || ''), salt, iter, ['decrypt']);
+  let plainBuf;
+  try {
+    plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+  } catch {
+    throw new Error('Incorrect vault password — try again or autofill from iCloud Keychain.');
+  }
+  const parsed = JSON.parse(new TextDecoder().decode(plainBuf));
+  const diag = diagnoseWebhookUrl(parsed && parsed.webhookUrl);
+  if (!diag.valid) throw new Error('Decrypted vault URL is invalid.');
+  return { webhookUrl: sanitizeWebhookUrl(parsed.webhookUrl), passphrase: String(parsed.passphrase || '') };
+}
+
+const dVaultUnlockForm = document.getElementById('d-vault-unlock-form');
+if (dVaultUnlockForm) {
+  dVaultUnlockForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const passEl = document.getElementById('d-vault-pass');
+    const btn = document.getElementById('d-vault-unlock-btn');
+    const st = document.getElementById('d-status-msg');
+    const pw = passEl ? passEl.value : '';
+    if (!pw) return;
+    if (btn) { btn.disabled = true; btn.textContent = 'Unlocking…'; }
+    try {
+      const dec = await unlockDispatchVault(pw, ENCRYPTED_DISPATCH_VAULT);
+      saveDispatchConfig(dec.webhookUrl, dec.passphrase, true);
+      if (passEl) passEl.value = '';
+      closeDispatchModal();
+      flashToast('Unlocked via Face ID / Keychain ⚡');
+      if (pendingDispatchCallback) {
+        const cb = pendingDispatchCallback;
+        pendingDispatchCallback = null;
+        cb();
+      }
+    } catch (err) {
+      if (st) {
+        st.className = 'dispatch-banner err';
+        st.textContent = (err && err.message) || 'Could not unlock vault.';
+        st.style.display = 'block';
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '🔓 Unlock & Connect Bots'; }
+    }
+  });
+}
+
+async function runVaultSeal(sendToOdin) {
+  const passEl = document.getElementById('d-vault-new-pass');
+  const outEl = document.getElementById('d-vault-out');
+  const st = document.getElementById('d-status-msg');
+  const sealBtn = document.getElementById('d-vault-seal-btn');
+  const copyBtn = document.getElementById('d-vault-copy-btn');
+  const pw = passEl ? passEl.value : '';
+  if (sealBtn) sealBtn.disabled = true;
+  if (copyBtn) copyBtn.disabled = true;
+  try {
+    const vault = await sealDispatchVault(pw, dispatchConfig.url, dispatchConfig.passphrase);
+    const blobText = JSON.stringify(vault);
+    if (outEl) { outEl.value = blobText; outEl.style.display = 'block'; }
+    if (sendToOdin) {
+      const res = await postToOrcaWebhook({
+        targetBot: 'Odin',
+        tag: 'VaultSeal',
+        comment: `[KANBAN_VAULT_SEAL] ${blobText}`,
+        vault
+      });
+      if (st) {
+        st.className = res.ok ? 'dispatch-banner ok' : 'dispatch-banner err';
+        st.textContent = res.ok
+          ? 'Encrypted vault sealed & sent to Odin ⚡ (zero plaintext secret left your browser). Save the password in iCloud Keychain when prompted!'
+          : `Encrypted locally, but webhook send failed (${res.reason}). Copy the ciphertext box below and paste it to Odin.`;
+        st.style.display = 'block';
+      }
+      flashToast(res.ok ? 'Sealed vault sent to Odin 🔐' : 'Sealed — copy ciphertext below');
+    } else {
+      const ok = await copyText(blobText);
+      if (st) {
+        st.className = 'dispatch-banner ok';
+        st.textContent = ok
+          ? 'Encrypted vault blob copied! Paste it into Odin chat so I can embed it (zero plaintext secrets included).'
+          : 'Encrypted vault ready below — select & copy it into Odin chat.';
+        st.style.display = 'block';
+      }
+      flashToast(ok ? 'Encrypted vault blob copied 🔐' : 'Select & copy vault blob below');
+    }
+  } catch (err) {
+    if (st) {
+      st.className = 'dispatch-banner err';
+      st.textContent = (err && err.message) || 'Could not encrypt vault.';
+      st.style.display = 'block';
+    }
+  } finally {
+    if (sealBtn) sealBtn.disabled = false;
+    if (copyBtn) copyBtn.disabled = false;
+  }
+}
+const dVaultSealForm = document.getElementById('d-vault-seal-form');
+if (dVaultSealForm) {
+  dVaultSealForm.addEventListener('submit', (e) => { e.preventDefault(); runVaultSeal(true); });
+}
+const dVaultCopyBtn = document.getElementById('d-vault-copy-btn');
+if (dVaultCopyBtn) dVaultCopyBtn.onclick = () => runVaultSeal(false);
 const dTestPingBtn = document.getElementById('d-test-ping-btn');
 if (dTestPingBtn) {
   dTestPingBtn.onclick = async () => {
@@ -11400,11 +11593,13 @@ async function safeBoardReload(manual = false) {
           const nextAnalytics = extractJsonDecl(fresh, 'BOT_ANALYTICS');
           const nextRepos = extractJsonDecl(fresh, 'REPO_PRODUCTION');
           const nextInbox = extractJsonDecl(fresh, 'INBOX_THREADS');
+          const nextVault = extractJsonDecl(fresh, 'ENCRYPTED_DISPATCH_VAULT');
           if (Array.isArray(nextProjects)) PROJECTS = nextProjects;
           if (nextPulse && typeof nextPulse === 'object') PULSE_3H = nextPulse;
           if (nextAnalytics && typeof nextAnalytics === 'object') BOT_ANALYTICS = nextAnalytics;
           if (Array.isArray(nextRepos)) REPO_PRODUCTION = nextRepos;
           if (Array.isArray(nextInbox)) INBOX_THREADS = nextInbox;
+          if (nextVault && typeof nextVault === 'object') ENCRYPTED_DISPATCH_VAULT = nextVault;
           CARDS = nextCards;
           const subM = fresh.match(/<div class="sub">([\s\S]*?)<\/div>/);
           const subEl = document.querySelector('.chrome .sub');
