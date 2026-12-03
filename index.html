@@ -1876,7 +1876,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 1:14 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 1:18 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2959,25 +2959,25 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "10:14 PM ET \u2013 1:14 AM ET",
-  "generatedAt": "1:14 AM ET",
+  "windowLabel": "10:18 PM ET \u2013 1:18 AM ET",
+  "generatedAt": "1:18 AM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 57723337,
-    "tokensOut": 277028,
-    "totalTokens": 58000365,
-    "tasksCompleted": 2,
-    "goalsAchievedCount": 2,
-    "tasksOngoing": 4,
+    "tokensIn": 61772604,
+    "tokensOut": 287080,
+    "totalTokens": 62059684,
+    "tasksCompleted": 3,
+    "goalsAchievedCount": 3,
+    "tasksOngoing": 3,
     "activeSessions": 7
   },
   "byProject": [
     {
       "project": "Ops & Hardware",
-      "tokensIn": 56136327,
-      "tokensOut": 258050,
-      "totalTokens": 56394377,
-      "turns": 242,
+      "tokensIn": 59790104,
+      "tokensOut": 262065,
+      "totalTokens": 60052169,
+      "turns": 250,
       "sessions": 6,
       "bots": [
         "Odin"
@@ -2987,16 +2987,16 @@ let PULSE_3H = {
     },
     {
       "project": "Bifrost",
-      "tokensIn": 1587010,
-      "tokensOut": 18978,
-      "totalTokens": 1605988,
-      "turns": 22,
+      "tokensIn": 1982500,
+      "tokensOut": 25015,
+      "totalTokens": 2007515,
+      "turns": 26,
       "sessions": 1,
       "bots": [
         "Odin"
       ],
-      "tasksCompleted": 1,
-      "tasksOngoing": 2
+      "tasksCompleted": 2,
+      "tasksOngoing": 1
     },
     {
       "project": "Mac Superpowers",
@@ -3013,14 +3013,22 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Odin",
-      "tokensIn": 57723337,
-      "tokensOut": 277028,
-      "totalTokens": 58000365,
+      "tokensIn": 61772604,
+      "tokensOut": 287080,
+      "totalTokens": 62059684,
       "sessions": 7,
-      "turns": 264
+      "turns": 276
     }
   ],
   "achievedGoals": [
+    {
+      "id": "bifrost-command-center-liquid-glass",
+      "project": "Bifrost",
+      "bot": "Odin",
+      "goal": "Bifrost UI \u2014 Command Center Layout in New Liquid Glass Design System",
+      "shortResult": "Merged to main (25d7d79) \u00b7 Tier 2 APPROVED (779 tests, 0 failures) \u00b7 Signed /Applications/Bifrost.app live & 19 renders in Inbox!",
+      "completedAt": "1:18 AM ET"
+    },
     {
       "id": "bifrost-live-glass-zorder-hotfix",
       "project": "Bifrost",
@@ -3039,14 +3047,6 @@ let PULSE_3H = {
     }
   ],
   "activeGoals": [
-    {
-      "id": "bifrost-command-center-liquid-glass",
-      "project": "Bifrost",
-      "bot": "Odin",
-      "goal": "Bifrost UI \u2014 Command Center Layout in New Liquid Glass Design System",
-      "status": "ongoing",
-      "shortResult": "PR #3 ready (779 tests passing, strict Release codesign green, 19 Retina shots captured) \u2014 independent Tier 2 exact-SHA review running now."
-    },
     {
       "id": "heimdall-msp-merger",
       "project": "Mac Superpowers",
@@ -3076,6 +3076,174 @@ let PULSE_3H = {
 /* PULSE_3H_END */
 
 let INBOX_THREADS = [
+  {
+    "id": "bifrost-command-center-glass-2026-12-03",
+    "title": "Bifrost Shipped (PR #3 Merged) · Command Center Layout in New Liquid Glass (19 Renders)",
+    "bot": "Odin",
+    "project": "Bifrost",
+    "createdAt": "1:18 AM ET · Dec 3, 2026",
+    "summary": "Aligned all Bifrost windows to Command Center's familiar layout and ergonomics in the new transparent frosted Liquid Glass design system (preserving Cmd+K palettes and all shipped engine features). Tier 2 APPROVED (779 tests passing, 0 failures), merged to main (25d7d79), strictly signed Release installed & running live at /Applications/Bifrost.app.",
+    "sections": [
+      {
+        "title": "Launcher & Settings + ⌘K (3)",
+        "items": [
+          {
+            "type": "image",
+            "label": "Cmd+Space Launcher",
+            "caption": "North-star translucent Liquid Glass slab",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/01-cmd-space-launcher.webp",
+            "size": "51 KB"
+          },
+          {
+            "type": "image",
+            "label": "Settings · Two-Column Command Center",
+            "caption": "Restored searchable two-column frosted glass layout",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/02-settings-command-center.webp",
+            "size": "74 KB"
+          },
+          {
+            "type": "image",
+            "label": "Settings · ⌘K Action Palette",
+            "caption": "Universal frosted ⌘K action overlay",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/03-settings-cmdk-palette.webp",
+            "size": "48 KB"
+          }
+        ]
+      },
+      {
+        "title": "Orca Chat · @Odin + ⌘K (3)",
+        "items": [
+          {
+            "type": "image",
+            "label": "Orca · Empty @Odin + Composer Card",
+            "caption": "Command Center frosted composer with direct @Recipient pill, Attach & 4-turn history",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/04-orca-empty-odin.webp",
+            "size": "38 KB"
+          },
+          {
+            "type": "image",
+            "label": "Orca · Live Voice Waveform",
+            "caption": "Live recording waveform inside frosted composer card",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/05-orca-waveform.webp",
+            "size": "49 KB"
+          },
+          {
+            "type": "image",
+            "label": "Orca · ⌘K Action Palette",
+            "caption": "Bot switching & chat actions in frosted ⌘K (Esc closes palette first)",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/06-orca-cmdk-palette.webp",
+            "size": "34 KB"
+          }
+        ]
+      },
+      {
+        "title": "Dictation · Command Center Workspace (4)",
+        "items": [
+          {
+            "type": "image",
+            "label": "Dictation · Recording Capsule",
+            "caption": "Floating frosted glass pill with live waveform & timer",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/07-dictation-recording-capsule.webp",
+            "size": "5 KB"
+          },
+          {
+            "type": "image",
+            "label": "Dictation · Readable Review Card",
+            "caption": "Command Center glass review card with Return insert, Esc cancel & ⌘K",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/08-dictation-review-card.webp",
+            "size": "19 KB"
+          },
+          {
+            "type": "image",
+            "label": "Dictation · 5-Section Sidebar Workspace",
+            "caption": "Hero, action, draft & recent cards in transparent Liquid Glass",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/09-dictation-window.webp",
+            "size": "62 KB"
+          },
+          {
+            "type": "image",
+            "label": "Dictation · Reduce Transparency",
+            "caption": "Accessible opaque fallback verified at alpha 1.000",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/10-dictation-reduced-transparency.webp",
+            "size": "54 KB"
+          }
+        ]
+      },
+      {
+        "title": "Screen Annotation (3)",
+        "items": [
+          {
+            "type": "image",
+            "label": "Annotation · Floating Glass Pill",
+            "caption": "Translucent tool pill + live narration waveform + Stop",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/11-screen-annotation-pill.webp",
+            "size": "6 KB"
+          },
+          {
+            "type": "image",
+            "label": "Annotation · 4-Metric Finish Review Card",
+            "caption": "Command Center ReviewCard finish popup in frosted glass",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/12-screen-annotation-finish-card.webp",
+            "size": "21 KB"
+          },
+          {
+            "type": "image",
+            "label": "Annotation · Hero & Packs Workspace",
+            "caption": "Hero, preferences, rolling cache packs & permissions cards",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/13-screen-annotation-settings.webp",
+            "size": "69 KB"
+          }
+        ]
+      },
+      {
+        "title": "Mouse Controls, Meetings & Suite (6)",
+        "items": [
+          {
+            "type": "image",
+            "label": "Mouse Controls · 5-Section Sidebar & Scope Pills",
+            "caption": "Direct Device/App/Display scope pills + LinearMouse v0.12.0 glass cards",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/18-mouse-controls.webp",
+            "size": "77 KB"
+          },
+          {
+            "type": "image",
+            "label": "Mouse Controls · ⌘K Palette",
+            "caption": "Rule Trace, Undo, Reset & LinearMouse import inside ⌘K",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/19-mouse-cmdk-palette.webp",
+            "size": "53 KB"
+          },
+          {
+            "type": "image",
+            "label": "Meetings · Dual Meters & Recording Cards",
+            "caption": "Command Center hero + live dual meters + badged recording cards",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/14-meetings-workspace.webp",
+            "size": "71 KB"
+          },
+          {
+            "type": "image",
+            "label": "Devices · Collapsible Sidebar & Device Hub",
+            "caption": "Peripheral hub cards with full profile editing in Liquid Glass",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/15-devices-hub.webp",
+            "size": "82 KB"
+          },
+          {
+            "type": "image",
+            "label": "Macros · Split Library & Editor",
+            "caption": "Command Center split macro library/editor in frosted glass",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/16-macros-library.webp",
+            "size": "54 KB"
+          },
+          {
+            "type": "image",
+            "label": "Grouped Layouts · Direct Controls & Cards",
+            "caption": "Direct exclude switch, action card & multi-display window cards",
+            "file": "inbox/bifrost-command-center-glass-2026-12-03/17-window-controls-grouped.webp",
+            "size": "32 KB"
+          }
+        ]
+      }
+    ]
+  },
   {
     "id": "bifrost-minimal-cmdk-2026-12-02",
     "title": "Bifrost Shipped (PR #1 Merged) · Ultra-Minimal Liquid Glass + Universal ⌘K (19 Renders)",
@@ -3681,12 +3849,12 @@ let CARDS = [
   },
   {
     "id": "bifrost-command-center-liquid-glass",
-    "status": "ongoing",
+    "status": "complete",
     "project": "Bifrost",
     "goal": "Bifrost UI — Command Center Layout in New Liquid Glass Design System",
     "impact": "Aligns Bifrost's windows with your familiar Command Center layout and ergonomics while keeping the new transparent frosted Liquid Glass design system and Cmd+K power actions.",
     "where": "Odin · Bifrost Worker (Item #100)",
-    "shortResult": "PR #3 ready (779 tests passing, strict Release codesign green, 19 Retina shots captured) — independent Tier 2 exact-SHA review running now.",
+    "shortResult": "Merged to main (25d7d79) · Tier 2 APPROVED (779 tests, 0 failures) · Signed /Applications/Bifrost.app live & 19 renders in Inbox!",
     "premises": [
       "Keep Command Center's familiar window layout, navigation, and workflow ergonomics across Launcher, Orca Chat, Dictation, Screen Annotation, Settings/Mouse, and Suite.",
       "Render every surface in Bifrost's new transparent frosted Liquid Glass design system with live waveforms, Reduce Transparency support, and fast Cmd+K secondary actions.",
@@ -3707,19 +3875,23 @@ let CARDS = [
       {
         "title": "Run full test suite, signed Release build & capture refreshed screenshots for Inbox",
         "status": "complete",
-        "detail": "Full swift test green (0 failures across 779 tests), strict Release codesign verified, and 19 2x Retina translucent screenshots captured."
+        "detail": "Full swift test green (0 failures across 779 tests), strict Release codesign verified, and 19 2x Retina translucent screenshots published to Inbox."
       },
       {
         "title": "Independent Tier 2 exact-SHA review, merge to main & install /Applications/Bifrost.app",
-        "status": "ongoing",
-        "detail": "Independent read-only Tier 2 exact-SHA review of PR #3 running now before merge, install, and Inbox screenshot publish."
+        "status": "complete",
+        "detail": "Tier 2 APPROVED @ 8f8d158f (0 Blockers, 0 Majors), merged onto main (25d7d79, preserving 164da0c z-order fix), signed Release installed & running live at /Applications/Bifrost.app."
       }
     ],
     "criteria": "All Bifrost windows match Command Center's familiar layout and ergonomics in the new transparent frosted Liquid Glass design system, pass full tests + Tier 2 exact-SHA review, install live to /Applications/Bifrost.app, and surface refreshed renders in Inbox.",
     "validationMethod": "Full Bifrost test suite + strict Release codesign + independent Tier 2 exact-SHA review + visual screenshot verification across every window.",
-    "proof": "PR #3 opened at frozen SHA 8f8d158f (779 tests passing, 0 failures; strict Release codesign valid; 19 translucent 2x Retina screenshots captured). Tier 2 exact-SHA review in progress.",
-    "updatedAt": "1:05 AM ET",
+    "proof": "Merged igouvea/bifrost PR #3 to main at 25d7d79 (CI skipped, preserving live-glass z-order fix 164da0c) after independent Tier 2 exact-SHA review returned VERDICT: APPROVE at 8f8d158f (779 tests, 0 failures; 0 Blockers, 0 Majors). Strictly signed Release installed & running live at /Applications/Bifrost.app (CFBundleVersion 25d7d79, codesign --verify --deep --strict passed, PID 66572). All 19 refreshed Retina renders live at top of Kanban Inbox.",
+    "updatedAt": "1:18 AM ET",
     "updates": [
+      {
+        "at": "1:18 AM ET",
+        "note": "Tier 2 APPROVED @ 8f8d158f (779 tests, 0 failures), PR #3 merged to main (25d7d79), strictly signed /Applications/Bifrost.app installed & running live, and all 19 refreshed Command Center Liquid Glass renders published to Inbox."
+      },
       {
         "at": "1:05 AM ET",
         "note": "PR #3 ready at frozen SHA 8f8d158f (779 tests green, strict Release codesign verified, 19 Retina shots captured). Launched independent Tier 2 exact-SHA review."
@@ -3730,15 +3902,16 @@ let CARDS = [
       }
     ],
     "startedAt": "2026-12-03T05:36:00.000Z",
-    "inboxThreadId": "bifrost-design-reshuffle-2026-12-02",
+    "endedAt": "2026-12-03T06:18:00.000Z",
+    "inboxThreadId": "bifrost-command-center-glass-2026-12-03",
     "links": [
       {
-        "label": "PR #3 (In Review)",
+        "label": "PR #3 (Merged)",
         "url": "https://github.com/igouvea/bifrost/pull/3",
         "primary": true
       },
       {
-        "label": "View Design Inbox Thread",
+        "label": "View 19 Shipped Renders",
         "url": "https://igouvea.github.io/odin-goals-board/#tab=inbox"
       }
     ]
