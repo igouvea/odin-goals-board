@@ -1876,7 +1876,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 5:41 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 5:44 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2992,26 +2992,26 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "2:41 AM ET \u2013 5:41 AM ET",
-  "generatedAt": "5:41 AM ET",
+  "windowLabel": "2:44 AM ET \u2013 5:44 AM ET",
+  "generatedAt": "5:44 AM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 27175270,
-    "tokensOut": 180743,
-    "totalTokens": 27356013,
-    "tasksCompleted": 1,
-    "goalsAchievedCount": 1,
-    "tasksOngoing": 5,
-    "activeSessions": 9
+    "tokensIn": 31826044,
+    "tokensOut": 198368,
+    "totalTokens": 32024412,
+    "tasksCompleted": 2,
+    "goalsAchievedCount": 2,
+    "tasksOngoing": 4,
+    "activeSessions": 10
   },
   "byProject": [
     {
       "project": "Ops & Hardware",
-      "tokensIn": 20900979,
-      "tokensOut": 148706,
-      "totalTokens": 21049685,
-      "turns": 98,
-      "sessions": 6,
+      "tokensIn": 24004625,
+      "tokensOut": 162891,
+      "totalTokens": 24167516,
+      "turns": 123,
+      "sessions": 7,
       "bots": [
         "Jarvis",
         "Odin"
@@ -3021,16 +3021,16 @@ let PULSE_3H = {
     },
     {
       "project": "Bifrost",
-      "tokensIn": 6215477,
-      "tokensOut": 29373,
-      "totalTokens": 6244850,
-      "turns": 18,
+      "tokensIn": 7762605,
+      "tokensOut": 32813,
+      "totalTokens": 7795418,
+      "turns": 22,
       "sessions": 1,
       "bots": [
         "Odin"
       ],
-      "tasksCompleted": 1,
-      "tasksOngoing": 3
+      "tasksCompleted": 2,
+      "tasksOngoing": 2
     },
     {
       "project": "Heimdall",
@@ -3060,11 +3060,11 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Odin",
-      "tokensIn": 27091890,
-      "tokensOut": 177223,
-      "totalTokens": 27269113,
-      "sessions": 6,
-      "turns": 115
+      "tokensIn": 31742664,
+      "tokensOut": 194848,
+      "totalTokens": 31937512,
+      "sessions": 7,
+      "turns": 144
     },
     {
       "bot": "Heimdall",
@@ -3085,6 +3085,14 @@ let PULSE_3H = {
   ],
   "achievedGoals": [
     {
+      "id": "bifrost-double-globe-rich-transcript",
+      "project": "Bifrost",
+      "bot": "Odin",
+      "goal": "Double-Globe (fn\u00d72) Orca Chat: Rich ~2-Message Transcript Viewport",
+      "shortResult": "Merged to main (PR #4), first-pass Tier 2 APPROVED, signed & running live at /Applications/Bifrost.app!",
+      "completedAt": "5:44 AM ET"
+    },
+    {
       "id": "bifrost-full-pipeline-live-render-audit",
       "project": "Bifrost",
       "bot": "Odin",
@@ -3101,14 +3109,6 @@ let PULSE_3H = {
       "goal": "Fix All 7 Bifrost Live Audit Findings (LinearMouse Stop, Dictation AX, Shortcuts & Narrow Layouts)",
       "status": "ongoing",
       "shortResult": "Fixing LinearMouse active-session Stop toggle, Dictation Stop AX label (--dictation-fixture), unbound shortcut chips, narrow layout clips & offscreen SDFLayer fixtures."
-    },
-    {
-      "id": "bifrost-double-globe-rich-transcript",
-      "project": "Bifrost",
-      "bot": "Odin",
-      "goal": "Double-Globe (fn\u00d72) Orca Chat: Rich ~2-Message Transcript Viewport",
-      "status": "ongoing",
-      "shortResult": "Worker expanding Orca Chat transcript viewport to match your reference screenshot (~2 full rich messages visible above composer) with live macOS screenshot proof."
     },
     {
       "id": "heimdall-msp-merger",
@@ -4131,12 +4131,12 @@ let CARDS = [
   },
   {
     "id": "bifrost-double-globe-rich-transcript",
-    "status": "ongoing",
+    "status": "complete",
     "project": "Bifrost",
     "goal": "Double-Globe (fn×2) Orca Chat: Rich ~2-Message Transcript Viewport",
     "impact": "When you double-tap Globe (fn), you immediately see ~2 full rich multi-bullet replies above the @Odin voice/text composer without truncation or cramped scrolling.",
     "where": "Odin · Bifrost Worker (Item #102)",
-    "shortResult": "Worker expanding Orca Chat transcript viewport to match your reference screenshot (~2 full rich messages visible above composer) with live macOS screenshot proof.",
+    "shortResult": "Merged to main (PR #4), first-pass Tier 2 APPROVED, signed & running live at /Applications/Bifrost.app!",
     "premises": [
       "Double-Globe (fn×2) should show ~1.5–2 full multi-bullet messages above the empty @Odin composer, scrolled to the latest reply.",
       "Preserve live macOS 26/27 Liquid Glass foreground z-order (.glassEffect directly on content) and clamp height cleanly to ~75–80% of visible screen height."
@@ -4150,31 +4150,43 @@ let CARDS = [
     "milestones": [
       {
         "title": "Resize Orca Chat transcript viewport & preserve full rich markdown messages",
-        "status": "ongoing",
+        "status": "complete",
         "detail": "Matching Ivan’s reference screenshot proportion (~2 full multi-bullet messages above composer)."
       },
       {
         "title": "Pass full tests, real live macOS window screenshot proof & Tier 2 review",
-        "status": "ongoing",
+        "status": "complete",
         "detail": "Verify live frosted glass z-order + crisp typography before merge."
       },
       {
         "title": "Merge to main (CI skipped) & reinstall signed /Applications/Bifrost.app",
-        "status": "ongoing",
+        "status": "complete",
         "detail": "Pending Tier 2 approval."
       }
     ],
     "criteria": "Double-Globe (fn×2) opens Orca Chat showing ~1.5–2 full rich messages above the empty @Odin composer with live glass proof, passing tests, Tier 2 approval, and live /Applications/Bifrost.app install.",
     "validationMethod": "Real live macOS screencapture -l proof of Orca Chat with multi-bullet messages + full swift test + independent Tier 2 exact-SHA review.",
-    "proof": "Orca Item #102 created and Bifrost worker launched with Ivan’s exact reference screenshot.",
-    "updatedAt": "5:23 AM ET",
+    "proof": "Merged igouvea/bifrost PR #4 to main at d1cc112 (CI skipped) after first-pass Tier 2 APPROVE (786/786 tests, 0 failures) and real live screencapture -l verification showing 2+ full rich multi-bullet messages above the empty @Odin composer. Signed Release /Applications/Bifrost.app installed & running live (PID 14211).",
+    "updatedAt": "5:44 AM ET",
     "updates": [
+      {
+        "at": "5:44 AM ET",
+        "note": "First-pass Tier 2 APPROVE, merged PR #4 to main (d1cc112), and reinstalled signed /Applications/Bifrost.app live on MacBook Pro."
+      },
       {
         "at": "5:23 AM ET",
         "note": "Launched Bifrost worker (Item #102) to size Double-Globe (fn×2) Orca Chat transcript viewport to ~2 full rich multi-bullet messages per Ivan’s screenshot."
       }
     ],
-    "startedAt": "2026-12-03T10:23:24.044Z"
+    "startedAt": "2026-12-03T10:23:24.044Z",
+    "endedAt": "2026-12-03T10:44:30.350Z",
+    "links": [
+      {
+        "label": "PR #4 (Merged)",
+        "url": "https://github.com/igouvea/bifrost/pull/4",
+        "primary": true
+      }
+    ]
   },
   {
     "id": "bifrost-live-glass-zorder-hotfix",
