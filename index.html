@@ -1876,7 +1876,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 5:44 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 6:11 AM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2992,28 +2992,27 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "2:44 AM ET \u2013 5:44 AM ET",
-  "generatedAt": "5:44 AM ET",
+  "windowLabel": "3:11 AM ET \u2013 6:11 AM ET",
+  "generatedAt": "6:11 AM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 31826044,
-    "tokensOut": 198368,
-    "totalTokens": 32024412,
-    "tasksCompleted": 2,
-    "goalsAchievedCount": 2,
-    "tasksOngoing": 4,
-    "activeSessions": 10
+    "tokensIn": 49986517,
+    "tokensOut": 271462,
+    "totalTokens": 50257979,
+    "tasksCompleted": 3,
+    "goalsAchievedCount": 3,
+    "tasksOngoing": 3,
+    "activeSessions": 7
   },
   "byProject": [
     {
       "project": "Ops & Hardware",
-      "tokensIn": 24004625,
-      "tokensOut": 162891,
-      "totalTokens": 24167516,
-      "turns": 123,
-      "sessions": 7,
+      "tokensIn": 39843662,
+      "tokensOut": 233570,
+      "totalTokens": 40077232,
+      "turns": 197,
+      "sessions": 6,
       "bots": [
-        "Jarvis",
         "Odin"
       ],
       "tasksCompleted": 0,
@@ -3021,29 +3020,16 @@ let PULSE_3H = {
     },
     {
       "project": "Bifrost",
-      "tokensIn": 7762605,
-      "tokensOut": 32813,
-      "totalTokens": 7795418,
-      "turns": 22,
+      "tokensIn": 10142855,
+      "tokensOut": 37892,
+      "totalTokens": 10180747,
+      "turns": 28,
       "sessions": 1,
       "bots": [
         "Odin"
       ],
-      "tasksCompleted": 2,
-      "tasksOngoing": 2
-    },
-    {
-      "project": "Heimdall",
-      "tokensIn": 58814,
-      "tokensOut": 2664,
-      "totalTokens": 61478,
-      "turns": 2,
-      "sessions": 2,
-      "bots": [
-        "Heimdall"
-      ],
-      "tasksCompleted": 0,
-      "tasksOngoing": 0
+      "tasksCompleted": 3,
+      "tasksOngoing": 1
     },
     {
       "project": "Mac Superpowers",
@@ -3060,30 +3046,22 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Odin",
-      "tokensIn": 31742664,
-      "tokensOut": 194848,
-      "totalTokens": 31937512,
+      "tokensIn": 49986517,
+      "tokensOut": 271462,
+      "totalTokens": 50257979,
       "sessions": 7,
-      "turns": 144
-    },
-    {
-      "bot": "Heimdall",
-      "tokensIn": 58814,
-      "tokensOut": 2664,
-      "totalTokens": 61478,
-      "sessions": 2,
-      "turns": 2
-    },
-    {
-      "bot": "Jarvis",
-      "tokensIn": 24566,
-      "tokensOut": 856,
-      "totalTokens": 25422,
-      "sessions": 1,
-      "turns": 1
+      "turns": 225
     }
   ],
   "achievedGoals": [
+    {
+      "id": "bifrost-fix-live-audit-defects",
+      "project": "Bifrost",
+      "bot": "Odin",
+      "goal": "Fix All 7 Bifrost Live Audit Findings (LinearMouse Stop, Dictation AX, Shortcuts & Narrow Layouts)",
+      "shortResult": "All 7 live audit findings fixed, merged to main (PR #5), signed & running live at /Applications/Bifrost.app!",
+      "completedAt": "6:11 AM ET"
+    },
     {
       "id": "bifrost-double-globe-rich-transcript",
       "project": "Bifrost",
@@ -3102,14 +3080,6 @@ let PULSE_3H = {
     }
   ],
   "activeGoals": [
-    {
-      "id": "bifrost-fix-live-audit-defects",
-      "project": "Bifrost",
-      "bot": "Odin",
-      "goal": "Fix All 7 Bifrost Live Audit Findings (LinearMouse Stop, Dictation AX, Shortcuts & Narrow Layouts)",
-      "status": "ongoing",
-      "shortResult": "Fixing LinearMouse active-session Stop toggle, Dictation Stop AX label (--dictation-fixture), unbound shortcut chips, narrow layout clips & offscreen SDFLayer fixtures."
-    },
     {
       "id": "heimdall-msp-merger",
       "project": "Mac Superpowers",
@@ -4025,12 +3995,12 @@ let INBOX_THREADS = [
 let CARDS = [
   {
     "id": "bifrost-fix-live-audit-defects",
-    "status": "ongoing",
+    "status": "complete",
     "project": "Bifrost",
     "goal": "Fix All 7 Bifrost Live Audit Findings (LinearMouse Stop, Dictation AX, Shortcuts & Narrow Layouts)",
     "impact": "Resolves every functional bug and layout clip caught by the 55-window live audit so Command Center, Mac Superpowers, and LinearMouse pipelines are 100% solid.",
     "where": "Odin · Bifrost Fix Worker (Item #104)",
-    "shortResult": "Fixing LinearMouse active-session Stop toggle, Dictation Stop AX label (--dictation-fixture), unbound shortcut chips, narrow layout clips & offscreen SDFLayer fixtures.",
+    "shortResult": "All 7 live audit findings fixed, merged to main (PR #5), signed & running live at /Applications/Bifrost.app!",
     "premises": [
       "Every functional bug and visual clip surfaced by the live 55-window audit should be fixed cleanly in one consolidated PR with regression tests."
     ],
@@ -4043,31 +4013,43 @@ let CARDS = [
     "milestones": [
       {
         "title": "Fix LinearMouse session.busy Stop toggle & Dictation AX label (--dictation-fixture)",
-        "status": "ongoing",
+        "status": "complete",
         "detail": "High-severity functional fixes + unit tests."
       },
       {
         "title": "Remove unbound shortcut badges & fix MacroEditor/Settings/GroupedLayout narrow clips + polish",
-        "status": "ongoing",
+        "status": "complete",
         "detail": "Eliminating visual clipping and misleading badges."
       },
       {
         "title": "Fix offscreen SDFLayer render fixtures, pass Tier 2 review & reinstall /Applications/Bifrost.app",
-        "status": "ongoing",
+        "status": "complete",
         "detail": "Pending fix PR & verification."
       }
     ],
     "criteria": "All 7 live audit findings fixed, --dictation-fixture PASS, full swift test green, live screencapture -l proofs verified, Tier 2 approved, merged & installed.",
     "validationMethod": "Run swift test + signed dist/Bifrost.app --dictation-fixture + live screencapture -l visual inspection + Tier 2 exact-SHA review.",
-    "proof": "Fix worker launched on Item #104 right after Item #103 audit finished.",
-    "updatedAt": "5:41 AM ET",
+    "proof": "Fixed all 7 live audit defect groups (LinearMouse active-session Stop toggle & ⌘K Stop, Dictation Stop AX label passing --dictation-fixture end-to-end, unbound shortcut chips removed, Settings sidebar + MacroEditor 800x600 + GroupedLayout 350pt + Annotation 310pt clipping fixed, polish items + live WindowServer glass/mouse render fixtures passing 19/19 & 14/14). First-pass Tier 2 APPROVE, merged PR #5 to main (53b90a0, 776 passed / 0 failed), signed Release /Applications/Bifrost.app reinstalled & running live (PID 30437).",
+    "updatedAt": "6:11 AM ET",
     "updates": [
+      {
+        "at": "6:11 AM ET",
+        "note": "First-pass Tier 2 APPROVE, merged PR #5 to main (53b90a0), and reinstalled signed /Applications/Bifrost.app live on MacBook Pro."
+      },
       {
         "at": "5:41 AM ET",
         "note": "Launched Bifrost fix worker (Item #104) covering all 7 defects from the 55-window live audit."
       }
     ],
-    "startedAt": "2026-12-03T10:41:43.560Z"
+    "startedAt": "2026-12-03T10:41:43.560Z",
+    "endedAt": "2026-12-03T11:11:44.611Z",
+    "links": [
+      {
+        "label": "PR #5 (Merged)",
+        "url": "https://github.com/igouvea/bifrost/pull/5",
+        "primary": true
+      }
+    ]
   },
   {
     "id": "bifrost-full-pipeline-live-render-audit",
