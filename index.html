@@ -1604,6 +1604,63 @@
     max-width: 100%; max-height: 74vh; width: auto; height: auto; display: block; border-radius: 8px;
   }
   .lightbox-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .c-att-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 0;
+  }
+  .c-att-strip::-webkit-scrollbar { display: none; }
+  .c-att-thumb {
+    flex: none;
+    width: 72px;
+    height: 46px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: rgba(10, 12, 18, 0.6);
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+  }
+  .c-att-thumb:hover { border-color: var(--accent); }
+  .c-att-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .c-att-more {
+    flex: none;
+    min-width: 58px;
+    height: 46px;
+    border-radius: 8px;
+    border: 1px dashed var(--accent-border);
+    background: var(--soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 650;
+    font-family: var(--font-mono);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    cursor: pointer;
+  }
+  .c-att-more:hover { background: var(--select); }
+  .m-att-box {
+    background: var(--surface-bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .m-att-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   @media (max-width: 640px) {
     .inbox-grid { grid-template-columns: minmax(0, 1fr); }
     .inbox-thread { padding: 12px; }
@@ -1624,7 +1681,7 @@
       <div class="lens" aria-hidden="true">◈</div>
       <div>
         <div class="title">Odin Executive Goals</div>
-        <div class="sub">Wednesday, Dec 2, 2026 · 7:18 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
+        <div class="sub">Wednesday, Dec 2, 2026 · 7:25 PM ET · Click any goal for premises, risks, tradeoffs, milestones &amp; validation</div>
       </div>
     </div>
     <div class="pills" id="topbar-pills" role="group" aria-label="Filter by status"></div>
@@ -2700,14 +2757,14 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "4:18 PM ET \u2013 7:18 PM ET",
-  "generatedAt": "7:18 PM ET",
+  "windowLabel": "4:25 PM ET \u2013 7:25 PM ET",
+  "generatedAt": "7:25 PM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 319262898,
-    "tokensOut": 1179112,
-    "totalTokens": 320442010,
-    "tasksCompleted": 7,
+    "tokensIn": 312357466,
+    "tokensOut": 1157271,
+    "totalTokens": 313514737,
+    "tasksCompleted": 8,
     "goalsAchievedCount": 8,
     "tasksOngoing": 3,
     "activeSessions": 16
@@ -2715,10 +2772,10 @@ let PULSE_3H = {
   "byProject": [
     {
       "project": "Bifrost",
-      "tokensIn": 213782821,
-      "tokensOut": 826858,
-      "totalTokens": 214609679,
-      "turns": 1097,
+      "tokensIn": 212746441,
+      "tokensOut": 815477,
+      "totalTokens": 213561918,
+      "turns": 1054,
       "sessions": 9,
       "bots": [
         "Heimdall",
@@ -2730,16 +2787,16 @@ let PULSE_3H = {
     },
     {
       "project": "Ops & Hardware",
-      "tokensIn": 105480077,
-      "tokensOut": 352254,
-      "totalTokens": 105832331,
-      "turns": 469,
+      "tokensIn": 99611025,
+      "tokensOut": 341794,
+      "totalTokens": 99952819,
+      "turns": 441,
       "sessions": 7,
       "bots": [
         "Jarvis",
         "Odin"
       ],
-      "tasksCompleted": 3,
+      "tasksCompleted": 4,
       "tasksOngoing": 0
     },
     {
@@ -2757,19 +2814,19 @@ let PULSE_3H = {
   "byBot": [
     {
       "bot": "Jarvis",
-      "tokensIn": 174451009,
-      "tokensOut": 453527,
-      "totalTokens": 174904536,
+      "tokensIn": 158052122,
+      "tokensOut": 405717,
+      "totalTokens": 158457839,
       "sessions": 6,
-      "turns": 944
+      "turns": 853
     },
     {
       "bot": "Odin",
-      "tokensIn": 144754172,
-      "tokensOut": 725548,
-      "totalTokens": 145479720,
+      "tokensIn": 154247627,
+      "tokensOut": 751517,
+      "totalTokens": 154999144,
       "sessions": 7,
-      "turns": 619
+      "turns": 639
     },
     {
       "bot": "Heimdall",
@@ -2916,6 +2973,7 @@ let CARDS = [
     "id": "odin-inbox-downloads-screenshots",
     "status": "complete",
     "project": "Ops & Hardware",
+    "inboxThreadId": "bifrost-liquid-glass-2026-12-02",
     "goal": "Inbox — Downloads, Screenshots & Surfaced Files (Live on GitHub Pages Kanban)",
     "impact": "Your persistent Inbox now lives directly inside this GitHub Pages Kanban (Inbox tab) so every screenshot, PDF, report, or downloadable asset Odin surfaces arrives in organized threads with zoom lightbox + 1-tap Download on iPhone & Mac.",
     "where": "Odin · Inbox Tab",
@@ -3028,6 +3086,8 @@ let CARDS = [
     "id": "jarvis-bifrost-system-dictation",
     "status": "complete",
     "project": "Bifrost",
+    "inboxThreadId": "bifrost-liquid-glass-2026-12-02",
+    "inboxSectionIdx": 1,
     "goal": "Bring system-wide dictation into Bifrost",
     "impact": "Dictate into your active app, review the text and keep your personas, shortcuts and history in Bifrost.",
     "where": "Odin · Installed Live",
@@ -3092,6 +3152,7 @@ let CARDS = [
     "id": "odin-bifrost-full-audit-double-globe",
     "status": "complete",
     "project": "Bifrost",
+    "inboxThreadId": "bifrost-liquid-glass-2026-12-02",
     "goal": "Full Bifrost repo audit & Double-Globe frosted-glass chat verification",
     "impact": "Independently audits the entire Bifrost codebase across all 4 release tracks — verifying empty @Odin composer, recent chat messages above input, Double-Globe dictation-to-review-to-Enter, and transparent Cmd+Space Liquid Glass across Settings and every window.",
     "where": "Odin · Audit Complete",
@@ -3156,6 +3217,8 @@ let CARDS = [
     "id": "jarvis-bifrost-mouse-controls",
     "status": "complete",
     "project": "Bifrost",
+    "inboxThreadId": "bifrost-liquid-glass-2026-12-02",
+    "inboxSectionIdx": 3,
     "goal": "Make Bifrost Mouse Controls a usable LinearMouse replacement",
     "impact": "Tune scrolling, the pointer and button actions for each device in Bifrost in transparent Cmd+Space Liquid Glass and keep the settings that already work.",
     "where": "Odin · Cutover Complete",
@@ -3229,6 +3292,8 @@ let CARDS = [
     "id": "jarvis-bifrost-orca-composer",
     "status": "complete",
     "project": "Bifrost",
+    "inboxThreadId": "bifrost-liquid-glass-2026-12-02",
+    "inboxSectionIdx": 0,
     "goal": "Open and draft Orca conversations from Bifrost",
     "impact": "Double-Globe or @ opens an empty @Odin frosted-glass composer with the last 4 real conversation turns above it, live dictation waveform/timer, review before Enter, transparent Settings, immediate Cmd+Shift+E Screen Annotation + finish popup, and grouped layouts.",
     "where": "Odin · Installed Live",
@@ -7338,29 +7403,38 @@ async function postToOrcaWebhook(payload) {
     passphrase: dispatchConfig.passphrase || '',
     ...payload
   });
-  try {
-    const res = await fetch(url, {
-      method: 'POST',
-      mode: 'cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: bodyStr
-    });
-    if (res && (res.ok || res.status === 200 || res.status === 202 || res.status === 204)) {
-      return { ok: true, mode: 'cors' };
-    }
-    return { ok: false, reason: 'http_' + (res ? res.status : 'error') };
-  } catch {
+  const isOrcaHook = /^https:\/\/hooks\.orca\.dev\/hooks\//i.test(url);
+  if (!isOrcaHook) {
     try {
-      await fetch(url, {
+      const res = await fetch(url, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        mode: 'cors',
+        headers: { 'Content-Type': 'application/json' },
         body: bodyStr
       });
-      return { ok: true, mode: 'no-cors' };
-    } catch {
-      return { ok: false, reason: 'network_error' };
-    }
+      if (res && (res.ok || res.status === 200 || res.status === 202 || res.status === 204)) {
+        return { ok: true, mode: 'cors' };
+      }
+      return { ok: false, reason: 'http_' + (res ? res.status : 'error') };
+    } catch {}
+  }
+  try {
+    await fetch(url, {
+      method: 'POST',
+      mode: 'no-cors',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: bodyStr
+    });
+    return { ok: true, mode: 'no-cors' };
+  } catch (err) {
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+        const queued = navigator.sendBeacon(url, new Blob([bodyStr], { type: 'text/plain;charset=UTF-8' }));
+        if (queued) return { ok: true, mode: 'beacon' };
+      }
+    } catch {}
+    return { ok: false, reason: (err && err.message) ? err.message : 'network_error' };
   }
 }
 
@@ -7829,6 +7903,7 @@ function renderNeedsMePopup() {
                 return `<button type="button" class="${cls}" data-quick-card="${escapeHtml(c.id)}" data-quick-opt="${oi}">${isSent ? '✓ ' : ''}${escapeHtml(opt.label)}</button>`;
               }).join('')}
             </div>
+            ${renderCardThumbStripHtml(c, 6)}
           </div>
         `;
       }).join('')}
@@ -7845,6 +7920,14 @@ function renderNeedsMePopup() {
   });
   box.querySelectorAll('[data-quick-card]').forEach((btn) => {
     btn.onclick = () => triggerQuickDecision(btn.dataset.quickCard, Number(btn.dataset.quickOpt), false);
+  });
+  box.querySelectorAll('[data-att-card]').forEach((btn) => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const card = CARDS.find((x) => x.id === btn.dataset.attCard);
+      const flat = getCardFlatAttachments(card);
+      if (flat.length) openLightbox(flat, Number(btn.dataset.attIdx) || 0);
+    };
   });
 }
 
@@ -8110,6 +8193,60 @@ function startElapsedTicker() {
   }
 }
 
+function getCardAttachmentSections(c) {
+  if (!c) return [];
+  const sections = [];
+  if (c.inboxThreadId && Array.isArray(INBOX_THREADS)) {
+    const th = INBOX_THREADS.find((t) => t.id === c.inboxThreadId);
+    if (th && Array.isArray(th.sections)) {
+      const targetSecs = (typeof c.inboxSectionIdx === 'number' && th.sections[c.inboxSectionIdx])
+        ? [th.sections[c.inboxSectionIdx]]
+        : th.sections;
+      for (const s of targetSecs) {
+        const imgs = (s.items || []).filter((it) => it && it.file);
+        if (imgs.length) sections.push({ title: s.title || 'Attachments', items: imgs });
+      }
+    }
+  }
+  if (Array.isArray(c.attachments) && c.attachments.length) {
+    const byGrp = new Map();
+    for (const a of c.attachments) {
+      if (!a || !(a.file || a.url)) continue;
+      const g = a.group || 'Attachments';
+      if (!byGrp.has(g)) byGrp.set(g, []);
+      byGrp.get(g).push({ type: a.type || 'image', label: a.label || 'Attachment', caption: a.caption || '', file: a.file || a.url, size: a.size || '' });
+    }
+    for (const [title, items] of byGrp.entries()) sections.push({ title, items });
+  }
+  return sections;
+}
+
+function getCardFlatAttachments(c) {
+  const secs = getCardAttachmentSections(c);
+  const flat = [];
+  for (const s of secs) {
+    for (const it of s.items) flat.push({ ...it, sectionTitle: s.title });
+  }
+  return flat;
+}
+
+function renderCardThumbStripHtml(c, maxShow = 5) {
+  const flat = getCardFlatAttachments(c).filter((it) => it.type !== 'file');
+  if (!flat.length) return '';
+  const shown = flat.slice(0, maxShow);
+  const rem = flat.length - shown.length;
+  return `
+    <div class="c-att-strip" aria-label="${flat.length} attached screenshots">
+      ${shown.map((it, i) => `
+        <button type="button" class="c-att-thumb" data-att-card="${escapeHtml(c.id)}" data-att-idx="${i}" title="${escapeHtml(it.label)}">
+          <img src="${escapeHtml(resolveInboxAssetUrl(it.file))}" alt="${escapeHtml(it.label)}" loading="lazy" />
+        </button>
+      `).join('')}
+      ${rem > 0 ? `<button type="button" class="c-att-more" data-att-card="${escapeHtml(c.id)}" data-att-idx="${maxShow}">+${rem}</button>` : ''}
+    </div>
+  `;
+}
+
 function makeCardElement(c, showProjectChip) {
   const notes = loadNotes();
   const hasNote = Boolean(notes[c.id] && notes[c.id].text && notes[c.id].text.trim());
@@ -8147,13 +8284,21 @@ function makeCardElement(c, showProjectChip) {
         ${milestones.map((m) => `<li class="c-ms-item ${m.status}"><span class="c-ms-ic ${m.status}" aria-hidden="true">${MS_ICON[m.status] || '○'}</span><span>${escapeHtml(m.title)}</span></li>`).join('')}
       </ul>
     ` : ''}
+    ${renderCardThumbStripHtml(c, 5)}
     <div class="c-foot">
       <span class="c-foot-mono">${escapeHtml(c.where)}</span>
       ${report ? `<a class="c-link" href="${escapeHtml(report.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(report.label)}</a>` : '<span>Decisions &amp; plan →</span>'}
     </div>
   `;
+  el.querySelectorAll('[data-att-card]').forEach((btn) => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const flat = getCardFlatAttachments(c);
+      if (flat.length) openLightbox(flat, Number(btn.dataset.attIdx) || 0);
+    };
+  });
   el.onclick = (e) => {
-    if (e.target && e.target.closest && e.target.closest('a')) return;
+    if (e.target && e.target.closest && (e.target.closest('a') || e.target.closest('[data-att-card]'))) return;
     openModal(c.id);
   };
   el.onkeydown = (e) => {
@@ -8357,6 +8502,52 @@ function openModal(id, opts) {
       </div>
     ` : ''}
 
+    ${(() => {
+      const attSecs = getCardAttachmentSections(c);
+      const flatAtts = getCardFlatAttachments(c);
+      if (!flatAtts.length) return '';
+      let runIdx = 0;
+      return `
+        <div class="m-att-box">
+          <div class="m-att-head">
+            <div class="m-sec-title" style="margin-bottom:0;">Attached Screenshots &amp; Visual Proof (${flatAtts.length})</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn sm primary" id="m-open-lb-first">View Fullscreen Gallery →</button>
+              <button type="button" class="btn sm" id="m-jump-inbox">Open Inbox Tab</button>
+            </div>
+          </div>
+          ${attSecs.map((sec) => `
+            <div class="inbox-sec">
+              <div class="inbox-sec-head">
+                <span>${escapeHtml(sec.title)}</span>
+                <span class="inbox-sec-count">${sec.items.length} shot${sec.items.length === 1 ? '' : 's'}</span>
+              </div>
+              <div class="inbox-grid">
+                ${sec.items.map((it) => {
+                  const thisIdx = runIdx++;
+                  const url = resolveInboxAssetUrl(it.file);
+                  return `
+                    <div class="inbox-shot">
+                      <button type="button" class="inbox-shot-btn" data-m-att-idx="${thisIdx}" style="border:0;background:transparent;padding:0;cursor:pointer;display:block;width:100%;" title="Tap to zoom: ${escapeHtml(it.label)}">
+                        <img src="${escapeHtml(url)}" alt="${escapeHtml(it.label)}" loading="lazy" style="width:100%;height:148px;object-fit:cover;display:block;" />
+                      </button>
+                      <div style="padding:8px 9px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        <div style="min-width:0;">
+                          <div style="font-size:11.5px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(it.label)}</div>
+                          ${it.size ? `<div style="font-size:10.5px;color:var(--faint);font-family:var(--font-mono);">${escapeHtml(it.size)}</div>` : ''}
+                        </div>
+                        <a class="btn sm" href="${escapeHtml(url)}" download="${escapeHtml((it.file || '').split('/').pop() || 'shot.webp')}" style="text-decoration:none;flex:none;">⬇</a>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    })()}
+
     <div>
       <div class="m-sec-title">Decisions Taken — Premises, Risks &amp; Tradeoffs</div>
       <div class="decision-grid">
@@ -8471,6 +8662,20 @@ function openModal(id, opts) {
   }
   modalEl.querySelectorAll('[data-m-dec-opt]').forEach((btn) => {
     btn.onclick = () => triggerQuickDecision(id, Number(btn.dataset.mDecOpt), true);
+  });
+  const modalFlatAtts = getCardFlatAttachments(c);
+  const openLbFirst = document.getElementById('m-open-lb-first');
+  if (openLbFirst && modalFlatAtts.length) openLbFirst.onclick = () => openLightbox(modalFlatAtts, 0);
+  const jumpInbox = document.getElementById('m-jump-inbox');
+  if (jumpInbox) {
+    jumpInbox.onclick = () => {
+      closeModal();
+      const tb = document.querySelector('.tab-btn[data-view="inbox"]');
+      if (tb) tb.click();
+    };
+  }
+  modalEl.querySelectorAll('[data-m-att-idx]').forEach((btn) => {
+    btn.onclick = () => openLightbox(modalFlatAtts, Number(btn.dataset.mAttIdx) || 0);
   });
   modalEl.focus();
 
@@ -9253,6 +9458,19 @@ const lbPrevBtn = document.getElementById('lb-prev-btn');
 if (lbPrevBtn) lbPrevBtn.onclick = () => { if (lightboxIdx > 0) { lightboxIdx--; renderLightbox(); } };
 const lbNextBtn = document.getElementById('lb-next-btn');
 if (lbNextBtn) lbNextBtn.onclick = () => { if (lightboxIdx < lightboxItems.length - 1) { lightboxIdx++; renderLightbox(); } };
+if (lbBackdrop) {
+  let lbTouchX = null;
+  lbBackdrop.addEventListener('touchstart', (e) => {
+    if (e.touches && e.touches.length === 1) lbTouchX = e.touches[0].clientX;
+  }, { passive: true });
+  lbBackdrop.addEventListener('touchend', (e) => {
+    if (lbTouchX === null || !e.changedTouches || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - lbTouchX;
+    lbTouchX = null;
+    if (dx <= -45 && lightboxIdx < lightboxItems.length - 1) { lightboxIdx++; renderLightbox(); }
+    else if (dx >= 45 && lightboxIdx > 0) { lightboxIdx--; renderLightbox(); }
+  }, { passive: true });
+}
 if (typeof document.addEventListener === 'function') {
   document.addEventListener('keydown', (e) => {
     const bd = document.getElementById('lightbox-backdrop');
