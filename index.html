@@ -1878,7 +1878,7 @@
       <div>
         <div class="title">Odin Executive Goals</div>
         <div class="sub board-freshness">
-          <span>Board data as of <span id="board-snapshot-at">Thursday, Dec 3, 2026 · 10:35 PM ET</span></span>
+          <span>Board data as of <span id="board-snapshot-at">Thursday, Dec 3, 2026 · 10:52 PM ET</span></span>
           <span id="board-refresh-status">Updates not checked yet</span>
         </div>
       </div>
@@ -2997,38 +2997,38 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "7:35 PM ET \u2013 10:35 PM ET",
-  "generatedAt": "10:35 PM ET",
+  "windowLabel": "7:52 PM ET \u2013 10:52 PM ET",
+  "generatedAt": "10:52 PM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 381400376,
-    "tokensOut": 657828,
-    "totalTokens": 382058204,
+    "tokensIn": 380592248,
+    "tokensOut": 655739,
+    "totalTokens": 381247987,
     "tasksCompleted": 5,
     "goalsAchievedCount": 5,
     "tasksOngoing": 3,
-    "activeSessions": 22
+    "activeSessions": 28
   },
   "byProject": [
     {
       "project": "Bifrost",
-      "tokensIn": 274705363,
-      "tokensOut": 531722,
-      "totalTokens": 275237085,
-      "turns": 635,
-      "sessions": 7,
+      "tokensIn": 271341499,
+      "tokensOut": 508786,
+      "totalTokens": 271850285,
+      "turns": 724,
+      "sessions": 12,
       "bots": [
         "Heimdall"
       ],
       "tasksCompleted": 5,
-      "tasksOngoing": 1
+      "tasksOngoing": 2
     },
     {
       "project": "Ops & Hardware",
-      "tokensIn": 61706563,
-      "tokensOut": 68297,
-      "totalTokens": 61774860,
-      "turns": 257,
+      "tokensIn": 64744526,
+      "tokensOut": 70736,
+      "totalTokens": 64815262,
+      "turns": 263,
       "sessions": 12,
       "bots": [
         "Jarvis",
@@ -3039,11 +3039,11 @@ let PULSE_3H = {
     },
     {
       "project": "Heimdall",
-      "tokensIn": 44988450,
-      "tokensOut": 57809,
-      "totalTokens": 45046259,
-      "turns": 94,
-      "sessions": 3,
+      "tokensIn": 44506223,
+      "tokensOut": 76217,
+      "totalTokens": 44582440,
+      "turns": 124,
+      "sessions": 4,
       "bots": [
         "Heimdall"
       ],
@@ -3059,25 +3059,25 @@ let PULSE_3H = {
       "sessions": 0,
       "bots": [],
       "tasksCompleted": 0,
-      "tasksOngoing": 2
+      "tasksOngoing": 1
     }
   ],
   "byBot": [
     {
       "bot": "Heimdall",
-      "tokensIn": 319693813,
-      "tokensOut": 589531,
-      "totalTokens": 320283344,
-      "sessions": 10,
-      "turns": 729
+      "tokensIn": 315847722,
+      "tokensOut": 585003,
+      "totalTokens": 316432725,
+      "sessions": 16,
+      "turns": 848
     },
     {
       "bot": "Jarvis",
-      "tokensIn": 59863093,
-      "tokensOut": 66587,
-      "totalTokens": 59929680,
+      "tokensIn": 62901056,
+      "tokensOut": 69026,
+      "totalTokens": 62970082,
       "sessions": 11,
-      "turns": 253
+      "turns": 259
     },
     {
       "bot": "Odin",
@@ -3136,8 +3136,8 @@ let PULSE_3H = {
       "project": "Mac Superpowers",
       "bot": "Heimdall",
       "goal": "Merge MouseDriver into Mac Superpowers, in Bifrost Glass",
-      "status": "ongoing",
-      "shortResult": "Restyling 5 layouts in Bifrost dark glass"
+      "status": "needs_me",
+      "shortResult": "5 clickable device-first layouts ready: pick one, and where the device page lives (inside Bifrost recommended)."
     },
     {
       "id": "heimdall-bifrost-xplat",
@@ -3145,15 +3145,15 @@ let PULSE_3H = {
       "bot": "Heimdall",
       "goal": "Bifrost for Windows (x64 + ARM) and Omarchy Linux",
       "status": "ongoing",
-      "shortResult": "Rust core + Tauri chosen; building"
+      "shortResult": "Back with Heimdall: a worker resumed from the handoff branch (Windows layer, Hyprland layer, UI, Google sign-in). Rust core verified, 292 tests pass."
     },
     {
-      "id": "heimdall-macsuperpowers-profiles",
-      "project": "Mac Superpowers",
+      "id": "heimdall-bifrost-calculator-result",
+      "project": "Bifrost",
       "bot": "Heimdall",
-      "goal": "Per-App Macro Profiles",
+      "goal": "Bifrost: show the calculator result more prominently",
       "status": "ongoing",
-      "shortResult": "Researching how other tools do it, then building"
+      "shortResult": "Ivan\u2019s pick (Two-part card + readings strip) is the default on main; a worker is installing it and taking a screenshot of the real app."
     }
   ]
 };
@@ -5404,18 +5404,18 @@ let CARDS = [
   },
   {
     "id": "heimdall-msp-merger",
-    "status": "ongoing",
+    "status": "needs_me",
     "project": "Mac Superpowers",
     "goal": "Merge MouseDriver into Mac Superpowers, in Bifrost Glass",
     "impact": "One app for macros, app profiles and mouse/keyboard device bindings, styled like Bifrost (dark, clear glass). Ivan picks from five clickable layouts first.",
-    "where": "Heimdall · Active",
-    "updatedAt": "11:17 AM ET",
+    "where": "Heimdall · Needs Me",
+    "updatedAt": "10:52 PM ET",
     "agents": 1,
     "tools": 0,
     "durSec": 0,
     "tokIn": 0,
     "tokOut": 0,
-    "shortResult": "Restyling 5 layouts in Bifrost dark glass",
+    "shortResult": "5 clickable device-first layouts ready: pick one, and where the device page lives (inside Bifrost recommended).",
     "premises": [
       "Running two separate input utilities (MouseDriver and Mac Superpowers) causes conflicting key/mouse bindings and split configuration.",
       "Restyling in Bifrost dark Liquid Glass keeps every daily Mac utility visually coherent before writing migration code."
@@ -5430,25 +5430,33 @@ let CARDS = [
     ],
     "milestones": [
       {
-        "title": "Restyle 5 clickable layouts in Bifrost dark glass",
-        "status": "ongoing",
-        "detail": "Actively in progress."
+        "title": "Build 5 clickable device-first layouts in Bifrost dark glass",
+        "status": "complete",
+        "detail": "main 3c71f53: pick a device, click a button on its picture, quick-assign or open the full macro editor with that button as the trigger."
       },
       {
-        "title": "Ivan picks a layout",
-        "status": "pending",
-        "detail": "Queued once prior milestone finishes."
+        "title": "Ivan picks a layout and where the device page lives",
+        "status": "needs_me",
+        "detail": "Asked Dec 3 10:45 PM ET. Since the designs, macros moved into Bifrost (all 11 run there) and Bifrost already has Mouse Controls, so inside Bifrost is recommended."
       },
       {
         "title": "Build the merger with previewed migration, test and install",
         "status": "pending",
-        "detail": "Queued once prior milestone finishes."
+        "detail": "Starts after the pick."
       }
     ],
     "criteria": "Ivan picks one of five clickable dark-glass layouts; the merged app learns and binds supported devices with one effective binding and one input owner, migration previewed first, tested and installed.",
     "validationMethod": "Ivan selects 1 of 5 clickable Bifrost-glass layouts; automated tests verify single input owner & binding precedence; previewed dry-run migration runs against real configs; live device test confirms mouse + keyboard bindings after install.",
-    "proof": "Started: design worker restyling the five existing working layouts (handed over from Jarvis at Ivan’s request).",
+    "proof": "Five clickable device-first layouts on main (3c71f53), shared with Ivan. Nothing built yet beyond the designs.",
     "updates": [
+      {
+        "at": "Dec 3 · 10:52 PM ET",
+        "note": "Heimdall took this back from Jarvis (untouched 34 h) and asked Ivan to pick a layout and where the device page lives."
+      },
+      {
+        "at": "Dec 2 · 12:49 PM ET",
+        "note": "5 device-first variants ready (main 3c71f53); handed to Jarvis during Ivan’s Claude usage limit."
+      },
       {
         "at": "Dec 2 · 11:17 AM ET",
         "note": "Design worker started restyling all five working layouts into Bifrost dark Liquid Glass."
@@ -5473,7 +5481,43 @@ let CARDS = [
       "Merged driver, profiles and macros into one app → one place to set up every mouse and key.",
       "Applied Bifrost’s dark glass language → one consistent, legible look across Ivan’s tools."
     ],
-    "startedAt": "2026-12-02T16:17:18.389Z"
+    "startedAt": "2026-12-02T16:17:18.389Z",
+    "decision": {
+      "question": "Which device-first layout should Heimdall build (and keep the device page inside Bifrost, next to Mouse Controls and Macros)?",
+      "options": [
+        {
+          "label": "1 · Showroom + glass sheet (inside Bifrost)",
+          "tag": "Approve",
+          "message": "Build layout 1 · Showroom + glass sheet, with the device page inside Bifrost next to Mouse Controls and Macros."
+        },
+        {
+          "label": "2 · Split view (inside Bifrost)",
+          "tag": "Approve",
+          "message": "Build layout 2 · Split view, with the device page inside Bifrost next to Mouse Controls and Macros."
+        },
+        {
+          "label": "3 · Focus page (inside Bifrost)",
+          "tag": "Approve",
+          "message": "Build layout 3 · Focus page, with the device page inside Bifrost next to Mouse Controls and Macros."
+        },
+        {
+          "label": "4 · Callouts + bottom sheet (inside Bifrost)",
+          "tag": "Approve",
+          "message": "Build layout 4 · Callouts + bottom sheet, with the device page inside Bifrost next to Mouse Controls and Macros."
+        },
+        {
+          "label": "5 · Matrix + editor window (inside Bifrost)",
+          "tag": "Approve",
+          "message": "Build layout 5 · Matrix + editor window, with the device page inside Bifrost next to Mouse Controls and Macros."
+        },
+        {
+          "label": "Other layout, or put it in the Mac Superpowers app",
+          "tag": "Change",
+          "needsNote": true,
+          "message": "Layout: , device page lives in: "
+        }
+      ]
+    }
   },
   {
     "id": "heimdall-bifrost-xplat",
@@ -5482,13 +5526,13 @@ let CARDS = [
     "goal": "Bifrost for Windows (x64 + ARM) and Omarchy Linux",
     "impact": "Brings the same launcher, window management, shortcuts and tools to Windows PCs (including Snapdragon X2 Elite) and Omarchy Linux, so Ivan has one workflow on every machine.",
     "where": "Heimdall · Active",
-    "updatedAt": "11:09 AM ET",
+    "updatedAt": "10:52 PM ET",
     "agents": 1,
     "tools": 0,
     "durSec": 0,
     "tokIn": 0,
     "tokOut": 0,
-    "shortResult": "Rust core + Tauri chosen; building",
+    "shortResult": "Back with Heimdall: a worker resumed from the handoff branch (Windows layer, Hyprland layer, UI, Google sign-in). Rust core verified, 292 tests pass.",
     "premises": [
       "A single shared Rust core + Tauri shell maximizes feature parity across Windows (x64 + Snapdragon X2 Elite ARM64) and Omarchy Linux without maintaining three divergent codebases.",
       "Shared cross-platform test fixtures guarantee identical search ranking and command behavior to the macOS reference."
@@ -5504,29 +5548,42 @@ let CARDS = [
     "milestones": [
       {
         "title": "Platform map and shared test cases",
-        "status": "ongoing",
-        "detail": "Actively in progress."
+        "status": "complete",
+        "detail": "Feature map on main (f844d6b): Windows 27 as-is / 14 adapted / 1 not possible; Linux 22 / 18 / 2. 554 shared test cases."
       },
       {
         "title": "Ivan picked Rust core + Tauri, one codebase (floating windows first on Omarchy)",
         "status": "complete",
-        "detail": "Verified complete."
+        "detail": "Also decided: SUPER+SHIFT app keys on Omarchy, Ctrl+Alt+1/2/3 thirds on Windows, Google sign-in for calendar and contacts, no snippet auto-replace on Linux."
       },
       {
-        "title": "Build Windows x64/ARM64 and Omarchy ports",
+        "title": "Rust core",
+        "status": "complete",
+        "detail": "main a747007: cargo test 292 passed, 0 failed on a clean checkout; calculator matched the Mac app on 38,242 generated cases except 16 huge money amounts (print precision)."
+      },
+      {
+        "title": "Build Windows x64/ARM64 and Omarchy ports (Windows layer, Hyprland layer, UI, Google sign-in)",
         "status": "ongoing",
-        "detail": "Actively in progress."
+        "detail": "Worker resumed Dec 3 10:45 PM ET from branch handoff/xplat-rust-tauri (88794ab, 8 next steps). x64/ARM64 installers and the Linux binary cross-build from the Mac."
       },
       {
         "title": "Validate on the real machines",
         "status": "pending",
-        "detail": "Queued once prior milestone finishes."
+        "detail": "None of the builds has run on a real Windows or Omarchy machine yet."
       }
     ],
     "criteria": "Windows x64 and ARM64 plus Omarchy builds at feature parity with the Mac app, tests passing, a per-platform parity table and a runbook for validating on the real machines.",
     "validationMethod": "Run shared cross-platform test suite against Rust core; build verified Windows x64, Windows ARM64, and Omarchy Linux artifacts; complete per-platform parity matrix and execute machine validation runbook once back on physical PCs.",
-    "proof": "Started: groundwork worker running (feature-by-feature platform map and shared test cases). The home Windows PC is not reachable from the trip, so validation will need the real machines.",
+    "proof": "Rust core: 292/292 cargo tests on a clean checkout (main a747007); worker reports 554 shared cases pass on macOS and in an Arch container. Cross-builds produce Windows x64 and ARM64 .exe plus an x64 installer, and a Linux binary. Not yet run on any real Windows or Omarchy machine.",
     "updates": [
+      {
+        "at": "Dec 3 · 10:52 PM ET",
+        "note": "Heimdall took the port back from Jarvis and started a worker from the handoff branch: Windows layer, Hyprland layer, UI and Google sign-in next."
+      },
+      {
+        "at": "Dec 2 · 12:48 PM ET",
+        "note": "Checkpointed to branch handoff/xplat-rust-tauri and handed to Jarvis during Ivan’s Claude usage limit."
+      },
       {
         "at": "Dec 2 · 11:09 AM ET",
         "note": "Rust core + Tauri architecture locked; groundwork worker mapping feature parity and shared test fixtures."
@@ -5551,18 +5608,18 @@ let CARDS = [
   },
   {
     "id": "heimdall-macsuperpowers-profiles",
-    "status": "ongoing",
+    "status": "complete",
     "project": "Mac Superpowers",
     "goal": "Per-App Macro Profiles",
     "impact": "The same key can run different macros depending on the app in focus (a Tibia profile versus everything else), with the active profile shown in the menu bar.",
-    "where": "Heimdall · Active",
-    "updatedAt": "4:21 AM ET",
+    "where": "Heimdall · Done",
+    "updatedAt": "10:52 PM ET",
     "agents": 1,
     "tools": 0,
     "durSec": 0,
     "tokIn": 0,
     "tokOut": 0,
-    "shortResult": "Researching how other tools do it, then building",
+    "shortResult": "Done (main 9a885a2, 285/285 tests): Default + per-app profiles live; Ivan’s press in Tibia resolved to the Tibia profile once, no double fires; test macro removed.",
     "premises": [
       "Frontmost-app focus changes happen continuously; binding resolution must fall back cleanly from app-specific profile to Default in sub-millisecond time.",
       "Showing the active profile in the menu bar prevents accidental macro firing in the wrong app."
@@ -5578,24 +5635,33 @@ let CARDS = [
     "milestones": [
       {
         "title": "Study how Keyboard Maestro, BetterTouchTool, Karabiner and iCUE handle per-app profiles",
-        "status": "ongoing",
-        "detail": "Actively in progress."
+        "status": "complete",
+        "detail": "Research fed the 5 failure modes tested below."
       },
       {
         "title": "Build profiles, app picker, menu bar indicator, migration of existing macros",
-        "status": "pending",
-        "detail": "Queued once prior milestone finishes."
+        "status": "complete",
+        "detail": "Shipped to main (697c551, then 9a885a2); 7 of 7 macros migrated with a byte-identical backup."
       },
       {
         "title": "Verify live with the Tibia profile and check the 5 likeliest failure modes",
-        "status": "pending",
-        "detail": "Queued once prior milestone finishes."
+        "status": "complete",
+        "detail": "Menu bar showed Tibia in front; 5 failure modes pass (Cmd+Tab/full screen/Spaces/relaunch 8 of 8, helper processes, no double fire incl. mouse button 5, no leftover shortcuts, menu bar label); 6 bugs fixed along the way."
+      },
+      {
+        "title": "Ivan’s live press and test-macro cleanup",
+        "status": "complete",
+        "detail": "Log showed one dispatch per press in the Tibia profile (10:49 AM ET Dec 2); test macro removed at 12:58 PM ET with backups, app relaunched cleanly."
       }
     ],
     "criteria": "Default plus per-app profiles; triggers resolve to the focused app’s profile, then Default; menu bar shows the active profile; tests pass; verified live with the Tibia profile; 5 likeliest failure modes checked.",
     "validationMethod": "Automated unit/integration tests covering focus transitions and the 5 likeliest failure modes, followed by live verification switching into and out of the running Tibia client while confirming menu-bar indicator updates.",
-    "proof": "Started: worker running with a written spec; Tibia client confirmed open for the profile test.",
+    "proof": "285/285 tests re-run on main 9a885a2; live: menu bar showed “Tibia” with Tibia in front, profile switches 24–41 ms, 5 failure-mode probes pass; Ivan’s own press logged once per press via the Tibia profile, and his Button 4 macro ran through it; test macro removed (macros 10 → 9, files backed up first). Note: macros later moved into Bifrost.",
     "updates": [
+      {
+        "at": "Dec 3 · 10:52 PM ET",
+        "note": "Synced: item closed done at 12:58 PM ET Dec 2 after Ivan’s live press was confirmed in the log and the test macro was removed."
+      },
       {
         "at": "Dec 2 · 4:21 AM ET",
         "note": "Worker active against written spec; confirmed live Tibia client available for end-to-end profile switch verification."
@@ -5612,7 +5678,86 @@ let CARDS = [
       "Added app-aware profiles → the same mouse or key trigger does the right thing in each app.",
       "Showed the active profile in the menu bar → Ivan always knows which macros are live."
     ],
-    "startedAt": "2026-12-02T09:21:21.410Z"
+    "startedAt": "2026-12-02T09:21:21.410Z",
+    "endedAt": "2026-12-02T17:58:20.177Z"
+  },
+  {
+    "id": "heimdall-bifrost-calculator-result",
+    "status": "ongoing",
+    "project": "Bifrost",
+    "goal": "Bifrost: show the calculator result more prominently",
+    "impact": "Calculator answers in the launcher bar become easy to read at a glance: a two-part card (expression → big result) with a readings strip, instead of a plain list row.",
+    "where": "Heimdall · Active",
+    "updatedAt": "10:52 PM ET",
+    "agents": 1,
+    "tools": 0,
+    "durSec": 0,
+    "tokIn": 0,
+    "tokOut": 0,
+    "shortResult": "Ivan’s pick (Two-part card + readings strip) is the default on main; a worker is installing it and taking a screenshot of the real app.",
+    "premises": [
+      "The calculator is one of Ivan’s most used launcher features, so its answer should be the most legible thing on screen.",
+      "Design choices go through a picker of real-glass options before styling is final."
+    ],
+    "risks": [
+      "A bigger result card could crowd the result list or float over content Ivan needs to read.",
+      "Shipping a style without checking the installed app could miss a glass rendering issue."
+    ],
+    "tradeoffs": [
+      "Built five real Liquid Glass options from screenshots first, adding one pick step to avoid rework.",
+      "Combined Ivan’s pick with the readings strip from option 4, per his tweak, rather than shipping a stock option."
+    ],
+    "milestones": [
+      {
+        "title": "Five real-glass result designs in a picker",
+        "status": "complete",
+        "detail": "main ca93c80, 390 + 115 tests pass; each shown with 40/140, sin(30°)*2^10, 100 usd in eur and #ff8800."
+      },
+      {
+        "title": "Ivan picks",
+        "status": "complete",
+        "detail": "Two-part card, with option 4’s readings strip under it (Dec 2, 11:58 AM ET)."
+      },
+      {
+        "title": "Pick ships as the default",
+        "status": "complete",
+        "detail": "Default on main (9f6617e); history-test fix in (9213473)."
+      },
+      {
+        "title": "Install and verify with a screenshot of the real app",
+        "status": "ongoing",
+        "detail": "Worker resumed Dec 3 10:45 PM ET from branch handoff/calculator-live-install."
+      }
+    ],
+    "criteria": "Ivan’s picked design is the default in the installed Bifrost, verified with a screenshot of the real app, tests passing, pushed to main.",
+    "validationMethod": "Run the test suite, install the build, then screenshot the real launcher showing a calculation in the picked style.",
+    "proof": "Picked style is the default on main (9f6617e) with the history-test fix (9213473). Not yet installed or screenshotted in the real app.",
+    "updates": [
+      {
+        "at": "Dec 3 · 10:52 PM ET",
+        "note": "Heimdall took this back from Jarvis and started a worker to install the build and take the live screenshot."
+      },
+      {
+        "at": "Dec 2 · 12:49 PM ET",
+        "note": "Pick landed on main as the default; install and live screenshot handed to Jarvis during Ivan’s Claude usage limit."
+      },
+      {
+        "at": "Dec 2 · 11:58 AM ET",
+        "note": "Ivan picked the Two-part card with option 4’s readings strip."
+      },
+      {
+        "at": "Dec 2 · 11:45 AM ET",
+        "note": "Picker with 5 real Liquid Glass options sent to Ivan."
+      }
+    ],
+    "links": [
+      {
+        "label": "Bifrost Repo ↗",
+        "url": "https://github.com/igouvea/bifrost",
+        "primary": true
+      }
+    ],
+    "startedAt": "2026-12-02T16:31:57.773Z"
   },
   {
     "id": "odin-kanban-webhook-dispatch",
