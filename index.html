@@ -1878,7 +1878,7 @@
       <div>
         <div class="title">Odin Executive Goals</div>
         <div class="sub board-freshness">
-          <span>Board data as of <span id="board-snapshot-at">Thursday, Dec 3, 2026 · 2:39 PM ET</span></span>
+          <span>Board data as of <span id="board-snapshot-at">Thursday, Dec 3, 2026 · 10:35 PM ET</span></span>
           <span id="board-refresh-status">Updates not checked yet</span>
         </div>
       </div>
@@ -2997,42 +2997,55 @@ let BOT_ANALYTICS = {
 
 /* PULSE_3H_START */
 let PULSE_3H = {
-  "windowLabel": "11:39 AM ET \u2013 2:39 PM ET",
-  "generatedAt": "2:39 PM ET",
+  "windowLabel": "7:35 PM ET \u2013 10:35 PM ET",
+  "generatedAt": "10:35 PM ET",
   "hours": 3,
   "totals": {
-    "tokensIn": 77452472,
-    "tokensOut": 144367,
-    "totalTokens": 77596839,
-    "tasksCompleted": 0,
-    "goalsAchievedCount": 0,
+    "tokensIn": 381400376,
+    "tokensOut": 657828,
+    "totalTokens": 382058204,
+    "tasksCompleted": 5,
+    "goalsAchievedCount": 5,
     "tasksOngoing": 3,
-    "activeSessions": 7
+    "activeSessions": 22
   },
   "byProject": [
     {
-      "project": "Ops & Hardware",
-      "tokensIn": 70109024,
-      "tokensOut": 132376,
-      "totalTokens": 70241400,
-      "turns": 280,
-      "sessions": 3,
+      "project": "Bifrost",
+      "tokensIn": 274705363,
+      "tokensOut": 531722,
+      "totalTokens": 275237085,
+      "turns": 635,
+      "sessions": 7,
       "bots": [
-        "Jarvis"
+        "Heimdall"
+      ],
+      "tasksCompleted": 5,
+      "tasksOngoing": 1
+    },
+    {
+      "project": "Ops & Hardware",
+      "tokensIn": 61706563,
+      "tokensOut": 68297,
+      "totalTokens": 61774860,
+      "turns": 257,
+      "sessions": 12,
+      "bots": [
+        "Jarvis",
+        "Odin"
       ],
       "tasksCompleted": 0,
       "tasksOngoing": 0
     },
     {
       "project": "Heimdall",
-      "tokensIn": 7343448,
-      "tokensOut": 11991,
-      "totalTokens": 7355439,
-      "turns": 24,
-      "sessions": 4,
+      "tokensIn": 44988450,
+      "tokensOut": 57809,
+      "totalTokens": 45046259,
+      "turns": 94,
+      "sessions": 3,
       "bots": [
-        "Heimdall",
-        "Odin"
+        "Heimdall"
       ],
       "tasksCompleted": 0,
       "tasksOngoing": 0
@@ -3047,46 +3060,76 @@ let PULSE_3H = {
       "bots": [],
       "tasksCompleted": 0,
       "tasksOngoing": 2
-    },
-    {
-      "project": "Bifrost",
-      "tokensIn": 0,
-      "tokensOut": 0,
-      "totalTokens": 0,
-      "turns": 0,
-      "sessions": 0,
-      "bots": [],
-      "tasksCompleted": 0,
-      "tasksOngoing": 1
     }
   ],
   "byBot": [
     {
+      "bot": "Heimdall",
+      "tokensIn": 319693813,
+      "tokensOut": 589531,
+      "totalTokens": 320283344,
+      "sessions": 10,
+      "turns": 729
+    },
+    {
       "bot": "Jarvis",
-      "tokensIn": 70109024,
-      "tokensOut": 132376,
-      "totalTokens": 70241400,
-      "sessions": 3,
-      "turns": 280
+      "tokensIn": 59863093,
+      "tokensOut": 66587,
+      "totalTokens": 59929680,
+      "sessions": 11,
+      "turns": 253
     },
     {
       "bot": "Odin",
-      "tokensIn": 4238713,
-      "tokensOut": 5962,
-      "totalTokens": 4244675,
+      "tokensIn": 1843470,
+      "tokensOut": 1710,
+      "totalTokens": 1845180,
       "sessions": 1,
-      "turns": 10
-    },
-    {
-      "bot": "Heimdall",
-      "tokensIn": 3104735,
-      "tokensOut": 6029,
-      "totalTokens": 3110764,
-      "sessions": 3,
-      "turns": 14
+      "turns": 4
     }
   ],
-  "achievedGoals": [],
+  "achievedGoals": [
+    {
+      "id": "heimdall-bifrost-file-search-workspaces",
+      "project": "Bifrost",
+      "bot": "Heimdall",
+      "goal": "Bifrost file search skips agent workspace copies",
+      "shortResult": "Installed (main 6062b98): workspaces skipped by default, ws: prefix searches them; index 406K \u2192 143K items, file query p95 3.09 \u2192 0.75 ms.",
+      "completedAt": "10:25 PM ET"
+    },
+    {
+      "id": "heimdall-bifrost-linearmouse-sliders",
+      "project": "Bifrost",
+      "bot": "Heimdall",
+      "goal": "Full LinearMouse functionality in Bifrost, with working sliders",
+      "shortResult": "Jarvis approved final main b5e7a54 (installed); Ivan confirmed on his SABRE it works; LinearMouse removed from login (app and config kept as fallback).",
+      "completedAt": "10:07 PM ET"
+    },
+    {
+      "id": "heimdall-bifrost-esc-back",
+      "project": "Bifrost",
+      "bot": "Heimdall",
+      "goal": "Esc in Bifrost pages returns to the previous search",
+      "shortResult": "Merged and installed (main feb1041): Esc returns to the launcher with the old query across Mouse Controls, Settings, Calculator and the list panels.",
+      "completedAt": "8:24 PM ET"
+    },
+    {
+      "id": "heimdall-bifrost-annotation-popup",
+      "project": "Bifrost",
+      "bot": "Heimdall",
+      "goal": "Annotation finish popup: Delete button and 4 s auto-dismiss",
+      "shortResult": "Merged and installed (main 34a2f71): Delete in every state, popup closes 4 s after completion, pauses on hover.",
+      "completedAt": "8:17 PM ET"
+    },
+    {
+      "id": "heimdall-bifrost-bugfix-pass",
+      "project": "Bifrost",
+      "bot": "Heimdall",
+      "goal": "Bifrost full bug-fix pass: mouse, macros and dictation",
+      "shortResult": "Merged and installed (main 80fd5b8, then 5fc9d6a): 11 macros live in Bifrost, Ivan confirmed Tibia macros work; Soft recording halo kept.",
+      "completedAt": "8:13 PM ET"
+    }
+  ],
   "activeGoals": [
     {
       "id": "heimdall-msp-merger",
@@ -4003,6 +4046,438 @@ let INBOX_THREADS = [
 
 let CARDS = [
   {
+    "id": "heimdall-bifrost-file-search-workspaces",
+    "status": "complete",
+    "project": "Bifrost",
+    "goal": "Bifrost file search skips agent workspace copies",
+    "impact": "Before, searching a file name listed half a dozen stale copies from agents' temporary worktrees. Now search shows the real project file, and typing ws: searches only the agent copies when you want them.",
+    "where": "Heimdall · Done",
+    "updatedAt": "Dec 3 · 10:25 PM ET",
+    "agents": 1,
+    "tools": 0,
+    "durSec": 0,
+    "tokIn": 0,
+    "tokOut": 0,
+    "shortResult": "Installed (main 6062b98): workspaces skipped by default, ws: prefix searches them; index 406K → 143K items, file query p95 3.09 → 0.75 ms.",
+    "premises": [
+      "Agent worktrees are near-duplicates of the real repos, so indexing them adds clutter and the risk of opening a stale copy.",
+      "Ivan still occasionally needs to find a file inside an agent workspace."
+    ],
+    "risks": [
+      "Hiding workspaces could hide a file Ivan actually wants.",
+      "The ws: index stays in memory after first use (no idle release)."
+    ],
+    "tradeoffs": [
+      "Ivan chose skip-by-default with a ws: prefix and a Settings toggle over skipping entirely or keeping the old index."
+    ],
+    "milestones": [
+      {
+        "title": "Ivan decided the behaviour",
+        "status": "complete",
+        "detail": "Skip by default, ws: prefix to include (10:09 PM ET)."
+      },
+      {
+        "title": "Built, tested and merged",
+        "status": "complete",
+        "detail": "9 new tests; each of the 4 behaviours turns its test red when mutated; full isolated suite green; main 6062b98."
+      },
+      {
+        "title": "Installed and checked live",
+        "status": "complete",
+        "detail": "Signed, running, 0 crash logs; live searches show only the real repo by default and only worktree copies with ws:."
+      }
+    ],
+    "criteria": "Default file search excludes agent workspaces; ws: searches only them with the worktree named in each result; a Settings toggle restores the old behaviour; installed and verified.",
+    "validationMethod": "Red/green tests per behaviour, full isolated suite, before/after index size and latency bench, and live searches in the installed app.",
+    "proof": "Worker-reported and Heimdall-checked: main 6062b98 installed and signed; index 406,300 → 143,058 items, memory +91.9 → +27.1 MB, file query p95 3.09 → 0.75 ms; 9 new tests and full suite green (420 + 306 + 103 XCTest). Not captured: the empty-state hint.",
+    "updates": [
+      {
+        "at": "Dec 3 · 10:25 PM ET",
+        "note": "Installed main 6062b98: workspaces skipped by default, ws: prefix and Settings toggle live; search index about 65% smaller and 4x faster."
+      },
+      {
+        "at": "Dec 3 · 10:09 PM ET",
+        "note": "Ivan chose skip by default with a ws: prefix; worker started."
+      },
+      {
+        "at": "Dec 3 · 8:40 PM ET",
+        "note": "Found 'mouse controls' listing 6 copies of one doc from agent worktrees; asked Ivan whether to skip them."
+      }
+    ],
+    "links": [
+      {
+        "label": "Bifrost Repo ↗",
+        "url": "https://github.com/igouvea/bifrost",
+        "primary": true
+      }
+    ],
+    "startedAt": "2026-12-04T03:08:00.814Z",
+    "endedAt": "2026-12-04T03:25:18.695Z"
+  },
+  {
+    "id": "heimdall-bifrost-linearmouse-sliders",
+    "status": "complete",
+    "project": "Bifrost",
+    "goal": "Full LinearMouse functionality in Bifrost, with working sliders",
+    "impact": "Before, Bifrost's Mouse Controls sliders did nothing or showed Inactive, so LinearMouse had to stay. Now pointer speed, acceleration and scrolling apply live per device, survive reconnects, and LinearMouse is retired from login.",
+    "where": "Heimdall · Done",
+    "updatedAt": "Dec 3 · 10:07 PM ET",
+    "agents": 1,
+    "tools": 0,
+    "durSec": 0,
+    "tokIn": 0,
+    "tokOut": 0,
+    "shortResult": "Jarvis approved final main b5e7a54 (installed); Ivan confirmed on his SABRE it works; LinearMouse removed from login (app and config kept as fallback).",
+    "premises": [
+      "Bifrost must be the single owner of pointer settings, sharing one input lease with the macro engine.",
+      "Ivan's original pointer settings must be restorable on Stop."
+    ],
+    "risks": [
+      "Another input app or a sleeping/reconnecting mouse can leave settings unapplied without a visible reason.",
+      "Repeated review rounds kept finding edge cases in held-button bookkeeping, status labels and log privacy."
+    ],
+    "tradeoffs": [
+      "After six review rounds the worker fixed each bug class at the design level (one ledger for held inputs, per-device Saved vs Live state, a compiler-enforced private-text type) instead of patching single cases."
+    ],
+    "milestones": [
+      {
+        "title": "Sliders actually change the mouse",
+        "status": "complete",
+        "detail": "Pointer and scroll edits reach the device and read back; settings apply at launch and when a mouse connects (Ivan's choice)."
+      },
+      {
+        "title": "Mouse 'Inactive' root cause fixed",
+        "status": "complete",
+        "detail": "Pointer settings now share the input lease with macros; only pointer-writing apps can stop them."
+      },
+      {
+        "title": "Seven Jarvis review rounds closed",
+        "status": "complete",
+        "detail": "Structural fixes on main fdf2e42, final fixes on main b5e7a54, Jarvis approved."
+      },
+      {
+        "title": "Ivan's hands-on SABRE check",
+        "status": "complete",
+        "detail": "Ivan: 'Already checked. Working' (10:07 PM ET)."
+      },
+      {
+        "title": "LinearMouse retired",
+        "status": "complete",
+        "detail": "Jarvis removed it from login, keeping the app and config as a fallback."
+      }
+    ],
+    "criteria": "Every LinearMouse setting Ivan uses works in Bifrost's Mouse Controls live and per device, verified on the installed app; Jarvis and Heimdall agree; LinearMouse can be retired.",
+    "validationMethod": "Red/green regression tests per fix, Jarvis exact-SHA review, device readback of pointer properties, installed-binary health checks, and Ivan's physical check.",
+    "proof": "Worker-reported and Jarvis-reviewed: final round suite 227 XCTest + 717 Swift Testing, 0 failures, real stores unchanged; merged and installed main b5e7a54 (signed, clean env, 0 new crash logs, macros back in about 2 s). SABRE readback matched Bifrost's settings; Ivan confirmed it works.",
+    "updates": [
+      {
+        "at": "Dec 3 · 10:07 PM ET",
+        "note": "Ivan confirmed it works on his SABRE; done. Jarvis retiring LinearMouse from login."
+      },
+      {
+        "at": "Dec 3 · 9:46 PM ET",
+        "note": "Jarvis approved the final version (main b5e7a54, installed): 81 targeted checks, 0 failures."
+      },
+      {
+        "at": "Dec 3 · 9:29 PM ET",
+        "note": "Structural round installed (main fdf2e42): one ledger for held inputs, Saved vs Live per device, private text kept out of logs."
+      },
+      {
+        "at": "Dec 3 · 5:23 PM ET",
+        "note": "Mouse 'Inactive' root cause fixed: a second input lock in the same process failed while macros held the first."
+      },
+      {
+        "at": "Dec 3 · 3:07 PM ET",
+        "note": "Sliders fixed: scroll and button controls were locked after the first pointer change; reconnects lost settings."
+      }
+    ],
+    "links": [
+      {
+        "label": "Bifrost Repo ↗",
+        "url": "https://github.com/igouvea/bifrost",
+        "primary": true
+      }
+    ],
+    "startedAt": "2026-12-03T19:41:09.206Z",
+    "endedAt": "2026-12-04T03:07:31.832Z"
+  },
+  {
+    "id": "heimdall-bifrost-bugfix-pass",
+    "status": "complete",
+    "project": "Bifrost",
+    "goal": "Bifrost full bug-fix pass: mouse, macros and dictation",
+    "impact": "Before, mouse settings showed Inactive, macros stopped when a test copy launched, and dictation shortcuts were unbound or misrouted keys. Now Bifrost runs all 11 macros itself (standalone Mac Superpowers stopped), and Cmd/Ctrl+Shift+D dictates straight to the clipboard.",
+    "where": "Heimdall · Done",
+    "updatedAt": "Dec 3 · 8:13 PM ET",
+    "agents": 1,
+    "tools": 0,
+    "durSec": 0,
+    "tokIn": 0,
+    "tokOut": 0,
+    "shortResult": "Merged and installed (main 80fd5b8, then 5fc9d6a): 11 macros live in Bifrost, Ivan confirmed Tibia macros work; Soft recording halo kept.",
+    "premises": [
+      "Bifrost takes over macros completely from the standalone Mac Superpowers (Ivan's decision).",
+      "Dictation on Cmd/Ctrl+Shift+D should be raw to clipboard with no review card (Ivan's decision)."
+    ],
+    "risks": [
+      "Switching macro owners briefly stops macros (about 1 s; one install caused about 28 s).",
+      "Two macro libraries differed, so a replacing import could drop macros."
+    ],
+    "tradeoffs": [
+      "Imported all 9 Mac Superpowers macros and kept Bifrost's Atk/Loot (additive) rather than replacing either library."
+    ],
+    "milestones": [
+      {
+        "title": "Macros pass",
+        "status": "complete",
+        "detail": "6 fixes, each with a red/green test (shared input lease, test copy no longer stops live macros, same trigger in two profiles)."
+      },
+      {
+        "title": "Dictation pass",
+        "status": "complete",
+        "detail": "Cmd/Ctrl+Shift+D run raw dictation to clipboard; double Globe reliably starts the mic."
+      },
+      {
+        "title": "Mouse pass and recording halo",
+        "status": "complete",
+        "detail": "Mouse Inactive fixed; soft white edge halo shows only while recording."
+      },
+      {
+        "title": "Integrated, installed, macros taken over",
+        "status": "complete",
+        "detail": "main 80fd5b8 installed; 11 macros live; Mac Superpowers and LinearMouse stopped."
+      },
+      {
+        "title": "Jarvis review fixes",
+        "status": "complete",
+        "detail": "3rd round fixed on main 5fc9d6a and installed."
+      }
+    ],
+    "criteria": "Mouse settings, macros and dictation each work in the installed signed Bifrost, proven by red/green tests, live logs, real captures and binary health; all merged and installed together.",
+    "validationMethod": "Pre-Done gates: red/green tests, isolated full suite with real stores unchanged, live log lines after install, codesign and crash-log checks, and Ivan's confirmation in Tibia.",
+    "proof": "Worker-reported and Heimdall-checked: signed, 0 new crash logs, 'Macro bindings started macros=6/11' logged after install; Speed slider changed the SABRE readback; 211 + 686 tests passing; Ivan confirmed macros fire in Tibia (log shows Atk+lt on button 4).",
+    "updates": [
+      {
+        "at": "Dec 3 · 8:13 PM ET",
+        "note": "Done: Jarvis's 3rd review round fixed on main 5fc9d6a and installed; macros running."
+      },
+      {
+        "at": "Dec 3 · 7:45 PM ET",
+        "note": "Ivan confirmed macros work in Tibia from Bifrost and kept the Soft halo."
+      },
+      {
+        "at": "Dec 3 · 6:29 PM ET",
+        "note": "Installed main 80fd5b8: 11 macros live in Bifrost, standalone Mac Superpowers and LinearMouse stopped."
+      },
+      {
+        "at": "Dec 3 · 6:15 PM ET",
+        "note": "Ivan chose to import all 9 Mac Superpowers macros and keep Bifrost's Atk/Loot."
+      },
+      {
+        "at": "Dec 3 · 4:59 PM ET",
+        "note": "Four workers started in parallel: mouse, macros, dictation, recording halo."
+      }
+    ],
+    "links": [
+      {
+        "label": "Bifrost Repo ↗",
+        "url": "https://github.com/igouvea/bifrost",
+        "primary": true
+      }
+    ],
+    "startedAt": "2026-12-03T21:58:24.335Z",
+    "endedAt": "2026-12-04T01:13:49.849Z"
+  },
+  {
+    "id": "heimdall-bifrost-esc-back",
+    "status": "complete",
+    "project": "Bifrost",
+    "goal": "Esc in Bifrost pages returns to the previous search",
+    "impact": "Before, Esc did nothing in Mouse Controls and other pages. Now Esc goes back to the launcher with your search text restored and selected, so you can keep going.",
+    "where": "Heimdall · Done",
+    "updatedAt": "Dec 3 · 8:24 PM ET",
+    "agents": 1,
+    "tools": 0,
+    "durSec": 0,
+    "tokIn": 0,
+    "tokOut": 0,
+    "shortResult": "Merged and installed (main feb1041): Esc returns to the launcher with the old query across Mouse Controls, Settings, Calculator and the list panels.",
+    "premises": [
+      "Popovers, sheets, the Cmd+K palette, slider drags and shortcut recorders must still handle Esc first."
+    ],
+    "risks": [
+      "Some pages (floating notes, Dictation, Orca, Status panel, async Schedule lists) were left unchanged."
+    ],
+    "tradeoffs": [
+      "Esc on pages opened from elsewhere closes them rather than reopening the launcher."
+    ],
+    "milestones": [
+      {
+        "title": "Back path built",
+        "status": "complete",
+        "detail": "Query restored, opening command selected, text selected; layered Esc handling kept."
+      },
+      {
+        "title": "Tested",
+        "status": "complete",
+        "detail": "7 LauncherReturnTests, red when the back path is disabled (14 issues)."
+      },
+      {
+        "title": "Installed and verified live",
+        "status": "complete",
+        "detail": "main feb1041 installed and checked in the real app."
+      }
+    ],
+    "criteria": "Esc in Mouse Controls and other launcher-opened pages returns to the launcher with the previous search restored and focused, tested and verified in the installed app.",
+    "validationMethod": "Red/green unit tests for each Esc layer and a live check in the installed app.",
+    "proof": "Worker-reported: 7 tests in LauncherReturnTests go red with the back path disabled and green with it; merged and installed main feb1041, verified live. Logs one line per transition without the search text.",
+    "updates": [
+      {
+        "at": "Dec 3 · 8:24 PM ET",
+        "note": "Merged and installed main feb1041; Esc returns to the launcher search, verified live."
+      },
+      {
+        "at": "Dec 3 · 7:35 PM ET",
+        "note": "Worker started on Esc-to-launcher behaviour."
+      }
+    ],
+    "links": [
+      {
+        "label": "Bifrost Repo ↗",
+        "url": "https://github.com/igouvea/bifrost",
+        "primary": true
+      }
+    ],
+    "startedAt": "2026-12-04T00:35:33.649Z",
+    "endedAt": "2026-12-04T01:24:26.487Z"
+  },
+  {
+    "id": "heimdall-bifrost-annotation-popup",
+    "status": "complete",
+    "project": "Bifrost",
+    "goal": "Annotation finish popup: Delete button and 4 s auto-dismiss",
+    "impact": "Before, the recording popup had no Delete while processing and never went away on its own. Now Delete works in every state (moves the capture to the Trash) and the popup closes 4 s after processing finishes.",
+    "where": "Heimdall · Done",
+    "updatedAt": "Dec 3 · 8:17 PM ET",
+    "agents": 1,
+    "tools": 0,
+    "durSec": 0,
+    "tokIn": 0,
+    "tokOut": 0,
+    "shortResult": "Merged and installed (main 34a2f71): Delete in every state, popup closes 4 s after completion, pauses on hover.",
+    "premises": [
+      "Deletion must be recoverable (Trash, never permanent delete)."
+    ],
+    "risks": [
+      "Late processing progress could revive a cancelled capture."
+    ],
+    "tradeoffs": [
+      "Auto-dismiss never fires while processing or when pinned, and pauses while the pointer is over the popup."
+    ],
+    "milestones": [
+      {
+        "title": "Root cause found",
+        "status": "complete",
+        "detail": "Delete and the 4 s timer were gated on the done state, so they were missing during the ~5 s processing window."
+      },
+      {
+        "title": "Fix tested",
+        "status": "complete",
+        "detail": "11 new tests red then green; full isolated suite 0 failures."
+      },
+      {
+        "title": "Installed and captured",
+        "status": "complete",
+        "detail": "Signed lifecycle fixture passed against the real panel; processing and complete states captured."
+      }
+    ],
+    "criteria": "The finish popup shows a recoverable Delete in every state, including processing, and dismisses itself 4 s after processing completes; tested and verified with a real capture.",
+    "validationMethod": "Red/green tests, full isolated suite, signed lifecycle fixture against the real panel, and window captures of both states.",
+    "proof": "Worker-reported: AnnotationProcessingCancelTests (2), AnnotationReviewPopupTests (6), AnnotationPopupTrashTests (3) red then green; full suite 412 + 274 Swift Testing and 102 XCTest, 0 failures; main 34a2f71 merged and installed.",
+    "updates": [
+      {
+        "at": "Dec 3 · 8:17 PM ET",
+        "note": "Merged and installed main 34a2f71; Delete in every state and 4 s auto-dismiss verified."
+      },
+      {
+        "at": "Dec 3 · 7:46 PM ET",
+        "note": "Worker started after Ivan's screenshot showed no Delete during processing."
+      }
+    ],
+    "links": [
+      {
+        "label": "Bifrost Repo ↗",
+        "url": "https://github.com/igouvea/bifrost",
+        "primary": true
+      }
+    ],
+    "startedAt": "2026-12-04T00:46:32.951Z",
+    "endedAt": "2026-12-04T01:17:25.169Z"
+  },
+  {
+    "id": "heimdall-bifrost-logging-docs",
+    "status": "complete",
+    "project": "Bifrost",
+    "goal": "Better logs and documentation across Bifrost",
+    "impact": "Before, a slider could fail silently with nothing in the logs. Now every module logs its decisions and failures under one documented scheme, and a debugging guide shows how to diagnose each feature from the logs.",
+    "where": "Heimdall · Done",
+    "updatedAt": "Dec 3 · 7:23 PM ET",
+    "agents": 1,
+    "tools": 0,
+    "durSec": 0,
+    "tokIn": 0,
+    "tokOut": 0,
+    "shortResult": "Shipped and installed (main 1c94dfb): logging standard with a lint test, a log viewer script, a debugging guide and 29 module docs.",
+    "premises": [
+      "A lint test is the enforceable layer for logging rules, rather than prose guidance."
+    ],
+    "risks": [
+      "Two existing tests are flaky under full-suite load (pre-existing on main)."
+    ],
+    "tradeoffs": [
+      "Logging is once per action at notice/error level with private data redacted, not per tick."
+    ],
+    "milestones": [
+      {
+        "title": "Logging standard and lint",
+        "status": "complete",
+        "detail": "LOGGING.md with a 31-category map; LoggingLintTests red on 14 stray loggers, 21 unused categories and 41 NSLog calls, green now."
+      },
+      {
+        "title": "Docs",
+        "status": "complete",
+        "detail": "DEBUGGING.md plus 29 module pages; bifrost-log.sh viewer."
+      },
+      {
+        "title": "Checked against a real issue",
+        "status": "complete",
+        "detail": "Live check found and fixed 3 more silent paths (refused slider edits, Undo during a session, launch while the mouse slept)."
+      }
+    ],
+    "criteria": "Every module logs decisions and failures consistently and privately, has a short how-it-works/how-to-debug doc, and one debugging guide covers each feature; checked against a real issue.",
+    "validationMethod": "Lint test with a mutation check, live log check on the installed app, and a real silent-failure case diagnosed from logs.",
+    "proof": "Worker-reported: LoggingLintTests red then green with a mutation check; main 1c94dfb pushed and installed (signed, clean env, no new crash logs). Not shown live: a slider change reaching the mouse, because it was asleep (covered by MouseSliderLoggingTests).",
+    "updates": [
+      {
+        "at": "Dec 3 · 7:23 PM ET",
+        "note": "Installed main 1c94dfb: logging standard, lint, log viewer, debugging guide and 29 module docs."
+      },
+      {
+        "at": "Dec 3 · 6:29 PM ET",
+        "note": "Worker started after the bug-fix integration landed."
+      }
+    ],
+    "links": [
+      {
+        "label": "Bifrost Repo ↗",
+        "url": "https://github.com/igouvea/bifrost",
+        "primary": true
+      }
+    ],
+    "startedAt": "2026-12-03T23:29:35.098Z",
+    "endedAt": "2026-12-04T00:23:10.074Z"
+  },
+  {
     "id": "bifrost-fix-live-audit-defects",
     "status": "complete",
     "project": "Bifrost",
@@ -4764,8 +5239,12 @@ let CARDS = [
         "primary": true
       }
     ],
-    "updatedAt": "6:55 PM ET",
+    "updatedAt": "Dec 3 · 2:39 PM ET",
     "updates": [
+      {
+        "at": "Dec 3 · 2:39 PM ET",
+        "note": "Jarvis closed the Orca item after Ivan's go: Odin's Mouse Controls replacement is in the installed Bifrost a21cf97 (signature verified), all eight LinearMouse schemes preview with zero held, and LinearMouse, the SM809 driver and standalone Mac Superpowers were stopped. Follow-up slider work continued on heimdall-bifrost-linearmouse-sliders."
+      },
       {
         "at": "6:55 PM ET",
         "note": "Completed Mac cutover per Ivan's approval: quit MacSuperpowers cleanly, removed LinearMouse/Command Center/MacSuperpowers login items, moved all 3 bundles to recoverable Trash, preserved all configs/recordings/macros untouched, and verified Bifrost running cleanly alongside Orca."
@@ -4784,7 +5263,7 @@ let CARDS = [
       }
     ],
     "startedAt": "2026-12-02T21:11:41.928Z",
-    "endedAt": "2026-12-02T23:55:00.000Z"
+    "endedAt": "2026-12-03T19:39:44.612Z"
   },
   {
     "id": "jarvis-bifrost-orca-composer",
